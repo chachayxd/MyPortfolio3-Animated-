@@ -4,39 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joshua Babelonia | Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <!-- Welcome / entry screen -->
-    <div id="welcome-screen" class="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-        <div class="welcome-noise"></div>
+    <!-- Welcome screen: shares the site's existing animated canvas background -->
+    <section id="welcome-screen" class="welcome-screen" aria-label="Welcome to my personal portfolio">
         <div class="welcome-content">
-            <p class="welcome-kicker">WELCOME TO MY DIGITAL SPACE</p>
-            <h1 id="welcome-title">JOSHUA<br><span>BABELONIA</span></h1>
+            <p class="welcome-kicker">WELCOME TO MY PERSONAL PORTFOLIO</p>
+            <h1>JOSHUA<br><span>BABELONIA</span></h1>
             <div class="welcome-rule"></div>
-            <p class="welcome-role">PROGRAMMER <span>·</span> IT PROFESSIONAL <span>·</span> WEB DESIGNER</p>
-            <button id="enter-portfolio" class="enter-portfolio">EXPLORE PORTFOLIO <i class="fas fa-arrow-right"></i></button>
-            <p class="welcome-hint">SCROLL TO EXPLORE</p>
+            <p class="welcome-role">PROGRAMMER <span>·</span> IT INSTRUCTOR <span>·</span> GRAPHIC DESIGNER</p>
+            <button id="enter-portfolio" class="enter-portfolio" type="button">
+                SCROLL OR CLICK TO EXPLORE <i class="fas fa-arrow-down"></i>
+            </button>
+            <p class="welcome-hint"><i class="fas fa-angle-double-down"></i> SCROLL DOWN TO ENTER</p>
         </div>
         <button id="skip-intro" class="skip-intro" type="button">Skip intro</button>
-    </div>
+    </section>
 
-    <!-- Portfolio appreciation and visitor panel -->
-    <aside class="visitor-dock" aria-label="Portfolio community">
-        <div class="visitor-stats">
-            <span class="live-dot"></span>
-            <span id="visitor-total">Visitors loading…</span>
-            <span class="visitor-separator">·</span>
-            <span id="visitor-live">You're here</span>
+    <!-- Live portfolio community: anonymous visitor nicknames and color-coded cursors -->
+    <aside class="community-widget" aria-label="Portfolio community">
+        <div class="community-bar">
+            <div class="community-stats">
+                <div class="community-stat">
+                    <strong id="monthly-visitors">—</strong>
+                    <span>VISITORS THIS MONTH</span>
+                </div>
+                <div class="community-stat">
+                    <strong id="current-viewers">—</strong>
+                    <span>VIEWERS ONLINE</span>
+                </div>
+            </div>
+            <button id="community-toggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="community-panel">
+                <i class="fas fa-users"></i><span>Who's here</span>
+            </button>
+            <button id="portfolio-heart" class="portfolio-heart" type="button" aria-pressed="false" aria-label="Like this portfolio">
+                <i class="far fa-heart"></i><span id="heart-count">0</span>
+            </button>
         </div>
-        <button id="portfolio-heart" class="portfolio-heart" type="button" aria-pressed="false" aria-label="Like this portfolio">
-            <i class="far fa-heart"></i>
-            <span id="heart-count">0</span>
-        </button>
-        <p class="visitor-note">Show some appreciation with a heart</p>
+        <div id="community-panel" class="community-panel" hidden>
+            <div class="community-panel-heading">
+                <div>
+                    <strong>PEOPLE HERE NOW</strong>
+                    <p><span class="live-dot"></span> Live visitor activity</p>
+                </div>
+                <span id="community-status" class="community-status">Connecting…</span>
+            </div>
+            <label class="visitor-name-label" for="visitor-name">Your display name <span>(optional)</span></label>
+            <input id="visitor-name" class="visitor-name-input" maxlength="18" autocomplete="nickname" placeholder="Choose a nickname">
+            <label class="cursor-share-toggle" for="share-cursor">
+                <input id="share-cursor" type="checkbox" checked>
+                <span>Share my color-coded cursor</span>
+            </label>
+            <p class="community-privacy-note">Your nickname and cursor are visible to other active visitors while this page is open. You can turn cursor sharing off anytime.</p>
+            <ul id="online-visitors" class="online-visitors" aria-live="polite">
+                <li class="online-empty">Connecting to the portfolio community…</li>
+            </ul>
+        </div>
     </aside>
+    <div id="remote-cursors" class="remote-cursors" aria-hidden="true"></div>
+    <div id="local-cursor" class="local-cursor" aria-hidden="true"></div>
+    <div id="cursor-trail" class="cursor-trail" aria-hidden="true"></div>
 
     <!-- Animated Background -->
     <div class="background">
@@ -84,7 +114,7 @@
                             <div class="profile-inner-glow"></div>
                         </div>
                         <div class="profile-image-wrapper">
-                            <img src="Pictures/Profile-Picture.png" alt="Joshua Babelonia" class="profile-image">
+                            <img src="assets/images/profile/Profile-Picture.png" alt="Joshua Babelonia" class="profile-image">
                             <div class="profile-shine"></div>
                             <div class="profile-frame"></div>
                         </div>
@@ -281,13 +311,13 @@
             <h2>Projects</h2>
             <div class="projects-grid">
                 <div class="project-card" data-title="GMC Shop: Car Wash Management System" 
-                     data-img="Projects/carwash-picture.jpg" 
+                     data-img="assets/images/projects/carwash-picture.jpg" 
                      data-details="An Android Mobile-Based Application for a Car Wash Management System - Capstone Project"
                      data-tech="Android,Figma,Firebase,UI/UX Design"
                      data-live-link="#"
                      data-repo-link="#">
                     <div class="project-img">
-                        <img src="Projects/carwash-picture.jpg" alt="GMC Shop App">
+                        <img src="assets/images/projects/carwash-picture.jpg" alt="GMC Shop App">
                     </div>
                     <div class="project-content">
                         <h3>GMC Shop: Car Wash Management System</h3>
@@ -301,13 +331,13 @@
                     </div>
                 </div>
                 <div class="project-card" data-title="Jump Master: 2D Adventure Arcade Game" 
-                     data-img="Projects/2dgame-picture.jpg" 
+                     data-img="assets/images/projects/2dgame-picture.jpg" 
                      data-details="Software Engineering Project - Designed key visual elements and user interface screens"
                      data-tech="Game Development,UI Design,Graphic Design"
                      data-live-link="#"
                      data-repo-link="#">
                     <div class="project-img">
-                       <img src="Projects/2dgame-picture.jpg" alt="Jump Master Game">
+                       <img src="assets/images/projects/2dgame-picture.jpg" alt="Jump Master Game">
                     </div>
                     <div class="project-content">
                         <h3>Jump Master: 2D Adventure Arcade Game</h3>
@@ -321,13 +351,13 @@
                     </div>
                 </div>
                 <div class="project-card" data-title="DOLE Media & Design Projects" 
-                     data-img="Projects/dolexplain-picture.jpg" 
+                     data-img="assets/images/projects/dolexplain-picture.jpg" 
                      data-details="Created social media graphics, edited video content ('DOLE Explain' series), and designed infographics/posters for public awareness campaigns"
                      data-tech="Adobe Photoshop,Canva,Video Editing,Graphic Design"
                      data-live-link="#"
                      data-repo-link="#">
                     <div class="project-img">
-                       <img src="Projects/dolexplain-picture.jpg" alt="DOLE Xplain Series">
+                       <img src="assets/images/projects/dolexplain-picture.jpg" alt="DOLE Xplain Series">
                     </div>
                     <div class="project-content">
                         <h3>DOLE Media & Design Projects</h3>
@@ -352,7 +382,7 @@
                 <p>I'm always interested in new opportunities and collaborations. Whether you have a project in mind or just want to say hello, feel free to reach out!</p>
                 <div class="contact-buttons">
                     <a href="mailto:joshuababelonia20@gmail.com" class="btn">Send Email <i class="fas fa-paper-plane"></i></a>
-                    <a href="Resume-Babelonia-10-2025.pdf" download class="btn btn-outline">Download Resume</a>
+                    <a href="assets/documents/Resume-Babelonia-10-2025.pdf" download class="btn btn-outline">Download Resume</a>
                 </div>
                 <div class="social-links">
                     <a href="https://www.facebook.com/chaaaayyy14" class="social-link">
@@ -386,7 +416,7 @@
                     <a href="#projects">Projects</a>
                     <a href="#contact">Contact</a>
                 </div>
-                <p class="copyright">© 2025 Joshua Babelonia. All rights reserved.</p>
+                <p class="copyright">© 2026 Joshua Babelonia. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -411,6 +441,6 @@
         </div>
     </div>    
 
-    <script src="script.js"></script>
+    <script src="assets/js/script.js"></script>
 </body>
 </html>
