@@ -1,13 +1,9 @@
 {
   "name": "joshua-babelonia-portfolio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Personal portfolio with Netlify-backed monthly visitor statistics and live community cursors.",
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "dependencies": {
-    "@netlify/blobs": "^11.1.12"
-  }
+  "description": "Responsive personal portfolio with theme switch, heart reaction, horizontal work history, and Netlify-backed visitor presence.",
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": { "@netlify/blobs": "^11.1.12" }
 }

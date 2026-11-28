@@ -1,34 +1,28 @@
 # Joshua Babelonia — Personal Portfolio
 
-A static HTML, CSS, and JavaScript portfolio with an animated welcome screen and a Netlify Functions community panel.
+A responsive HTML/CSS/JavaScript portfolio featuring a dark navy and cyan design, animated intro, dropdown navigation, theme switch, heart reaction, scroll-driven horizontal work timeline, photo switch, and opt-in community pointers.
 
-## Project structure
-
-- public/index.html — portfolio page
-- public/assets/css/styles.css — styles and responsive layout
-- public/assets/js/script.js — interactions and animations
-- public/assets/images — profile, project, and expression images
-- public/assets/documents — resume and certificates
-- netlify/functions/community.mjs — monthly visitor, presence, and heart API
+## Project layout
+- public/index.html — portfolio structure
+- public/assets/css/styles.css — theme, layout, responsive styling, and animation
+- public/assets/js/script.js — content data and interactions
+- public/assets/images/profile/ — profile and graduation portraits
+- public/assets/images/projects/ — project artwork
+- public/assets/images/expressions/ — expression images
+- public/assets/documents/ — resume and certificate documents
+- netlify/functions/community.mjs — monthly visitor, active presence, cursor, and heart endpoint
 - netlify.toml — Netlify publish and Functions configuration
-- package.json — Netlify Blobs dependency
 
 ## Deploy
+The Netlify build publishes the `public` directory and deploys the Function from `netlify/functions`. The function uses site-wide Netlify Blobs storage via `@netlify/blobs`.
 
-1. Connect this GitHub repository to your Netlify site (or keep its existing Git-based connection).
-2. Deploy the main branch. The included netlify.toml sets the publish directory to public and the Functions directory to netlify/functions.
-3. Netlify installs the dependency in package.json and deploys the community function with the site.
-4. Open the published website and expand "Who's here" to set an optional display name and choose whether to share your cursor.
+## Visitor and cursor privacy
+- Monthly visitors are unique anonymous browser IDs counted once per Manila calendar month.
+- Clearing browser storage or using a different browser/device creates a new anonymous visitor ID.
+- Current viewers are browsers that have sent a heartbeat within the last 15 seconds.
+- Names are optional nicknames or generated Guest labels; cursors have a custom color picker and can be hidden by the visitor.
+- No IP address, browser fingerprint, or real-world identity is collected by this feature.
+- Heart reactions are stored as one like per anonymous browser profile.
 
-The community function uses Netlify Blobs site-wide storage. It does not require a database password or a manually configured API key when running inside a Netlify Function.
-
-## Visitor and cursor behavior
-
-- Monthly visitors are unique anonymous browser IDs counted once per Manila calendar month. The monthly records are stored under visits/YYYY-MM/ and remain available after a redeploy.
-- A browser ID is stored in that visitor's local storage. Clearing site data or using a different browser/device creates a new anonymous ID, so the number represents unique browser profiles, not verified individual people.
-- Current viewers are sessions that have sent a heartbeat within the last 15 seconds.
-- Visitors receive a color from a fixed palette. Their optional nickname and normalized cursor position are shared while they are active; the page polls the function about every 2.5 seconds.
-- No IP address, device fingerprint, or real-world identity is collected by this feature. Visitors can turn off cursor sharing in the community panel.
-- Heart likes are stored per anonymous browser ID and counted across visitors.
-
-The live viewer/cursor experience uses short polling rather than a persistent WebSocket connection. If the Netlify site is not deployed with Functions and Blobs enabled, the panel will show that community sync is unavailable; local static preview alone cannot provide shared counters.
+## Resume content
+Work experience, education, projects, skills, and the 15 certificate/training entries are transcribed from the December 2026 resume supplied for this update. The download link still points to the older resume PDF currently in the repository and should be replaced with the December 2026 PDF after uploading that file.
