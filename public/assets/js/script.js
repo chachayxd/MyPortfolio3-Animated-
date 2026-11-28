@@ -467,13 +467,13 @@ function setupWelcomeAndCommunity() {
         if (!intro || introDismissed) return;
         introDismissed = true;
         intro.classList.add('is-leaving');
-        try { sessionStorage.setItem('joshuaPortfolioIntroSeen', '1'); } catch (_) {}
+        try { sessionStorage.setItem('joshuaPortfolioIntroSeenV2', '1'); } catch (_) {}
         window.setTimeout(() => intro.remove(), 900);
     }
 
     if (intro) {
         let alreadySeen = false;
-        try { alreadySeen = sessionStorage.getItem('joshuaPortfolioIntroSeen') === '1'; } catch (_) {}
+        try { alreadySeen = sessionStorage.getItem('joshuaPortfolioIntroSeenV2') === '1'; } catch (_) {}
         if (alreadySeen) {
             intro.remove();
             introDismissed = true;
