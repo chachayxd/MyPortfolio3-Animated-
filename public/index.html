@@ -142,10 +142,19 @@
             <div><span class="pixel-live-dot"></span><span class="pixel-board-label">COMMUNITY CANVAS · LIVE</span></div>
             <span class="pixel-reset-note">RESETS DAILY · MANILA TIME</span><span id="pixel-board-count" class="pixel-board-count">0 PIXELS</span>
           </div>
-          <div class="pixel-board-frame" id="pixel-board-frame">
-            <div id="pixel-board" class="pixel-board" role="grid" aria-label="Shared pixel board. Select a tile to aim."></div>
-            <svg id="pixel-aim-line" class="pixel-aim-line" aria-hidden="true" preserveAspectRatio="none"><line id="pixel-aim-path" x1="0" y1="0" x2="0" y2="0"></line></svg><button id="pixel-launcher" class="pixel-launcher" type="button" aria-label="Drag from the bow toward a tile, then release to shoot"><svg class="pixel-bow-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="bow-limb" d="M7 29 Q32 4 57 29"/><path class="bow-string" d="M7 29 L32 54 L57 29"/><path class="bow-arrow-shaft" d="M32 50 V7"/><path class="bow-arrow-head" d="M25 17 L32 5 L39 17"/><path class="bow-grip" d="M27 43 Q32 40 37 43 L36 55 L28 55 Z"/></svg></button><div id="pixel-arrow" class="pixel-arrow" aria-hidden="true"><i class="fa-solid fa-location-arrow"></i></div>
-            <div id="pixel-shot-flash" class="pixel-shot-flash" aria-hidden="true"></div>
+          <div class="pixel-board-stage" id="pixel-board-stage">
+            <div class="pixel-board-frame" id="pixel-board-frame">
+              <div id="pixel-board" class="pixel-board" role="grid" aria-label="Shared pixel board. Aim the bow from below and release over a square to shoot."></div>
+              <div id="pixel-shot-flash" class="pixel-shot-flash" aria-hidden="true"></div>
+            </div>
+            <svg id="pixel-aim-line" class="pixel-aim-line" aria-hidden="true" preserveAspectRatio="none"><line id="pixel-aim-path" x1="0" y1="0" x2="0" y2="0"></line></svg>
+            <div id="pixel-arrow" class="pixel-arrow" aria-hidden="true"><i class="fa-solid fa-location-arrow"></i></div>
+            <div class="pixel-launch-zone">
+              <button id="pixel-launcher" class="pixel-launcher" type="button" aria-label="Hold the bow, drag upward into the canvas, and release to shoot">
+                <svg class="pixel-bow-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="bow-limb" d="M7 29 Q32 4 57 29"/><path class="bow-string" d="M7 29 L32 54 L57 29"/><path class="bow-arrow-shaft" d="M32 50 V7"/><path class="bow-arrow-head" d="M25 17 L32 5 L39 17"/><path class="bow-grip" d="M27 43 Q32 40 37 43 L36 55 L28 55 Z"/></svg>
+              </button>
+              <span class="pixel-launch-hint">DRAG THE BOW UP · RELEASE OVER A TILE</span>
+            </div>
           </div>
           <div class="pixel-board-footer">
             <div class="pixel-selected-info"><span class="pixel-selected-dot"></span><span id="pixel-selected-label">Choose a tile to aim</span></div>
@@ -165,9 +174,9 @@
               <button type="button" class="pixel-color-chip" data-color="#a78bfa" aria-label="Violet" title="Violet"></button>
               <label class="pixel-custom-color" title="Choose custom color"><i class="fa-solid fa-eye-dropper"></i><input id="pixel-custom-color" type="color" value="#38bdf8" aria-label="Choose custom pixel color"></label>
             </div>
-            <div class="pixel-aim-guide"><i class="fa-solid fa-crosshairs"></i><span id="pixel-aim-text">Tap a square to shoot, or drag from the bow to aim</span></div>
+            <div class="pixel-aim-guide"><i class="fa-solid fa-crosshairs"></i><span id="pixel-aim-text">Drag the bow from below the board and release over a tile to shoot</span></div>
             <button id="pixel-shoot-button" class="button button-primary pixel-shoot-button" type="button" disabled><i class="fa-solid fa-bullseye"></i> SHOOT ARROW</button>
-            <p id="pixel-board-status" class="pixel-board-status" role="status" aria-live="polite">Tap a tile or drag from the bow to fire your first pixel.</p>
+            <p id="pixel-board-status" class="pixel-board-status" role="status" aria-live="polite">Drag the bow from below the board to fire your first pixel.</p>
           
             <div class="pixel-contributors-inline">
 
@@ -255,6 +264,8 @@
           <button type="button" class="cursor-style-button" data-style="comet" aria-label="Comet trail" title="Comet trail"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
           <button type="button" class="cursor-style-button" data-style="sparkle" aria-label="Sparkle" title="Sparkle"><i class="fa-solid fa-star"></i></button>
           <button type="button" class="cursor-style-button" data-style="orbit" aria-label="Orbit dots" title="Orbit dots"><i class="fa-solid fa-atom"></i></button>
+          <button type="button" class="cursor-style-button" data-style="firing" aria-label="Firing sparks" title="Firing sparks"><i class="fa-solid fa-fire"></i></button>
+          <button type="button" class="cursor-style-button" data-style="rainbow" aria-label="Rainbow cursor" title="Rainbow"><i class="fa-solid fa-rainbow"></i></button>
         </div>
       </div>
       <ul id="online-visitors" class="online-visitors" aria-live="polite"><li class="online-empty">Connecting to the community…</li></ul>
