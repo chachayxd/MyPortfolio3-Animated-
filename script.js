@@ -453,3 +453,71 @@ document.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('error', (e) => {
     console.error('Portfolio error:', e.error);
 });
+
+// ===== WELCOME SCREEN + PRIVACY-FRIENDLY LOCAL INTERACTION =====
+function setupWelcomeAndCommunity() {
+    const screen = document.getElementById('welcome-screen');
+    const enter = document.getElementById('enter-portfolio');
+    const skip = document.getElementById('skip-intro');
+    const heart = document.getElementById('portfolio-heart');
+    const heartCount = document.getElementById('heart-count');
+    const total = document.getElementById('visitor-total');
+    const live = document.getElementById('visitor-live');
+
+    const dismissIntro = () => {
+        if (!screen || screen.classList.contains('is-leaving')) return;
+        screen.classList.add('is-leaving');
+        try { sessionStorage.setItem('joshuaPortfolioIntroSeen', '1'); } catch (_) {}
+        window.setTimeout(() => screen.remove(), 850);
+    };
+
+    if (screen) {
+        let alreadySeen = false;
+        try { alreadySeen = sessionStorage.getItem('joshuaPortfolioIntroSeen') === '1'; } catch (_) {}
+        if (alreadySeen) {
+            screen.remove();
+        } else {
+            enter?.addEventListener('click', dismissIntro);
+            skip?.addEventListener('click', dismissIntro);
+            screen.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') dismissIntro();
+            });
+            enter?.focus();
+        }
+    }
+
+    // Without a backend, this is deliberately local to this browser only.
+    // Configure a serverless API to make totals and hearts shared across visitors.
+    const storageKey = 'joshuaPortfolioLocalStats';
+    let stats = { visits: 0, hearts: 0, liked: false };
+    try {
+        stats = { ...stats, ...JSON.parse(localStorage.getItem(storageKey) || '{}') };
+        if (!sessionStorage.getItem('joshuaPortfolioVisitCounted')) {
+            stats.visits += 1;
+            sessionStorage.setItem('joshuaPortfolioVisitCounted', '1');
+            localStorage.setItem(storageKey, JSON.stringify(stats));
+        }
+    } catch (_) {}
+
+    if (total) total.textContent = stats.visits.toLocaleString() + ' visits on this browser';
+    if (live) live.textContent = 'You are browsing';
+
+    const updateHeart = () => {
+        if (!heart || !heartCount) return;
+        heart.classList.toggle('is-liked', !!stats.liked);
+        heart.setAttribute('aria-pressed', String(!!stats.liked));
+        const icon = heart.querySelector('i');
+        if (icon) icon.className = stats.liked ? 'fas fa-heart' : 'far fa-heart';
+        heartCount.textContent = String(stats.hearts || 0);
+    };
+    updateHeart();
+
+    heart?.addEventListener('click', () => {
+        stats.liked = !stats.liked;
+        stats.hearts = Math.max(0, (stats.hearts || 0) + (stats.liked ? 1 : -1));
+        try { localStorage.setItem(storageKey, JSON.stringify(stats)); } catch (_) {}
+        updateHeart();
+    });
+}
+
+document.addEventListener('DOMContentLoaded', setupWelcomeAndCommunity);
