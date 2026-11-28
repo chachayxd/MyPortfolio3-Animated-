@@ -634,3 +634,27 @@ body.portfolio-entered .community-widget{transform:translateY(0)!important}
 .pixel-aim-line.is-visible{opacity:.95}
 .pixel-board-frame.is-aiming{cursor:crosshair}
 @media(max-width:680px){.pixel-launcher{width:46px!important;height:40px!important}.pixel-bow-icon{width:36px;height:36px}}
+
+/* Final right-rail geometry: compact height with the Who's here dock below it. */
+.side-rail{
+  top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;
+  height:min(360px,calc(100dvh - 24px))!important;
+  max-height:calc(100dvh - 24px)!important;
+  justify-content:flex-start!important;
+}
+.side-rail-actions,.side-rail-links,.side-rail-bottom{flex:0 0 auto!important}
+@media(max-height:560px){
+  .side-rail{top:8px!important;bottom:8px!important;transform:none!important;height:auto!important;max-height:none!important}
+  .community-widget{top:auto!important;bottom:10px!important;right:58px!important}
+}
+@media(min-width:681px) and (min-height:561px){
+  .community-widget{top:calc(50% + 195px)!important;right:12px!important;bottom:auto!important}
+}
+@media(max-width:680px) and (min-height:561px){
+  .side-rail{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;height:min(360px,calc(100dvh - 24px))!important}
+  .community-widget{top:calc(50% + 195px)!important;right:8px!important;bottom:auto!important}
+}
+/* Keep the Community Canvas color and maker list inside the same outlined card. */
+.pixel-contributors-inline{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+.pixel-contributors-inline .pixel-card-heading{margin-bottom:8px}
+.pixel-contributors-inline .pixel-contributor-row{box-shadow:none}
