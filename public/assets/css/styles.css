@@ -274,3 +274,5 @@ html[data-theme="light"] .glass-card,html[data-theme="light"] .skill-card,html[d
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* Toga portrait fills the circular frame; the transparent studio portrait stays contained. */
+.portrait-button img.is-graduation { object-fit: cover; object-position: center 13%; }
