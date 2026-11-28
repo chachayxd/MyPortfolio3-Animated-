@@ -720,3 +720,8 @@ body.portfolio-entered .community-widget{transform:translateY(0)!important}
 @keyframes firingCursorFlicker{from{filter:brightness(.9) blur(.15px);transform:translate(-50%,-50%) scale(.92)}to{filter:brightness(1.25) blur(0);transform:translate(-50%,-50%) scale(1.08)}}
 @keyframes firingTrail{to{opacity:0;transform:translate(-50%,-50%) translateY(-14px) scale(.35)}}
 @keyframes rainbowParticleFade{to{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(160deg)}}
+
+/* The animated projectile's own icon points straight up; outer rotation aims it. */
+.pixel-board-stage .pixel-arrow i{transform:none!important}
+/* Only the bow drag should suppress touch scrolling; the grid itself remains scroll-friendly. */
+.pixel-board-stage .pixel-board-frame{touch-action:auto!important}
