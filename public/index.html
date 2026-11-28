@@ -1,446 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshua Babelonia | Portfolio</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070a12">
+  <meta name="description" content="Joshua Babelonia — Programmer, IT Instructor, and Graphic Designer. Explore my experience, education, projects, and training.">
+  <title>Joshua Babelonia | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <div class="background" aria-hidden="true">
+    <canvas id="dotsCanvas"></canvas>
+    <div class="background-grid"></div>
+    <div class="background-glow background-glow-one"></div>
+    <div class="background-glow background-glow-two"></div>
+  </div>
 
-    <!-- Welcome screen: shares the site's existing animated canvas background -->
-    <section id="welcome-screen" class="welcome-screen" aria-label="Welcome to my personal portfolio">
-        <div class="welcome-content">
-            <p class="welcome-kicker">WELCOME TO MY PERSONAL PORTFOLIO</p>
-            <h1>JOSHUA<br><span>BABELONIA</span></h1>
-            <div class="welcome-rule"></div>
-            <p class="welcome-role">PROGRAMMER <span>·</span> IT INSTRUCTOR <span>·</span> GRAPHIC DESIGNER</p>
-            <button id="enter-portfolio" class="enter-portfolio" type="button">
-                SCROLL OR CLICK TO EXPLORE <i class="fas fa-arrow-down"></i>
-            </button>
-            <p class="welcome-hint"><i class="fas fa-angle-double-down"></i> SCROLL DOWN TO ENTER</p>
-        </div>
-        <button id="skip-intro" class="skip-intro" type="button">Skip intro</button>
-    </section>
-
-    <!-- Live portfolio community: anonymous visitor nicknames and color-coded cursors -->
-    <aside class="community-widget" aria-label="Portfolio community">
-        <div class="community-bar">
-            <div class="community-stats">
-                <div class="community-stat">
-                    <strong id="monthly-visitors">—</strong>
-                    <span>VISITORS THIS MONTH</span>
-                </div>
-                <div class="community-stat">
-                    <strong id="current-viewers">—</strong>
-                    <span>VIEWERS ONLINE</span>
-                </div>
-            </div>
-            <button id="community-toggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="community-panel">
-                <i class="fas fa-users"></i><span>Who's here</span>
-            </button>
-            <button id="portfolio-heart" class="portfolio-heart" type="button" aria-pressed="false" aria-label="Like this portfolio">
-                <i class="far fa-heart"></i><span id="heart-count">0</span>
-            </button>
-        </div>
-        <div id="community-panel" class="community-panel" hidden>
-            <div class="community-panel-heading">
-                <div>
-                    <strong>PEOPLE HERE NOW</strong>
-                    <p><span class="live-dot"></span> Live visitor activity</p>
-                </div>
-                <span id="community-status" class="community-status">Connecting…</span>
-            </div>
-            <label class="visitor-name-label" for="visitor-name">Your display name <span>(optional)</span></label>
-            <input id="visitor-name" class="visitor-name-input" maxlength="18" autocomplete="nickname" placeholder="Choose a nickname">
-            <label class="cursor-share-toggle" for="share-cursor">
-                <input id="share-cursor" type="checkbox" checked>
-                <span>Share my color-coded cursor</span>
-            </label>
-            <p class="community-privacy-note">Your nickname and cursor are visible to other active visitors while this page is open. You can turn cursor sharing off anytime.</p>
-            <ul id="online-visitors" class="online-visitors" aria-live="polite">
-                <li class="online-empty">Connecting to the portfolio community…</li>
-            </ul>
-        </div>
-    </aside>
-    <div id="remote-cursors" class="remote-cursors" aria-hidden="true"></div>
-    <div id="local-cursor" class="local-cursor" aria-hidden="true"></div>
-    <div id="cursor-trail" class="cursor-trail" aria-hidden="true"></div>
-
-    <!-- Animated Background -->
-    <div class="background">
-        <canvas id="dotsCanvas"></canvas>
+  <section id="welcome-screen" class="welcome-screen" aria-label="Welcome to my personal portfolio">
+    <div class="welcome-orbit orbit-one"></div>
+    <div class="welcome-orbit orbit-two"></div>
+    <div class="welcome-content">
+      <span class="eyebrow"><span class="status-dot"></span> DIGITAL SPACE / 2026</span>
+      <p class="welcome-kicker">WELCOME TO MY PERSONAL PORTFOLIO</p>
+      <h1>JOSHUA<br><span>BABELONIA</span></h1>
+      <div class="welcome-divider"></div>
+      <p class="welcome-role">PROGRAMMER <i>·</i> IT INSTRUCTOR <i>·</i> GRAPHIC DESIGNER</p>
+      <button id="enter-portfolio" class="button button-primary welcome-button" type="button">EXPLORE PORTFOLIO <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="welcome-scroll-hint"><i class="fa-solid fa-angles-down"></i> SCROLL TO ENTER</p>
     </div>
+    <button id="skip-intro" class="skip-intro" type="button">Skip intro <i class="fa-solid fa-arrow-right"></i></button>
+  </section>
 
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#home" class="logo">Joshua Babelonia</a>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#certifications">Certifications</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </nav>
+  <div id="portfolio-main" class="portfolio-main">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="Joshua Babelonia home">
+          <span class="brand-mark">JB<span>.</span></span>
+          <span class="brand-copy"><strong>Joshua Babelonia</strong><small>PERSONAL PORTFOLIO</small></span>
+        </a>
+        <div class="header-actions">
+          <button id="heart-reaction" class="icon-button heart-button" type="button" aria-pressed="false" aria-label="Like my portfolio">
+            <i class="fa-regular fa-heart"></i><span id="header-heart-count">0</span>
+          </button>
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to light mode" title="Toggle light and dark mode"><i class="fa-solid fa-moon"></i></button>
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-dropdown"><span>MENU</span><i class="fa-solid fa-bars"></i></button>
         </div>
+        <nav id="nav-dropdown" class="nav-dropdown" aria-label="Main navigation" hidden>
+          <a href="#home"><span>01</span> Home</a>
+          <a href="#about"><span>02</span> About</a>
+          <a href="#skills"><span>03</span> Skills</a>
+          <a href="#experience"><span>04</span> Work Experience</a>
+          <a href="#education"><span>05</span> Education</a>
+          <a href="#certifications"><span>06</span> Certifications & Training</a>
+          <a href="#projects"><span>07</span> Projects</a>
+          <a href="#contact"><span>08</span> Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Joshua Babelonia</h1>
-                    <h3>Programmer · IT Instructor · Graphic Designer</h3>
-                    <p>I leverage my technical skills and academic knowledge in dynamic IT environments, contributing to organizational success while gaining practical experience. Passionate about continuous learning and innovation.</p>
-                    <div class="hero-btns">
-                        <a href="#projects" class="btn">View Projects <i class="fas fa-arrow-right"></i></a>
-                        <a href="#contact" class="btn btn-outline">Get In Touch  <i class="fas fa-paper-plane"></i></a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="profile-container">
-                        <div class="profile-glow-container">
-                            <div class="profile-outer-glow"></div>
-                            <div class="profile-inner-glow"></div>
-                        </div>
-                        <div class="profile-image-wrapper">
-                            <img src="assets/images/profile/Profile-Picture.png" alt="Joshua Babelonia" class="profile-image">
-                            <div class="profile-shine"></div>
-                            <div class="profile-frame"></div>
-                        </div>
-                        
-                        <!-- Floating Elements -->
-                        <div class="floating-elements">
-                            <div class="floating-element element-1">
-                                <i class="fab fa-js"></i>
-                            </div>
-                            <div class="floating-element element-2">
-                                <i class="fab fa-react"></i>
-                            </div>
-                            <div class="floating-element element-3">
-                                <i class="fab fa-node-js"></i>
-                            </div>
-                            <div class="floating-element element-4">
-                                <i class="fas fa-database"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <main>
+      <section id="home" class="hero-section section-shell">
+        <div class="hero-copy reveal">
+          <span class="section-kicker"><span class="kicker-line"></span> IT PORTFOLIO / 2026</span>
+          <p class="hero-pretitle">Hello, I’m</p>
+          <h2>Joshua <span>Babelonia</span></h2>
+          <p class="hero-roles">PROGRAMMER <b>·</b> IT INSTRUCTOR <b>·</b> GRAPHIC DESIGNER</p>
+          <p class="hero-description">I leverage my technical skills and academic knowledge in dynamic IT environments, contributing to organizational success while gaining practical experience. I value continuous learning, innovation, integrity, and excellence.</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#projects">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="button button-ghost" href="assets/documents/Resume-Babelonia-10-2025.pdf" target="_blank" rel="noopener">View Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+          <div class="social-row" aria-label="Social links">
+            <a href="https://github.com/chachayxd" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/joshua-babelonia-40b91b2b8/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/chaaaayyy14" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/chaaaayyy_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
         </div>
-    </section>
+        <div class="hero-visual reveal">
+          <div class="portrait-orbit">
+            <span class="orbit-ring orbit-ring-one"></span><span class="orbit-ring orbit-ring-two"></span>
+            <span class="orbit-node node-one"><i class="fa-brands fa-js"></i></span>
+            <span class="orbit-node node-two"><i class="fa-brands fa-react"></i></span>
+            <span class="orbit-node node-three"><i class="fa-brands fa-node-js"></i></span>
+            <span class="orbit-node node-four"><i class="fa-solid fa-database"></i></span>
+            <button id="profile-photo-switch" class="portrait-button" type="button" aria-label="Switch to graduation portrait">
+              <img id="profile-photo" src="assets/images/profile/Profile-Picture.png" alt="Joshua Babelonia professional portrait">
+              <span class="portrait-photo-hint"><i class="fa-solid fa-repeat"></i> CLICK TO CHANGE PHOTO</span>
+            </button>
+          </div>
+          <div class="portrait-caption"><span class="status-dot"></span><span id="portrait-caption-text">Programmer · IT Instructor · Graphic Designer</span></div>
+        </div>
+        <a class="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><i class="fa-solid fa-arrow-down"></i></a>
+      </section>
 
-    <!-- About Section -->
-    <section id="about" class="about fade-in-section">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <p>I am an Information Technology graduate from Universidad de Manila College with experience in graphic design, technical support, customer service, and software development. I'm passionate about creating efficient solutions and enhancing user experiences through technology.</p>
-                <p>My career objectives include leveraging my technical skills in a dynamic IT environment, enhancing my expertise in IT solutions, cybersecurity, or software development, and joining a company that values continuous learning and innovation.</p>
-            </div>
+      <section id="about" class="content-section section-shell">
+        <div class="section-heading reveal"><span class="section-kicker">01 / ABOUT</span><h2>Get to know <span>me.</span></h2><p>A little background about my professional journey and the goals that keep me learning.</p></div>
+        <div class="about-grid">
+          <article class="glass-card about-card reveal">
+            <span class="card-index">PROFILE</span>
+            <h3>Technology, education, and creative work.</h3>
+            <p>I am an Information Technology graduate from Universidad de Manila College and currently pursuing a Master in Information Technology at Systems Plus College Foundation. My experience includes IT instruction, graphic design, administrative support, technical support, and customer service.</p>
+            <p>My career goals are to apply my technical skills in a dynamic IT environment, continue developing my knowledge in IT solutions, cybersecurity, and software development, and contribute to organizations that value learning, integrity, and excellence.</p>
+          </article>
+          <aside class="about-side">
+            <div class="mini-info glass-card reveal"><span class="mini-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><small>EDUCATION</small><strong>BS Information Technology</strong><p>MIT — In Progress</p></div></div>
+            <div class="mini-info glass-card reveal"><span class="mini-icon"><i class="fa-solid fa-chalkboard-user"></i></span><div><small>CURRENT ROLE</small><strong>Part-Time Faculty</strong><p>SPCF · College of Computing and Information Sciences</p></div></div>
+            <div class="mini-info glass-card reveal"><span class="mini-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>BASED IN</small><strong>Angeles City, Pampanga</strong><p>Philippines</p></div></div>
+          </aside>
         </div>
-    </section>
+      </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills fade-in-section">
-        <div class="container">
-            <h2>Skills & Technologies</h2>
-            <div class="skills-categories">
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Programming & Development</h3>
-                    <ul class="skill-list">
-                        <li><i class="fas fa-check skill-icon"></i> Basic Programming</li>
-                        <li><i class="fas fa-check skill-icon"></i> System Design</li>
-                        <li><i class="fas fa-check skill-icon"></i> Android App Development</li>
-                        <li><i class="fas fa-check skill-icon"></i> Database Integration</li>
-                        <li><i class="fas fa-check skill-icon"></i> Game Development</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-palette"></i> Design & Multimedia</h3>
-                    <ul class="skill-list">
-                        <li><i class="fas fa-check skill-icon"></i> Graphic Design</li>
-                        <li><i class="fas fa-check skill-icon"></i> UI/UX Design</li>
-                        <li><i class="fas fa-check skill-icon"></i> Video Editing</li>
-                        <li><i class="fas fa-check skill-icon"></i> Adobe Photoshop</li>
-                        <li><i class="fas fa-check skill-icon"></i> Canva</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> Technical & Professional</h3>
-                    <ul class="skill-list">
-                        <li><i class="fas fa-check skill-icon"></i> Technical Support</li>
-                        <li><i class="fas fa-check skill-icon"></i> Customer Service</li>
-                        <li><i class="fas fa-check skill-icon"></i> Problem-Solving</li>
-                        <li><i class="fas fa-check skill-icon"></i> Effective Communication</li>
-                        <li><i class="fas fa-check skill-icon"></i> Adaptability</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+      <section id="skills" class="content-section section-shell">
+        <div class="section-heading reveal"><span class="section-kicker">02 / SKILLS</span><h2>Core skills & <span>expertise.</span></h2><p>Skills stated in my current resume.</p></div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience fade-in-section">
-        <div class="container">
-            <h2>Work Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="timeline-date">March – October 2025</span>
-                        <h3>GIP – Government Internship Program</h3>
-                        <p>Department of Labor and Employment, near Intramuros, Manila</p>
-                        <p>Graphic Design creating social media graphics and edited video content. Provided administrative support in Office of the Director and technical support for live stream setups.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="timeline-date">October 2024 – January 2025</span>
-                        <h3>Advisor I, Customer Service</h3>
-                        <p>Concentrix Glorietta 5, near Ayala Avenue</p>
-                        <p>Handled AT&T prepaid inbound calls for customers, assisting with account inquiries, payments, SIM activations, and device troubleshooting.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="timeline-date">June 2023 – February 2024</span>
-                        <h3>Service Crew</h3>
-                        <p>McDonald's P. Campa near Morayta</p>
-                        <p>Utilized problem-solving skills to resolve customer concerns efficiently, ensuring smooth service operations during peak hours.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="timeline-date">October – December 2022</span>
-                        <h3>Customer Service Representative</h3>
-                        <p>Alorica Mezza near SM Sta. Mesa</p>
-                        <p>Handled Amazon Account customer inquiries with effective communication, resolving issues promptly and providing personalized solutions.</p>
-                    </div>
-                </div>
-            </div>
+      <section id="experience" class="content-section experience-section section-shell">
+        <div class="section-heading experience-heading reveal"><span class="section-kicker">03 / CAREER JOURNEY</span><h2>Work <span>experience.</span></h2><p>Scroll vertically to move horizontally through my professional experience.</p></div>
+        <div id="experience-stage" class="experience-stage">
+          <div class="experience-pin">
+            <div class="experience-rail-top"><span class="rail-label"><i class="fa-solid fa-briefcase"></i> PROFESSIONAL EXPERIENCE</span><div class="rail-controls"><button id="experience-prev" type="button" aria-label="Previous experience"><i class="fa-solid fa-arrow-left"></i></button><button id="experience-next" type="button" aria-label="Next experience"><i class="fa-solid fa-arrow-right"></i></button></div></div>
+            <div class="experience-viewport"><div id="experience-track" class="experience-track"></div></div>
+            <div class="experience-progress"><span id="experience-progress-bar"></span></div>
+            <div class="experience-years"><span>2026</span><span>2025</span><span>2024</span><span>2023</span><span>2022</span></div>
+            <p class="experience-scroll-note"><i class="fa-solid fa-arrows-left-right"></i> KEEP SCROLLING TO EXPLORE THE TIMELINE</p>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="certifications fade-in-section">
-        <div class="container">
-            <h2>Certifications</h2>
-            <div class="certifications-grid">
-                <div class="cert-card">
-                    <div class="cert-header">
-                        <h3>CISCO – Networking Basics</h3>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-issuer">
-                            <i class="fab fa-cisco"></i>
-                            <span>Cisco Networking Academy</span>
-                        </div>
-                        <p>Certificate of course completion through Cisco Networking Academy under DICT-ITU DTC Initiative</p>
-                        <span class="cert-date">Issued: September 2025</span>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-header">
-                        <h3>CISCO – Introduction to Modern AI</h3>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-issuer">
-                            <i class="fab fa-cisco"></i>
-                            <span>Cisco Networking Academy</span>
-                        </div>
-                        <p>Certificate of course completion through Cisco Networking Academy under DICT-ITU DTC Initiative</p>
-                        <span class="cert-date">Issued: September 2025</span>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-header">
-                        <h3>Microsoft AI Course (Azure AI Fundamentals)</h3>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-issuer">
-                            <i class="fab fa-microsoft"></i>
-                            <span>TESDA Online Program</span>
-                        </div>
-                        <p>Completed the course on Microsoft Azure AI fundamentals through the TESDA Online Program.</p>
-                        <span class="cert-date">Issued: July 2025</span>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-header">
-                        <h3>Introduction to CSS</h3>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-issuer">
-                            <i class="fab fa-css3-alt"></i>
-                            <span>TESDA Online Program</span>
-                        </div>
-                        <p>Completed the course in Intro to CSS through the TESDA Online Program.</p>
-                        <span class="cert-date">Issued: July 2025</span>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-header">
-                        <h3>Installing and Configuring Computer Systems</h3>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-issuer">
-                            <i class="fas fa-desktop"></i>
-                            <span>TESDA Online Program</span>
-                        </div>
-                        <p>Completed the course on computer systems installation and configuration through the TESDA Online Program.</p>
-                        <span class="cert-date">Issued: July 2025</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      <section id="education" class="content-section section-shell">
+        <div class="section-heading reveal"><span class="section-kicker">04 / EDUCATION</span><h2>Academic <span>background.</span></h2><p>Education information as listed in my resume.</p></div>
+        <div id="education-grid" class="education-grid"></div>
+      </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects fade-in-section">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card" data-title="GMC Shop: Car Wash Management System" 
-                     data-img="assets/images/projects/carwash-picture.jpg" 
-                     data-details="An Android Mobile-Based Application for a Car Wash Management System - Capstone Project"
-                     data-tech="Android,Figma,Firebase,UI/UX Design"
-                     data-live-link="#"
-                     data-repo-link="#">
-                    <div class="project-img">
-                        <img src="assets/images/projects/carwash-picture.jpg" alt="GMC Shop App">
-                    </div>
-                    <div class="project-content">
-                        <h3>GMC Shop: Car Wash Management System</h3>
-                        <p>An Android Mobile-Based Application for a Car Wash Management System - Capstone Project</p>
-                        <div class="project-tech">
-                            <!-- Will be populated by JavaScript -->
-                        </div>
-                        <div class="project-links">
-                            <button class="btn view-details-btn">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-title="Jump Master: 2D Adventure Arcade Game" 
-                     data-img="assets/images/projects/2dgame-picture.jpg" 
-                     data-details="Software Engineering Project - Designed key visual elements and user interface screens"
-                     data-tech="Game Development,UI Design,Graphic Design"
-                     data-live-link="#"
-                     data-repo-link="#">
-                    <div class="project-img">
-                       <img src="assets/images/projects/2dgame-picture.jpg" alt="Jump Master Game">
-                    </div>
-                    <div class="project-content">
-                        <h3>Jump Master: 2D Adventure Arcade Game</h3>
-                        <p>Software Engineering Project - Designed key visual elements and user interface screens</p>
-                        <div class="project-tech">
-                            <!-- Will be populated by JavaScript -->
-                        </div>
-                        <div class="project-links">
-                            <button class="btn view-details-btn">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-title="DOLE Media & Design Projects" 
-                     data-img="assets/images/projects/dolexplain-picture.jpg" 
-                     data-details="Created social media graphics, edited video content ('DOLE Explain' series), and designed infographics/posters for public awareness campaigns"
-                     data-tech="Adobe Photoshop,Canva,Video Editing,Graphic Design"
-                     data-live-link="#"
-                     data-repo-link="#">
-                    <div class="project-img">
-                       <img src="assets/images/projects/dolexplain-picture.jpg" alt="DOLE Xplain Series">
-                    </div>
-                    <div class="project-content">
-                        <h3>DOLE Media & Design Projects</h3>
-                        <p>Created social media graphics, edited video content ("DOLE Explain" series), and designed infographics/posters for public awareness campaigns</p>
-                        <div class="project-tech">
-                            <!-- Will be populated by JavaScript -->
-                        </div>
-                        <div class="project-links">
-                            <button class="btn view-details-btn">View Details</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <section id="certifications" class="content-section section-shell">
+        <div class="section-heading reveal"><span class="section-kicker">05 / PROFESSIONAL DEVELOPMENT</span><h2>Certificates & <span>training.</span></h2><p>Training, seminars, and course completions from my current resume.</p></div>
+        <div class="certificate-toolbar">
+          <div id="certificate-filters" class="filter-row" aria-label="Filter certificates">
+            <button class="filter-chip active" data-filter="all" type="button">All <span>15</span></button>
+            <button class="filter-chip" data-filter="education" type="button">Education & Teaching</button>
+            <button class="filter-chip" data-filter="government" type="button">Government & ICT</button>
+            <button class="filter-chip" data-filter="technical" type="button">Technical Courses</button>
+          </div>
+          <span id="certificate-count" class="certificate-count">15 ENTRIES</span>
         </div>
-    </section>
+        <div id="certifications-grid" class="certifications-grid"></div>
+      </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact fade-in-section">
-        <div class="container">
-            <div class="contact-content">
-                <h2>Get In Touch</h2>
-                <p>I'm always interested in new opportunities and collaborations. Whether you have a project in mind or just want to say hello, feel free to reach out!</p>
-                <div class="contact-buttons">
-                    <a href="mailto:joshuababelonia20@gmail.com" class="btn">Send Email <i class="fas fa-paper-plane"></i></a>
-                    <a href="assets/documents/Resume-Babelonia-10-2025.pdf" download class="btn btn-outline">Download Resume</a>
-                </div>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/chaaaayyy14" class="social-link">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="https://www.instagram.com/chaaaayyy_/" class="social-link">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://github.com/chachayxd" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/joshua-babelonia-40b91b2b8/" class="social-link">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+      <section id="projects" class="content-section section-shell">
+        <div class="section-heading reveal"><span class="section-kicker">06 / SELECTED WORK</span><h2>Projects & <span>creative work.</span></h2><p>Academic and professional projects listed in my resume.</p></div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <a href="#home" class="footer-logo">Joshua Babelonia</a>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#certifications">Certifications</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                <p class="copyright">© 2026 Joshua Babelonia. All rights reserved.</p>
-            </div>
+      <section id="contact" class="content-section contact-section section-shell">
+        <div class="contact-panel reveal">
+          <span class="section-kicker">07 / GET IN TOUCH</span>
+          <h2>Let's build something <span>meaningful.</span></h2>
+          <p>I'm open to professional opportunities, collaborations, and conversations about technology, teaching, and design.</p>
+          <a class="button button-primary" href="mailto:joshuababelonia20@gmail.com">Send me an email <i class="fa-solid fa-paper-plane"></i></a>
+          <div class="contact-email"><i class="fa-regular fa-envelope"></i> joshuababelonia20@gmail.com</div>
         </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">JB<span>.</span></span><span class="brand-copy"><strong>Joshua Babelonia</strong><small>PERSONAL PORTFOLIO</small></span></a>
+      <p>© <span id="current-year">2026</span> Joshua Babelonia. All rights reserved.</p>
+      <a href="#home" class="back-top">BACK TO TOP <i class="fa-solid fa-arrow-up"></i></a>
     </footer>
+  </div>
 
-    <!-- Scroll to Top Button -->
-    <button id="scrollToTopBtn" title="Go to top" aria-label="Scroll to top of the page">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+  <aside class="community-widget" aria-label="Portfolio visitors and reactions">
+    <div class="community-bar">
+      <div class="community-stat"><strong id="monthly-visitors">—</strong><span>THIS MONTH</span></div>
+      <div class="community-divider"></div>
+      <div class="community-stat"><strong id="current-viewers">—</strong><span>ONLINE NOW</span></div>
+      <button id="community-toggle" class="community-open" type="button" aria-expanded="false" aria-controls="community-panel"><i class="fa-solid fa-users"></i><span>Who's here</span></button>
+    </div>
+    <div id="community-panel" class="community-panel" hidden>
+      <div class="community-panel-heading"><div><strong>PEOPLE BROWSING NOW</strong><small><span class="status-dot"></span> Live visitor activity</small></div><span id="community-status">Connecting…</span></div>
+      <label class="field-label" for="visitor-name">Your display name <small>(optional)</small></label>
+      <input id="visitor-name" class="visitor-name-input" maxlength="18" autocomplete="nickname" placeholder="e.g. TechLearner">
+      <div class="cursor-settings"><div><strong>Cursor color</strong><span>Choose your own color</span></div><input id="cursor-color-picker" type="color" value="#38bdf8" aria-label="Choose cursor color"></div>
+      <div id="cursor-swatches" class="cursor-swatches" aria-label="Preset cursor colors">
+        <button type="button" data-color="#38bdf8" aria-label="Cyan cursor"></button><button type="button" data-color="#a78bfa" aria-label="Violet cursor"></button><button type="button" data-color="#34d399" aria-label="Green cursor"></button><button type="button" data-color="#fb7185" aria-label="Pink cursor"></button><button type="button" data-color="#fbbf24" aria-label="Gold cursor"></button><button type="button" data-color="#f472b6" aria-label="Magenta cursor"></button>
+      </div>
+      <label class="share-cursor"><input id="share-cursor" type="checkbox" checked><span>Let other visitors see my cursor</span></label>
+      <ul id="online-visitors" class="online-visitors" aria-live="polite"><li class="online-empty">Connecting to the community…</li></ul>
+      <p class="privacy-note">Visitors appear by optional nickname or an anonymous guest label. Cursor sharing can be switched off anytime; no browser fingerprint or real identity is collected.</p>
+    </div>
+  </aside>
 
-    <!-- Project Modal -->
-    <div id="projectModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <img id="modalImg" src="" alt="Project Image">
-            <h3 id="modalTitle"></h3>
-            <div id="modalTech" class="project-tech"></div>
-            <p id="modalDetails"></p>
-            <div class="modal-links">
-                <a id="modalLiveLink" href="#" class="btn" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-external-link-alt"></i></a>
-                <a id="modalRepoLink" href="#" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub Repo <i class="fab fa-github"></i></a>
-            </div>
-        </div>
-    </div>    
-
-    <script src="assets/js/script.js"></script>
+  <div id="remote-cursors" class="remote-cursors" aria-hidden="true"></div>
+  <div id="cursor-trail" class="cursor-trail" aria-hidden="true"></div>
+  <div id="cursor-follower" class="cursor-follower" aria-hidden="true"></div>
+  <div id="local-cursor" class="local-cursor" aria-hidden="true"></div>
+  <script src="assets/js/script.js"></script>
 </body>
 </html>

@@ -1,735 +1,277 @@
-// ===== PORTFOLIO APPLICATION =====
-class PortfolioApp {
-    constructor() {
-        this.canvas = document.getElementById('dotsCanvas');
-        this.ctx = this.canvas.getContext('2d');
-        this.animationFrameId = null;
-        this.dots = [];
-        this.mouse = { x: 0, y: 0, radius: 150, active: false };
-        this.colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
-        
-        this.init();
-    }
+// Joshua Babelonia — portfolio interactions
+(() => {
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-    init() {
-        this.setupCanvas();
-        this.setupNavigation();
-        this.setupScrollEffects();
-        this.setupProjectModals();
-        this.setupProfileEffects();
-        this.setupAnimations();
-    }
+  const experience = [
+    { date:"July 2026 – Present", role:"Part-Time Faculty", organization:"College of Computing and Information Sciences (CCIS), Systems Plus College Foundation (SPCF), Angeles City", summary:"Conduct lectures and facilitate classroom and laboratory sessions in information technology-related subjects.", bullets:["Develop lesson materials, presentations, learning activities, and assessments.","Assess and monitor student performance through quizzes, examinations, projects, and practical activities.","Use digital tools to enhance teaching and learning."], icon:"fa-chalkboard-user", current:true },
+    { date:"October 2025 – November 2026", role:"Full-Time Instructor — ICSLIS Faculty", organization:"Information and Computing Studies / Library and Information Science Faculty, City College of Angeles (CCA), Angeles City", summary:"Delivered lectures and facilitated laboratory sessions in information technology-related subjects.", bullets:["Developed course materials, lesson plans, assessments, and instructional resources.","Evaluated student performance through quizzes, examinations, projects, and practical activities.","Used digital tools and learning management systems and participated in academic planning and faculty activities."], icon:"fa-building-columns" },
+    { date:"March – October 2025", role:"GIP — Government Internship Program", organization:"Department of Labor and Employment (DOLE), near Intramuros, Manila", summary:"Provided graphic design, administrative support, and technical support.", bullets:["Created social media graphics, video content, infographics, posters, and public-awareness materials using Adobe Photoshop and Canva.","Supported the Office of the Director with document tracking, receiving and forwarding files, front-desk duties, and daily operations.","Assisted live-stream setups for DOLE AFP Radio and press events, configured equipment, and managed on-screen text."], icon:"fa-landmark" },
+    { date:"October 2024 – January 2025", role:"Advisor I, Customer Service", organization:"Concentrix Glorietta 5, near Ayala Avenue", summary:"Handled AT&T prepaid inbound calls and supported customers with account and technical concerns.", bullets:["Assisted with account inquiries, payments, SIM activations, promo enrollments, and device troubleshooting.","Provided support for network, device, and data issues and documented cases in AT&T CRM systems.","Promoted offers, add-ons, and auto-pay programs while protecting customer data."], icon:"fa-headset" },
+    { date:"October – December 2022", role:"Customer Service Representative", organization:"Alorica Mezza, near SM Sta. Mesa", summary:"Handled Amazon account customer inquiries and provided personalized solutions.", bullets:["Resolved customer concerns promptly and communicated clearly in line with service policies.","Worked with team members and supervisors to escalate complex cases and improve customer experience."], icon:"fa-headset" }
+  ];
+  const education = [
+    { school:"Systems Plus College Foundation (SPCF)", course:"Master in Information Technology (MIT)", location:"Sta. Isabel Bldg., Balibago, Angeles City", status:"IN PROGRESS", icon:"fa-graduation-cap" },
+    { school:"Universidad de Manila College", course:"Bachelor of Science in Information Technology", location:"659 Cecilia Muñoz St., Ermita, Manila", status:"COMPLETED", icon:"fa-university" }
+  ];
+  const skills = [
+    ["Basic Programming","fa-code","Programming fundamentals and logical problem-solving."],
+    ["System Design","fa-diagram-project","Planning and structuring software and information systems."],
+    ["Online and Product Research","fa-magnifying-glass","Researching tools, products, and technical information."],
+    ["Technical Proficiency in IT Systems and Tools","fa-laptop-code","Working with digital tools and information technology systems."],
+    ["Customer Service Excellence","fa-headset","Responding to customer needs with care and professionalism."],
+    ["Effective Communication Skills","fa-comments","Communicating clearly with students, colleagues, and customers."],
+    ["Adaptability and Quick Learning","fa-bolt","Adjusting to new tools, environments, and responsibilities."],
+    ["Problem-Solving","fa-lightbulb","Identifying issues and applying practical solutions."]
+  ];
+  const certificates = [
+    {title:"Empowering Educators as Mental Health Gatekeepers: The R.A.C.E. Against Suicide Training Program",date:"October 2026",provider:"SPCF-ACAPSU",category:"education",detail:"Participated in the mental health and suicide prevention seminar-training conducted by SPCF-ACAPSU."},
+    {title:"Basic Computer Skills Training Program — Computer Course Program (ACLIC–Tec4ED Center)",date:"June 2026",provider:"Angeles City Library in partnership with DICT",category:"government",detail:"Certificate of Appreciation for serving as a facilitator."},
+    {title:"FUXION: REXET — Unfiltered Insights: What Teachers Can Learn from Vloggers About Student Engagement",date:"April 2026",provider:"City College of Angeles",category:"education",detail:"Certificate of attendance at the FUXION: REXET conference."},
+    {title:"FUXION: REXET — Using AI to Enhance Student Learning Experiences: Practical Applications for Teachers",date:"April 2026",provider:"City College of Angeles",category:"education",detail:"Certificate of attendance at the FUXION: REXET conference."},
+    {title:"FUXION: REXET — Empowering Educators: Strengthening Instructional Support Systems for Effective Teaching",date:"April 2026",provider:"City College of Angeles",category:"education",detail:"Certificate of attendance at the FUXION: REXET conference."},
+    {title:"FUXION: REXET — Sustainable Teaching: Thriving as an Educator in a Fast-Changing World",date:"April 2026",provider:"City College of Angeles",category:"education",detail:"Certificate of attendance at the FUXION: REXET conference."},
+    {title:"Learning ChatGPT for Government Employees",date:"October 2025",provider:"Department of Information and Communications Technology (DICT)",category:"government",detail:"Certificate of participation in a 4-hour information session conducted by the DICT."},
+    {title:"Introduction to Cybersecurity",date:"October 2025",provider:"Department of Information and Communications Technology (DICT)",category:"technical",detail:"Certificate of participation in a 4-hour information session conducted by the DICT."},
+    {title:"ICT Project Management",date:"October 2025",provider:"Department of Information and Communications Technology (DICT)",category:"technical",detail:"Certificate of participation in a 4-hour information session conducted by the DICT."},
+    {title:"CISCO — Networking Basics",date:"September 2025",provider:"Cisco Networking Academy · DICT-ITU DTC Initiative",category:"technical",document:"assets/documents/certificates/Networking-Basics-certificate.pdf",detail:"Certificate of course completion through Cisco Networking Academy under the DICT-ITU DTC Initiative."},
+    {title:"CISCO — Introduction to Modern AI",date:"September 2025",provider:"Cisco Networking Academy · DICT-ITU DTC Initiative",category:"technical",document:"assets/documents/certificates/Intro-to-Modern-AI-certificate.pdf",detail:"Certificate of course completion through Cisco Networking Academy under the DICT-ITU DTC Initiative."},
+    {title:"TESDA Certificate of Completion — Microsoft Artificial Intelligence Course (Azure AI Fundamentals)",date:"July 2025",provider:"TESDA Online Program",category:"technical",document:"assets/documents/certificates/Microsoft-AI-Course-(Azure-AI-Fundamentals)-Certficate.pdf",detail:"Completed the Microsoft Azure AI Fundamentals course through the TESDA Online Program."},
+    {title:"TESDA Certificate of Completion — Introduction to CSS",date:"July 2025",provider:"TESDA Online Program",category:"technical",document:"assets/documents/certificates/Introduction-to-CSS-certificate.pdf",detail:"Completed the Introduction to CSS course through the TESDA Online Program."},
+    {title:"TESDA Certificate of Completion — Installing and Configuring Computer Systems",date:"July 2025",provider:"TESDA Online Program",category:"technical",document:"assets/documents/certificates/Installing-and-Configuring-Computer-Systems-certificate.pdf",detail:"Completed the course on computer systems installation and configuration through the TESDA Online Program."},
+    {title:"Learning Session on Effective Government Communication Materials",date:"June 2025",provider:"Department of Labor and Employment — Central Building",category:"government",detail:"Certificate of participation in the seminar on effective government communication materials."}
+  ];
+  const projects = [
+    {title:"#DOLEXplain: DOLE Digital Media & Public Information Program",type:"MEDIA & DESIGN PROJECT",image:"assets/images/projects/dolexplain-picture.jpg",icon:"fa-photo-film",description:"Professional media and design work for public information and awareness campaigns.",bullets:["Produced and edited video content and digital materials for the official DOLE Facebook page.","Designed professional graphics, infographics, and promotional materials for public information campaigns."]},
+    {title:"GMC Shop: An Android Mobile-Based Application for a Car Wash Management System",type:"CAPSTONE PROJECT · COMPLETED AND PRESENTED",image:"assets/images/projects/carwash-picture.jpg",icon:"fa-car",description:"An Android mobile application for a car wash management system.",bullets:["Designed the application interface using Figma, focusing on usability and user experience.","Contributed to Firebase database integration, system documentation, appointment scheduling, and payment processing."]},
+    {title:"Jump Master: 2D Adventure Arcade Game",type:"SOFTWARE ENGINEERING PROJECT",image:"assets/images/projects/2dgame-picture.jpg",icon:"fa-gamepad",description:"A 2D adventure arcade game developed as a software engineering project.",bullets:["Developed visual assets, including the game logo, brochure, and user interface designs.","Contributed to game mechanics, interface design, and overall user experience to support intuitive navigation and engaging gameplay."]}
+  ];
 
-    // ===== CANVAS BACKGROUND =====
-    setupCanvas() {
-        this.resizeCanvas();
-        window.addEventListener('resize', () => this.resizeCanvas());
-        this.createDots(80);
-        this.animate();
-        
-        // Mouse interactions
-        this.canvas.addEventListener('mousemove', (e) => {
-            this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY;
-            this.mouse.active = true;
-        });
+  function renderExperience() {
+    const track = $("#experience-track");
+    if (!track) return;
+    track.innerHTML = experience.map(item => `<article class="experience-card ${item.current ? "current" : ""}"><div class="experience-topline"><span class="experience-icon"><i class="fa-solid ${item.icon}"></i></span><span class="experience-date">${item.date}</span></div><h3>${item.role}</h3><p class="experience-org">${item.organization}</p><p class="experience-summary">${item.summary}</p><ul>${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul></article>`).join("");
+  }
+  function renderEducation() {
+    const grid = $("#education-grid");
+    if (!grid) return;
+    grid.innerHTML = education.map(item => `<article class="education-card reveal"><span class="education-mark"><i class="fa-solid ${item.icon}"></i></span><div><h3>${item.school}</h3><p class="education-course">${item.course}</p><p class="education-location">${item.location}</p><span class="education-status">${item.status}</span></div></article>`).join("");
+  }
+  function renderSkills() {
+    const grid = $("#skills-grid");
+    if (!grid) return;
+    grid.innerHTML = skills.map(([name,icon,detail]) => `<article class="skill-card reveal"><i class="fa-solid ${icon}"></i><h3>${name}</h3><p>${detail}</p></article>`).join("");
+  }
+  function renderCertificates(filter = "all") {
+    const grid = $("#certifications-grid");
+    const count = $("#certificate-count");
+    if (!grid) return;
+    const shown = certificates.filter(item => filter === "all" || item.category === filter);
+    grid.innerHTML = shown.map(item => `<article class="certificate-card reveal"><div class="certificate-meta"><span class="certificate-category">${item.category === "education" ? "EDUCATION & TEACHING" : item.category === "government" ? "GOVERNMENT / ICT" : "TECHNICAL COURSE"}</span><span class="certificate-date">${item.date}</span></div><h3>${item.title}</h3><p>${item.detail}</p><span class="certificate-provider">${item.provider}</span>${item.document ? `<a class="certificate-view" href="${item.document}" target="_blank" rel="noopener">VIEW CERTIFICATE <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ""}</article>`).join("");
+    if (count) count.textContent = `${shown.length} OF ${certificates.length} ENTRIES`;
+    observeReveals();
+  }
+  function renderProjects() {
+    const grid = $("#projects-grid");
+    if (!grid) return;
+    grid.innerHTML = projects.map(item => `<article class="project-card reveal"><div class="project-art"><img src="${item.image}" alt="${item.title}" loading="lazy"><i class="fa-solid ${item.icon}"></i></div><div class="project-content"><span class="project-type">${item.type}</span><h3>${item.title}</h3><p>${item.description}</p><ul class="project-points">${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul></div></article>`).join("");
+  }
+  function observeReveals() {
+    const targets = $$(".reveal:not(.observed)");
+    if (!("IntersectionObserver" in window)) { targets.forEach(t => t.classList.add("visible")); return; }
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible","observed"); observer.unobserve(entry.target); }
+    }), { threshold: .1 });
+    targets.forEach(t => observer.observe(t));
+  }
 
-        this.canvas.addEventListener('mouseleave', () => {
-            this.mouse.active = false;
-        });
-
-        // Performance optimization
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                cancelAnimationFrame(this.animationFrameId);
-            } else {
-                this.animate();
-            }
-        });
-    }
-
-    resizeCanvas() {
-        this.canvas.width = window.innerWidth;
-        this.canvas.height = window.innerHeight;
-    }
-
-    createDots(count) {
-        for (let i = 0; i < count; i++) {
-            this.dots.push(new Dot(this.canvas, this.colors));
-        }
-    }
-
-    animate() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        
-        // Update and draw dots
-        this.dots.forEach(dot => {
-            dot.update(this.mouse);
-            dot.draw(this.ctx);
-        });
-        
-        this.drawLines();
-        this.animationFrameId = requestAnimationFrame(() => this.animate());
-    }
-
-    drawLines() {
-        for (let i = 0; i < this.dots.length; i++) {
-            for (let j = i + 1; j < this.dots.length; j++) {
-                const dx = this.dots[i].x - this.dots[j].x;
-                const dy = this.dots[i].y - this.dots[j].y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-                
-                if (distance < 100) {
-                    this.ctx.beginPath();
-                    this.ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance/100})`;
-                    this.ctx.lineWidth = 0.5;
-                    this.ctx.moveTo(this.dots[i].x, this.dots[i].y);
-                    this.ctx.lineTo(this.dots[j].x, this.dots[j].y);
-                    this.ctx.stroke();
-                }
-            }
-        }
-    }
-
-    // ===== NAVIGATION =====
-    setupNavigation() {
-        this.mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        this.navLinks = document.querySelector('.nav-links');
-        this.menuIcon = this.mobileMenuBtn.querySelector('i');
-
-        this.mobileMenuBtn.addEventListener('click', () => this.toggleMobileMenu());
-        
-        // Close mobile menu when clicking on links
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => this.closeMobileMenu());
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    }
-
-    toggleMobileMenu() {
-        this.navLinks.classList.toggle('active');
-        const isActive = this.navLinks.classList.contains('active');
-        
-        this.menuIcon.className = isActive ? 'fas fa-times' : 'fas fa-bars';
-        document.body.style.overflow = isActive ? 'hidden' : '';
-    }
-
-    closeMobileMenu() {
-        this.navLinks.classList.remove('active');
-        this.menuIcon.className = 'fas fa-bars';
-        document.body.style.overflow = '';
-    }
-
-    // ===== SCROLL EFFECTS =====
-    setupScrollEffects() {
-        // Scroll to top button
-        this.scrollToTopBtn = document.getElementById('scrollToTopBtn');
-        
-        window.addEventListener('scroll', () => {
-            this.handleScroll();
-            this.updateActiveNavLink();
-        });
-
-        this.scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    handleScroll() {
-        const scrollY = window.scrollY;
-        
-        // Scroll to top button
-        if (scrollY > 100) {
-            this.scrollToTopBtn.classList.add('visible');
-        } else {
-            this.scrollToTopBtn.classList.remove('visible');
-        }
-
-        // Header background
-        const header = document.querySelector('header');
-        if (scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    }
-
-    updateActiveNavLink() {
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-links a');
-        
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= sectionTop - 100) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href').slice(1) === current) {
-                link.classList.add('active');
-            }
-        });
-    }
-
-    // ===== PROJECT MODALS =====
-    setupProjectModals() {
-        this.modal = document.getElementById('projectModal');
-        this.modalImg = document.getElementById('modalImg');
-        this.modalTitle = document.getElementById('modalTitle');
-        this.modalTech = document.getElementById('modalTech');
-        this.modalDetails = document.getElementById('modalDetails');
-        this.modalLiveLink = document.getElementById('modalLiveLink');
-        this.modalRepoLink = document.getElementById('modalRepoLink');
-        this.closeBtn = document.querySelector('.close-btn');
-
-        // Populate tech tags on project cards
-        this.populateProjectTechTags();
-        
-        // Setup modal event listeners
-        this.setupModalEvents();
-    }
-
-    populateProjectTechTags() {
-        document.querySelectorAll('.project-card').forEach(card => {
-            const techContainer = card.querySelector('.project-tech');
-            const techs = card.dataset.tech.split(',');
-            
-            techContainer.innerHTML = '';
-            techs.forEach(tech => {
-                const span = document.createElement('span');
-                span.className = 'tech-tag';
-                span.textContent = tech.trim();
-                techContainer.appendChild(span);
-            });
-        });
-    }
-
-    setupModalEvents() {
-        // View details buttons
-        document.querySelectorAll('.view-details-btn').forEach(button => {
-            button.addEventListener('click', () => {
-                const card = button.closest('.project-card');
-                this.openProjectModal(card);
-            });
-        });
-
-        // Close modal events
-        this.closeBtn.addEventListener('click', () => this.closeModal());
-        window.addEventListener('click', (event) => {
-            if (event.target === this.modal) {
-                this.closeModal();
-            }
-        });
-
-        // Escape key to close modal
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && this.modal.style.display === 'block') {
-                this.closeModal();
-            }
-        });
-    }
-
-    openProjectModal(card) {
-        this.modalTitle.textContent = card.dataset.title;
-        this.modalImg.src = card.dataset.img;
-        this.modalImg.alt = `Image of ${card.dataset.title}`;
-        this.modalDetails.textContent = card.dataset.details;
-        this.modalLiveLink.href = card.dataset.liveLink;
-        this.modalRepoLink.href = card.dataset.repoLink;
-
-        // Populate tech tags in modal
-        this.modalTech.innerHTML = '';
-        const techs = card.dataset.tech.split(',');
-        techs.forEach(tech => {
-            const span = document.createElement('span');
-            span.className = 'tech-tag';
-            span.textContent = tech.trim();
-            this.modalTech.appendChild(span);
-        });
-
-        this.modal.style.display = 'block';
-        document.body.style.overflow = 'hidden';
-    }
-
-    closeModal() {
-        this.modal.style.display = 'none';
-        document.body.style.overflow = '';
-    }
-
-    // ===== PROFILE EFFECTS =====
-    setupProfileEffects() {
-        this.profileContainer = document.querySelector('.profile-container');
-        this.profileImage = document.querySelector('.profile-image');
-        
-        if (this.profileContainer && this.profileImage) {
-            this.setupProfileHoverEffects();
-            this.setupProfileClickEffects();
-        }
-    }
-
-    setupProfileHoverEffects() {
-        this.profileContainer.addEventListener('mouseenter', () => {
-            this.enhanceGlow();
-        });
-        
-        this.profileContainer.addEventListener('mouseleave', () => {
-            this.reduceGlow();
-        });
-    }
-
-    setupProfileClickEffects() {
-        this.profileImage.addEventListener('click', () => {
-            this.createRippleEffect();
-        });
-    }
-
-    enhanceGlow() {
-        const outerGlow = document.querySelector('.profile-outer-glow');
-        const innerGlow = document.querySelector('.profile-inner-glow');
-        
-        if (outerGlow) outerGlow.style.opacity = '0.6';
-        if (innerGlow) innerGlow.style.opacity = '0.5';
-    }
-
-    reduceGlow() {
-        const outerGlow = document.querySelector('.profile-outer-glow');
-        const innerGlow = document.querySelector('.profile-inner-glow');
-        
-        if (outerGlow) outerGlow.style.opacity = '0.4';
-        if (innerGlow) innerGlow.style.opacity = '0.3';
-    }
-
-    createRippleEffect() {
-        const ripple = document.createElement('div');
-        ripple.style.cssText = `
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100%;
-            height: 100%;
-            border: 2px solid rgba(59, 130, 246, 0.8);
-            border-radius: 50%;
-            animation: rippleExpand 1s ease-out forwards;
-            pointer-events: none;
-            z-index: 10;
-        `;
-        
-        this.profileContainer.appendChild(ripple);
-        
-        setTimeout(() => {
-            ripple.remove();
-        }, 1000);
-    }
-
-    // ===== ANIMATIONS =====
-    setupAnimations() {
-        // Intersection Observer for fade-in animations
-        this.sections = document.querySelectorAll('.fade-in-section');
-        
-        this.sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        this.sections.forEach(section => this.sectionObserver.observe(section));
-
-        // Add ripple animation to CSS
-        this.addRippleAnimation();
-    }
-
-    addRippleAnimation() {
-        const rippleStyle = document.createElement('style');
-        rippleStyle.textContent = `
-            @keyframes rippleExpand {
-                0% {
-                    transform: translate(-50%, -50%) scale(1);
-                    opacity: 1;
-                }
-                100% {
-                    transform: translate(-50%, -50%) scale(1.2);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(rippleStyle);
-    }
-}
-
-// ===== DOT CLASS =====
-class Dot {
-    constructor(canvas, colors) {
-        this.canvas = canvas;
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 2;
-        this.vy = (Math.random() - 0.5) * 2;
-        this.radius = Math.random() * 3 + 1;
-        this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.originalColor = this.color;
-    }
-    
-    update(mouse) {
-        // Move the dot
-        this.x += this.vx;
-        this.y += this.vy;
-        
-        // Bounce off walls
-        if (this.x < 0 || this.x > this.canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > this.canvas.height) this.vy *= -1;
-        
-        // Keep within bounds
-        this.x = Math.max(0, Math.min(this.canvas.width, this.x));
-        this.y = Math.max(0, Math.min(this.canvas.height, this.y));
-        
-        // Mouse interaction
-        this.handleMouseInteraction(mouse);
-    }
-    
-    handleMouseInteraction(mouse) {
-        const dx = this.x - mouse.x;
-        const dy = this.y - mouse.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        
-        if (distance < mouse.radius && mouse.active) {
-            const force = (mouse.radius - distance) / mouse.radius;
-            this.vx += (dx / distance) * force * 0.5;
-            this.vy += (dy / distance) * force * 0.5;
-            
-            // Limit velocity
-            const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-            if (speed > 3) {
-                this.vx = (this.vx / speed) * 3;
-                this.vy = (this.vy / speed) * 3;
-            }
-            
-            this.color = '#ffffff';
-        } else {
-            this.color = this.originalColor;
-            
-            // Gradually return to normal movement
-            const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-            if (speed > 1) {
-                this.vx *= 0.98;
-                this.vy *= 0.98;
-            }
-        }
-    }
-    
-    draw(ctx) {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-    }
-}
-
-// ===== INITIALIZATION =====
-document.addEventListener('DOMContentLoaded', () => {
-    new PortfolioApp();
-});
-
-// Error handling
-window.addEventListener('error', (e) => {
-    console.error('Portfolio error:', e.error);
-});
-
-
-
-// ===== WELCOME INTRO + SHARED COMMUNITY PRESENCE =====
-function setupWelcomeAndCommunity() {
-    const intro = document.getElementById('welcome-screen');
-    const enterButton = document.getElementById('enter-portfolio');
-    const skipButton = document.getElementById('skip-intro');
-    let introDismissed = false;
-
-    function dismissIntro() {
-        if (!intro || introDismissed) return;
-        introDismissed = true;
-        intro.classList.add('is-leaving');
-        try { sessionStorage.setItem('joshuaPortfolioIntroSeenV2', '1'); } catch (_) {}
-        window.setTimeout(() => intro.remove(), 900);
-    }
-
-    if (intro) {
-        let alreadySeen = false;
-        try { alreadySeen = sessionStorage.getItem('joshuaPortfolioIntroSeenV2') === '1'; } catch (_) {}
-        if (alreadySeen) {
-            intro.remove();
-            introDismissed = true;
-        } else {
-            enterButton?.addEventListener('click', dismissIntro);
-            skipButton?.addEventListener('click', dismissIntro);
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 6) dismissIntro();
-            }, { passive: true });
-            window.addEventListener('wheel', (event) => {
-                if (Math.abs(event.deltaY) > 1) dismissIntro();
-            }, { passive: true });
-            let touchStartY = 0;
-            window.addEventListener('touchstart', (event) => {
-                touchStartY = event.touches[0]?.clientY || 0;
-            }, { passive: true });
-            window.addEventListener('touchmove', (event) => {
-                const currentY = event.touches[0]?.clientY || touchStartY;
-                if (touchStartY - currentY > 8) dismissIntro();
-            }, { passive: true });
-            document.addEventListener('keydown', (event) => {
-                if (['ArrowDown', 'PageDown', ' '].includes(event.key)) dismissIntro();
-            });
-        }
-    }
-
-    const palette = ['#38bdf8', '#a78bfa', '#34d399', '#fb7185', '#fbbf24', '#f472b6', '#2dd4bf', '#c084fc', '#60a5fa'];
-    function randomId() {
-        if (window.crypto?.getRandomValues) {
-            const bytes = new Uint8Array(16);
-            window.crypto.getRandomValues(bytes);
-            return Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
-        }
-        return Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
-    }
-    function readStorage(key, fallback = '') {
-        try { return localStorage.getItem(key) ?? fallback; } catch (_) { return fallback; }
-    }
-    function writeStorage(key, value) {
-        try { localStorage.setItem(key, value); } catch (_) {}
-    }
-
-    let visitorId = readStorage('joshuaPortfolioVisitorId');
-    if (!/^[a-f0-9]{32}$/i.test(visitorId)) {
-        visitorId = randomId();
-        writeStorage('joshuaPortfolioVisitorId', visitorId);
-    }
-    const colorIndex = parseInt(visitorId.slice(0, 8), 16) % palette.length;
-    const visitorColor = palette[colorIndex];
-    const defaultName = 'Guest-' + visitorId.slice(-4).toUpperCase();
-    let displayName = readStorage('joshuaPortfolioDisplayName', defaultName);
-    let shareCursor = readStorage('joshuaPortfolioShareCursor', 'true') !== 'false';
-    let liked = readStorage('joshuaPortfolioLiked', 'false') === 'true';
-    let pointer = { x: 0.5, y: 0.5, active: false };
-    let lastOnline = [];
-
-    const monthlyVisitors = document.getElementById('monthly-visitors');
-    const currentViewers = document.getElementById('current-viewers');
-    const communityStatus = document.getElementById('community-status');
-    const onlineList = document.getElementById('online-visitors');
-    const communityPanel = document.getElementById('community-panel');
-    const communityToggle = document.getElementById('community-toggle');
-    const visitorNameInput = document.getElementById('visitor-name');
-    const shareCursorInput = document.getElementById('share-cursor');
-    const heartButton = document.getElementById('portfolio-heart');
-    const heartCount = document.getElementById('heart-count');
-    const remoteRoot = document.getElementById('remote-cursors');
-    const localCursor = document.getElementById('local-cursor');
-    const trailRoot = document.getElementById('cursor-trail');
-    const remoteElements = new Map();
-
-    if (visitorNameInput) visitorNameInput.value = displayName;
-    if (shareCursorInput) shareCursorInput.checked = shareCursor;
-    if (localCursor) localCursor.style.setProperty('--cursor-color', visitorColor);
-
-    function updateHeartVisual(count) {
-        if (!heartButton) return;
-        heartButton.classList.toggle('is-liked', liked);
-        heartButton.setAttribute('aria-pressed', String(liked));
-        const icon = heartButton.querySelector('i');
-        if (icon) icon.className = liked ? 'fas fa-heart' : 'far fa-heart';
-        if (heartCount && Number.isFinite(count)) heartCount.textContent = count.toLocaleString();
-    }
-    updateHeartVisual(0);
-
-    communityToggle?.addEventListener('click', () => {
-        const willOpen = communityPanel.hidden;
-        communityPanel.hidden = !willOpen;
-        communityToggle.setAttribute('aria-expanded', String(willOpen));
+  function setupIntro() {
+    const intro = $("#welcome-screen"), main = $("#portfolio-main");
+    if (!intro || !main) return;
+    let dismissed = false;
+    const finish = () => {
+      if (dismissed) return;
+      dismissed = true;
+      document.body.classList.add("portfolio-entered");
+      main.classList.add("is-visible");
+      intro.classList.add("is-leaving");
+      try { sessionStorage.setItem("joshuaPortfolioIntroSeenV3","1"); } catch (_) {}
+      window.setTimeout(() => intro.remove(), 850);
+    };
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem("joshuaPortfolioIntroSeenV3") === "1"; } catch (_) {}
+    if (alreadySeen) { intro.remove(); main.classList.add("is-visible"); document.body.classList.add("portfolio-entered"); return; }
+    $("#enter-portfolio")?.addEventListener("click", finish);
+    $("#skip-intro")?.addEventListener("click", finish);
+    window.addEventListener("wheel", e => { if (e.deltaY > 2) finish(); }, { passive:true });
+    window.addEventListener("scroll", () => { if (window.scrollY > 5) finish(); }, { passive:true });
+    let touchStart = 0;
+    window.addEventListener("touchstart", e => touchStart = e.touches[0]?.clientY || 0, { passive:true });
+    window.addEventListener("touchmove", e => { if (touchStart - (e.touches[0]?.clientY || touchStart) > 8) finish(); }, { passive:true });
+    document.addEventListener("keydown", e => { if (["ArrowDown","PageDown"," "].includes(e.key)) finish(); });
+  }
+  function setupTheme() {
+    const root = document.documentElement, button = $("#theme-toggle");
+    let theme = localStorage.getItem("joshuaPortfolioTheme") || "dark";
+    const apply = () => {
+      root.dataset.theme = theme;
+      const icon = button?.querySelector("i");
+      if (icon) icon.className = theme === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun";
+      button?.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      $('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#070a12" : "#f3f6fb");
+    };
+    apply();
+    button?.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("joshuaPortfolioTheme",theme); apply(); });
+  }
+  function setupDropdown() {
+    const button = $("#menu-toggle"), menu = $("#nav-dropdown");
+    if (!button || !menu) return;
+    const close = () => { menu.hidden = true; button.setAttribute("aria-expanded","false"); button.querySelector("i").className = "fa-solid fa-bars"; };
+    button.addEventListener("click", () => {
+      const opening = menu.hidden; menu.hidden = !opening; button.setAttribute("aria-expanded",String(opening));
+      button.querySelector("i").className = opening ? "fa-solid fa-xmark" : "fa-solid fa-bars";
     });
-
-    visitorNameInput?.addEventListener('change', () => {
-        const safeName = visitorNameInput.value.replace(/[<>]/g, '').trim().slice(0, 18);
-        displayName = safeName || defaultName;
-        visitorNameInput.value = displayName;
-        writeStorage('joshuaPortfolioDisplayName', displayName);
-        syncCommunity();
+    $$("#nav-dropdown a").forEach(link => link.addEventListener("click",close));
+    document.addEventListener("click",e => { if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) close(); });
+    document.addEventListener("keydown",e => { if (e.key === "Escape") close(); });
+  }
+  function setupPhotoSwitch() {
+    const image = $("#profile-photo"), button = $("#profile-photo-switch"), caption = $("#portrait-caption-text");
+    if (!image || !button) return;
+    const photos = [
+      {src:"assets/images/profile/Profile-Picture.png",alt:"Joshua Babelonia professional portrait",label:"Programmer · IT Instructor · Graphic Designer",next:"Switch to graduation portrait"},
+      {src:"assets/images/profile/Graduation-Portrait.jpg",alt:"Joshua Babelonia in graduation toga",label:"Graduation portrait · BS Information Technology",next:"Switch to professional portrait"}
+    ];
+    let active = 0;
+    button.addEventListener("click", () => {
+      active = (active + 1) % photos.length; image.classList.add("is-changing");
+      const preloader = new Image();
+      preloader.onload = () => { image.src = photos[active].src; image.alt = photos[active].alt; image.classList.toggle("is-graduation", active === 1); if (caption) caption.textContent = photos[active].label; button.setAttribute("aria-label",photos[active].next); window.setTimeout(() => image.classList.remove("is-changing"),80); };
+      preloader.onerror = () => image.classList.remove("is-changing");
+      preloader.src = photos[active].src;
     });
-
-    shareCursorInput?.addEventListener('change', () => {
-        shareCursor = shareCursorInput.checked;
-        writeStorage('joshuaPortfolioShareCursor', String(shareCursor));
-        syncCommunity();
-    });
-
-    heartButton?.addEventListener('click', () => {
-        liked = !liked;
-        writeStorage('joshuaPortfolioLiked', String(liked));
-        updateHeartVisual();
-        syncCommunity();
-    });
-
-    let lastSparkAt = 0;
-    window.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch') return;
-        pointer = {
-            x: Math.max(0, Math.min(1, event.clientX / Math.max(1, window.innerWidth))),
-            y: Math.max(0, Math.min(1, event.clientY / Math.max(1, window.innerHeight))),
-            active: true
-        };
-        if (localCursor) {
-            localCursor.style.display = 'block';
-            localCursor.style.left = event.clientX + 'px';
-            localCursor.style.top = event.clientY + 'px';
-        }
-        const now = performance.now();
-        if (trailRoot && now - lastSparkAt > 75) {
-            lastSparkAt = now;
-            const spark = document.createElement('span');
-            spark.className = 'cursor-spark';
-            spark.style.left = event.clientX + 'px';
-            spark.style.top = event.clientY + 'px';
-            spark.style.setProperty('--spark-color', visitorColor);
-            trailRoot.appendChild(spark);
-            window.setTimeout(() => spark.remove(), 700);
-        }
-    }, { passive: true });
-
-    function renderOnline(people) {
-        if (!onlineList) return;
-        onlineList.replaceChildren();
-        if (!people.length) {
-            const empty = document.createElement('li');
-            empty.className = 'online-empty';
-            empty.textContent = 'No active visitors detected yet.';
-            onlineList.appendChild(empty);
-            return;
-        }
-        people.forEach((person) => {
-            const item = document.createElement('li');
-            item.className = 'online-person';
-            const dot = document.createElement('span');
-            dot.className = 'online-color';
-            dot.style.backgroundColor = person.color;
-            dot.style.color = person.color;
-            const name = document.createElement('span');
-            name.className = 'online-person-name';
-            name.textContent = person.name;
-            const state = document.createElement('span');
-            state.className = 'online-person-state';
-            state.textContent = person.id === visitorId ? 'You' : (person.showCursor ? 'Moving around' : 'Viewing');
-            item.append(dot, name, state);
-            onlineList.appendChild(item);
-        });
+  }
+  function setupExperienceRail() {
+    const stage=$("#experience-stage"),pin=$(".experience-pin"),viewport=$(".experience-viewport"),track=$("#experience-track"),progress=$("#experience-progress-bar");
+    if (!stage || !pin || !viewport || !track) return;
+    let maxScroll=0,isMobile=window.matchMedia("(max-width:680px)").matches;
+    function measure() {
+      isMobile=window.matchMedia("(max-width:680px)").matches; track.style.transform=""; maxScroll=Math.max(0,track.scrollWidth-viewport.clientWidth);
+      if (isMobile) stage.style.removeProperty("height"); else stage.style.height=(pin.offsetHeight+maxScroll)+"px";
+      update();
     }
-
-    function renderRemoteCursors(people) {
-        if (!remoteRoot) return;
-        const activeIds = new Set();
-        people.forEach((person) => {
-            if (person.id === visitorId || !person.showCursor ||
-                !Number.isFinite(person.x) || !Number.isFinite(person.y)) return;
-            activeIds.add(person.id);
-            let cursor = remoteElements.get(person.id);
-            if (!cursor) {
-                cursor = document.createElement('div');
-                cursor.className = 'remote-cursor';
-                const arrow = document.createElement('span');
-                arrow.className = 'remote-cursor-icon';
-                const label = document.createElement('span');
-                label.className = 'remote-cursor-label';
-                cursor.append(arrow, label);
-                remoteRoot.appendChild(cursor);
-                remoteElements.set(person.id, cursor);
-            }
-            const nextX = person.x * window.innerWidth;
-            const nextY = person.y * window.innerHeight;
-            const previousX = Number(cursor.dataset.x);
-            const previousY = Number(cursor.dataset.y);
-            const didMove = !Number.isFinite(previousX) || !Number.isFinite(previousY) ||
-                Math.abs(nextX - previousX) > 3 || Math.abs(nextY - previousY) > 3;
-            cursor.style.setProperty('--cursor-color', person.color);
-            cursor.style.left = nextX + 'px';
-            cursor.style.top = nextY + 'px';
-            cursor.dataset.x = String(nextX);
-            cursor.dataset.y = String(nextY);
-            cursor.querySelector('.remote-cursor-label').textContent = person.name;
-            if (didMove) {
-                const pulse = document.createElement('span');
-                pulse.className = 'remote-cursor-pulse';
-                cursor.insertBefore(pulse, cursor.firstChild);
-                window.setTimeout(() => pulse.remove(), 760);
-            }
-        });
-        for (const [id, element] of remoteElements.entries()) {
-            if (!activeIds.has(id)) {
-                element.remove();
-                remoteElements.delete(id);
-            }
-        }
+    function update() {
+      if (isMobile) return;
+      const start=stage.getBoundingClientRect().top+window.scrollY, range=Math.max(1,stage.offsetHeight-pin.offsetHeight);
+      const amount=clamp((window.scrollY-start)/range,0,1);
+      track.style.transform=`translate3d(${-maxScroll*amount}px,0,0)`;
+      if (progress) progress.style.width=(amount*100)+"%";
     }
+    let ticking=false;
+    window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(()=>{update();ticking=false;});ticking=true;}},{passive:true});
+    window.addEventListener("resize",measure,{passive:true});
+    $("#experience-next")?.addEventListener("click",()=>viewport.scrollBy({left:320,behavior:"smooth"}));
+    $("#experience-prev")?.addEventListener("click",()=>viewport.scrollBy({left:-320,behavior:"smooth"}));
+    requestAnimationFrame(measure);
+  }
+  function setupCertificateFilters() {
+    $$("#certificate-filters .filter-chip").forEach(button=>button.addEventListener("click",()=>{
+      $$("#certificate-filters .filter-chip").forEach(item=>item.classList.toggle("active",item===button));
+      renderCertificates(button.dataset.filter||"all");
+    }));
+  }
 
-    function updateCommunity(data) {
-        if (monthlyVisitors) monthlyVisitors.textContent = Number(data.monthlyVisitors || 0).toLocaleString();
-        if (currentViewers) currentViewers.textContent = Number(data.currentViewers || 0).toLocaleString();
-        updateHeartVisual(Number(data.hearts || 0));
-        lastOnline = Array.isArray(data.online) ? data.online : [];
-        renderOnline(lastOnline);
-        renderRemoteCursors(lastOnline);
-        if (communityStatus) communityStatus.textContent = 'Live · ' + (data.month || 'this month');
+  function setupCommunityAndCursor() {
+    const palette=["#38bdf8","#a78bfa","#34d399","#fb7185","#fbbf24","#f472b6"];
+    const safeGet=(key,fallback="")=>{try{return localStorage.getItem(key)??fallback;}catch(_){return fallback;}};
+    const safeSet=(key,value)=>{try{localStorage.setItem(key,value);}catch(_){}};
+    const makeId=()=>{const bytes=new Uint8Array(16);if(window.crypto?.getRandomValues)window.crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return [...bytes].map(v=>v.toString(16).padStart(2,"0")).join("");};
+    let visitorId=safeGet("joshuaPortfolioVisitorId");
+    if(!/^[a-f0-9]{32}$/i.test(visitorId)){visitorId=makeId();safeSet("joshuaPortfolioVisitorId",visitorId);}
+    const defaultName="Guest_"+visitorId.slice(-4).toUpperCase();
+    let displayName=safeGet("joshuaPortfolioDisplayName",defaultName);
+    let cursorColor=safeGet("joshuaPortfolioCursorColor",palette[parseInt(visitorId.slice(0,8),16)%palette.length]);
+    if(!/^#[0-9a-f]{6}$/i.test(cursorColor))cursorColor=palette[0];
+    let shareCursor=safeGet("joshuaPortfolioShareCursor","true")!=="false";
+    let liked=safeGet("joshuaPortfolioLiked","false")==="true";
+    let pointer={x:.5,y:.5,active:false},lastOnline=[],syncing=false;
+    const monthly=$("#monthly-visitors"),current=$("#current-viewers"),status=$("#community-status"),list=$("#online-visitors"),panel=$("#community-panel"),toggle=$("#community-toggle"),nameInput=$("#visitor-name"),colorPicker=$("#cursor-color-picker"),swatches=$$("#cursor-swatches button"),shareInput=$("#share-cursor"),heart=$("#heart-reaction"),heartCount=$("#header-heart-count"),localCursor=$("#local-cursor"),follower=$("#cursor-follower"),trail=$("#cursor-trail"),remoteRoot=$("#remote-cursors"),remoteElements=new Map();
+    if(nameInput)nameInput.value=displayName;if(colorPicker)colorPicker.value=cursorColor;if(shareInput)shareInput.checked=shareCursor;
+    function applyCursorColor(){[localCursor,follower].forEach(el=>el?.style.setProperty("--cursor-color",cursorColor));if(colorPicker)colorPicker.value=cursorColor;swatches.forEach(b=>b.classList.toggle("active",b.dataset.color.toLowerCase()===cursorColor.toLowerCase()));}
+    applyCursorColor();
+    function setHeartUI(count){if(!heart)return;heart.classList.toggle("is-liked",liked);heart.setAttribute("aria-pressed",String(liked));const icon=heart.querySelector("i");if(icon)icon.className=liked?"fa-solid fa-heart":"fa-regular fa-heart";if(Number.isFinite(count)&&heartCount)heartCount.textContent=count.toLocaleString();}
+    setHeartUI(0);
+    toggle?.addEventListener("click",()=>{const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));});
+    nameInput?.addEventListener("change",()=>{displayName=(nameInput.value||"").replace(/[<>]/g,"").trim().slice(0,18)||defaultName;nameInput.value=displayName;safeSet("joshuaPortfolioDisplayName",displayName);syncCommunity();});
+    colorPicker?.addEventListener("input",()=>{cursorColor=colorPicker.value.toLowerCase();safeSet("joshuaPortfolioCursorColor",cursorColor);applyCursorColor();syncCommunity();});
+    swatches.forEach(button=>button.addEventListener("click",()=>{cursorColor=button.dataset.color.toLowerCase();safeSet("joshuaPortfolioCursorColor",cursorColor);applyCursorColor();syncCommunity();}));
+    shareInput?.addEventListener("change",()=>{shareCursor=shareInput.checked;safeSet("joshuaPortfolioShareCursor",String(shareCursor));syncCommunity();});
+    heart?.addEventListener("click",()=>{liked=!liked;safeSet("joshuaPortfolioLiked",String(liked));setHeartUI();heart.classList.remove("burst");void heart.offsetWidth;heart.classList.add("burst");syncCommunity();});
+    let targetX=-80,targetY=-80,followerX=-80,followerY=-80,lastParticle=0;
+    const finePointer=window.matchMedia("(pointer:fine)").matches;
+    if(finePointer&&localCursor&&follower){
+      localCursor.style.display="block";follower.style.display="block";
+      document.addEventListener("pointermove",event=>{
+        targetX=event.clientX;targetY=event.clientY;
+        pointer={x:clamp(event.clientX/Math.max(window.innerWidth,1),0,1),y:clamp(event.clientY/Math.max(window.innerHeight,1),0,1),active:true};
+        localCursor.style.left=targetX+"px";localCursor.style.top=targetY+"px";
+        const now=performance.now();
+        if(trail&&now-lastParticle>45){lastParticle=now;const particle=document.createElement("span");particle.className="cursor-particle";particle.style.left=targetX+"px";particle.style.top=targetY+"px";particle.style.setProperty("--particle-color",cursorColor);trail.appendChild(particle);window.setTimeout(()=>particle.remove(),850);}
+      },{passive:true});
+      const follow=()=>{followerX+=(targetX-followerX)*.13;followerY+=(targetY-followerY)*.13;follower.style.left=followerX+"px";follower.style.top=followerY+"px";requestAnimationFrame(follow);};
+      requestAnimationFrame(follow);
+    } else {
+      document.addEventListener("pointermove",event=>{pointer={x:clamp(event.clientX/Math.max(window.innerWidth,1),0,1),y:clamp(event.clientY/Math.max(window.innerHeight,1),0,1),active:true};},{passive:true});
     }
-
-    let syncing = false;
-    async function syncCommunity() {
-        if (syncing || document.visibilityState === 'hidden') return;
-        syncing = true;
-        try {
-            const response = await fetch('/.netlify/functions/community', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                cache: 'no-store',
-                body: JSON.stringify({
-                    visitorId,
-                    displayName,
-                    color: visitorColor,
-                    x: pointer.active ? pointer.x : null,
-                    y: pointer.active ? pointer.y : null,
-                    showCursor: shareCursor && pointer.active,
-                    liked
-                })
-            });
-            if (!response.ok) throw new Error('Community endpoint returned ' + response.status);
-            updateCommunity(await response.json());
-        } catch (_) {
-            if (communityStatus) communityStatus.textContent = 'Community sync unavailable';
-        } finally {
-            syncing = false;
-        }
+    function renderOnline(people){
+      if(!list)return;list.replaceChildren();
+      if(!people.length){const empty=document.createElement("li");empty.className="online-empty";empty.textContent="You're the first one here — invite someone to visit!";list.appendChild(empty);return;}
+      people.forEach(person=>{const item=document.createElement("li");item.className="online-person";const dot=document.createElement("span");dot.className="online-color";dot.style.setProperty("--visitor-color",person.color);const name=document.createElement("span");name.className="online-person-name";name.textContent=person.name;const state=document.createElement("span");state.className="online-person-state";state.textContent=person.id===visitorId?"YOU":(person.showCursor?"MOVING":"VIEWING");item.append(dot,name,state);list.appendChild(item);});
     }
+    function renderRemoteCursors(people){
+      if(!remoteRoot)return;const active=new Set();
+      people.forEach(person=>{
+        if(person.id===visitorId||!person.showCursor||!Number.isFinite(person.x)||!Number.isFinite(person.y))return;
+        active.add(person.id);let element=remoteElements.get(person.id);
+        if(!element){element=document.createElement("div");element.className="remote-cursor";const arrow=document.createElement("span");arrow.className="remote-cursor-arrow";const tag=document.createElement("span");tag.className="remote-cursor-tag";element.append(arrow,tag);remoteRoot.appendChild(element);remoteElements.set(person.id,element);}
+        const x=person.x*window.innerWidth,y=person.y*window.innerHeight,oldX=Number(element.dataset.x),oldY=Number(element.dataset.y);
+        if(Number.isFinite(oldX)&&Number.isFinite(oldY)&&(Math.abs(x-oldX)+Math.abs(y-oldY)>10)){const particle=document.createElement("span");particle.className="remote-cursor-particle";particle.style.left=oldX+"px";particle.style.top=oldY+"px";particle.style.setProperty("--cursor-color",person.color);remoteRoot.appendChild(particle);window.setTimeout(()=>particle.remove(),800);}
+        element.style.setProperty("--cursor-color",person.color);element.style.left=x+"px";element.style.top=y+"px";element.dataset.x=String(x);element.dataset.y=String(y);element.querySelector(".remote-cursor-tag").textContent=person.name;
+      });
+      for(const [id,element] of remoteElements.entries()){if(!active.has(id)){element.remove();remoteElements.delete(id);}}
+    }
+    function updateCommunity(data){
+      if(monthly)monthly.textContent=Number(data.monthlyVisitors||0).toLocaleString();if(current)current.textContent=Number(data.currentViewers||0).toLocaleString();
+      setHeartUI(Number(data.hearts||0));lastOnline=Array.isArray(data.online)?data.online:[];renderOnline(lastOnline);renderRemoteCursors(lastOnline);
+      if(status)status.textContent="LIVE · "+(data.month||"this month");
+    }
+    async function syncCommunity(){
+      if(syncing||document.visibilityState==="hidden")return;syncing=true;
+      try{
+        const response=await fetch("/.netlify/functions/community",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({visitorId,displayName,color:cursorColor,x:pointer.active?pointer.x:null,y:pointer.active?pointer.y:null,showCursor:shareCursor&&pointer.active,liked})});
+        if(!response.ok)throw new Error("Community API "+response.status);updateCommunity(await response.json());
+      }catch(_){if(status)status.textContent="SYNC UNAVAILABLE";}
+      finally{syncing=false;}
+    }
+    window.addEventListener("resize",()=>renderRemoteCursors(lastOnline),{passive:true});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncCommunity();});
+    syncCommunity();window.setInterval(syncCommunity,2500);
+  }
 
-    window.addEventListener('resize', () => renderRemoteCursors(lastOnline), { passive: true });
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') syncCommunity();
-    });
-    syncCommunity();
-    window.setInterval(syncCommunity, 2500);
-}
+  function setupCanvas(){
+    const canvas=$("#dotsCanvas");if(!canvas||!canvas.getContext)return;const ctx=canvas.getContext("2d");if(!ctx)return;
+    let width=0,height=0,dots=[],frame=0;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const colors=["56,189,248","129,140,248","45,212,191","192,132,252"];
+    function resize(){const ratio=Math.min(window.devicePixelRatio||1,1.7);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.floor(width*ratio);canvas.height=Math.floor(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);const count=Math.min(65,Math.max(28,Math.floor(width*height/21000)));dots=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.5+.5,color:colors[Math.floor(Math.random()*colors.length)]}));}
+    function draw(){ctx.clearRect(0,0,width,height);dots.forEach(dot=>{if(!reduced){dot.x+=dot.vx;dot.y+=dot.vy;if(dot.x<0||dot.x>width)dot.vx*=-1;if(dot.y<0||dot.y>height)dot.vy*=-1;}ctx.beginPath();ctx.arc(dot.x,dot.y,dot.r,0,Math.PI*2);ctx.fillStyle="rgba("+dot.color+",.65)";ctx.fill();});for(let i=0;i<dots.length;i++)for(let j=i+1;j<dots.length;j++){const dx=dots[i].x-dots[j].x,dy=dots[i].y-dots[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<105){ctx.beginPath();ctx.moveTo(dots[i].x,dots[i].y);ctx.lineTo(dots[j].x,dots[j].y);ctx.strokeStyle="rgba(100,160,220,"+((1-d/105)*.12)+")";ctx.lineWidth=.55;ctx.stroke();}}if(!reduced)frame=requestAnimationFrame(draw);}
+    resize();draw();window.addEventListener("resize",()=>{cancelAnimationFrame(frame);resize();draw();},{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(frame);else if(!reduced)draw();});
+  }
 
-document.addEventListener('DOMContentLoaded', setupWelcomeAndCommunity);
+  document.addEventListener("DOMContentLoaded",()=>{
+    renderExperience();renderEducation();renderSkills();renderCertificates();renderProjects();
+    setupIntro();setupTheme();setupDropdown();setupPhotoSwitch();setupExperienceRail();setupCertificateFilters();setupCommunityAndCursor();setupCanvas();observeReveals();
+    const year=$("#current-year");if(year)year.textContent=new Date().getFullYear();
+  });
+  window.addEventListener("error",event=>console.error("Portfolio error:",event.error));
+})();
