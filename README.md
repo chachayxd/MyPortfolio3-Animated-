@@ -30,3 +30,13 @@ Work experience, education, projects, skills, and the 15 certificate/training en
 
 ## Updated resume
 The portfolio's "View Updated Resume" button opens `public/resume.html`, transcribed from the December 2026 resume upload. Use the page's Print / Save as PDF button to export a current PDF from the browser. The old October 2025 PDF is no longer linked from the hero button.
+
+
+## Community Pixel Arena
+- A shared 24 × 24 pixel canvas is placed below Contact and before the copyright footer.
+- Visitors select a color, select a tile, and launch an animated arrow to place a pixel.
+- The board is backed by a Netlify Function and Netlify Blobs, so pixels, contributor totals, and community comments are shared across visitors.
+- Comments are limited to 120 characters. Anonymous visitor IDs are reused from the visitor widget; display names are optional.
+- Pixel placements have a short server-side cooldown and comments have a longer cooldown to reduce spam.
+- The side navigation keeps the email/contact link visible and adds Pixel Arena below it.
+- Projects now appears before Certificates. The Download Resume button links directly to the supplied Google Drive share URL.
