@@ -454,70 +454,282 @@ window.addEventListener('error', (e) => {
     console.error('Portfolio error:', e.error);
 });
 
-// ===== WELCOME SCREEN + PRIVACY-FRIENDLY LOCAL INTERACTION =====
+
+
+// ===== WELCOME INTRO + SHARED COMMUNITY PRESENCE =====
 function setupWelcomeAndCommunity() {
-    const screen = document.getElementById('welcome-screen');
-    const enter = document.getElementById('enter-portfolio');
-    const skip = document.getElementById('skip-intro');
-    const heart = document.getElementById('portfolio-heart');
-    const heartCount = document.getElementById('heart-count');
-    const total = document.getElementById('visitor-total');
-    const live = document.getElementById('visitor-live');
+    const intro = document.getElementById('welcome-screen');
+    const enterButton = document.getElementById('enter-portfolio');
+    const skipButton = document.getElementById('skip-intro');
+    let introDismissed = false;
 
-    const dismissIntro = () => {
-        if (!screen || screen.classList.contains('is-leaving')) return;
-        screen.classList.add('is-leaving');
-        try { sessionStorage.setItem('joshuaPortfolioIntroSeen', '1'); } catch (_) {}
-        window.setTimeout(() => screen.remove(), 850);
-    };
+    function dismissIntro() {
+        if (!intro || introDismissed) return;
+        introDismissed = true;
+        intro.classList.add('is-leaving');
+        try { sessionStorage.setItem('joshuaPortfolioIntroSeenV2', '1'); } catch (_) {}
+        window.setTimeout(() => intro.remove(), 900);
+    }
 
-    if (screen) {
+    if (intro) {
         let alreadySeen = false;
-        try { alreadySeen = sessionStorage.getItem('joshuaPortfolioIntroSeen') === '1'; } catch (_) {}
+        try { alreadySeen = sessionStorage.getItem('joshuaPortfolioIntroSeenV2') === '1'; } catch (_) {}
         if (alreadySeen) {
-            screen.remove();
+            intro.remove();
+            introDismissed = true;
         } else {
-            enter?.addEventListener('click', dismissIntro);
-            skip?.addEventListener('click', dismissIntro);
-            screen.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter') dismissIntro();
+            enterButton?.addEventListener('click', dismissIntro);
+            skipButton?.addEventListener('click', dismissIntro);
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 6) dismissIntro();
+            }, { passive: true });
+            window.addEventListener('wheel', (event) => {
+                if (Math.abs(event.deltaY) > 1) dismissIntro();
+            }, { passive: true });
+            let touchStartY = 0;
+            window.addEventListener('touchstart', (event) => {
+                touchStartY = event.touches[0]?.clientY || 0;
+            }, { passive: true });
+            window.addEventListener('touchmove', (event) => {
+                const currentY = event.touches[0]?.clientY || touchStartY;
+                if (touchStartY - currentY > 8) dismissIntro();
+            }, { passive: true });
+            document.addEventListener('keydown', (event) => {
+                if (['ArrowDown', 'PageDown', ' '].includes(event.key)) dismissIntro();
             });
-            enter?.focus();
         }
     }
 
-    // Without a backend, this is deliberately local to this browser only.
-    // Configure a serverless API to make totals and hearts shared across visitors.
-    const storageKey = 'joshuaPortfolioLocalStats';
-    let stats = { visits: 0, hearts: 0, liked: false };
-    try {
-        stats = { ...stats, ...JSON.parse(localStorage.getItem(storageKey) || '{}') };
-        if (!sessionStorage.getItem('joshuaPortfolioVisitCounted')) {
-            stats.visits += 1;
-            sessionStorage.setItem('joshuaPortfolioVisitCounted', '1');
-            localStorage.setItem(storageKey, JSON.stringify(stats));
+    const palette = ['#38bdf8', '#a78bfa', '#34d399', '#fb7185', '#fbbf24', '#f472b6', '#2dd4bf', '#c084fc', '#60a5fa'];
+    function randomId() {
+        if (window.crypto?.getRandomValues) {
+            const bytes = new Uint8Array(16);
+            window.crypto.getRandomValues(bytes);
+            return Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
         }
-    } catch (_) {}
+        return Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+    }
+    function readStorage(key, fallback = '') {
+        try { return localStorage.getItem(key) ?? fallback; } catch (_) { return fallback; }
+    }
+    function writeStorage(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+    }
 
-    if (total) total.textContent = stats.visits.toLocaleString() + ' visits on this browser';
-    if (live) live.textContent = 'You are browsing';
+    let visitorId = readStorage('joshuaPortfolioVisitorId');
+    if (!/^[a-f0-9]{32}$/i.test(visitorId)) {
+        visitorId = randomId();
+        writeStorage('joshuaPortfolioVisitorId', visitorId);
+    }
+    const colorIndex = parseInt(visitorId.slice(0, 8), 16) % palette.length;
+    const visitorColor = palette[colorIndex];
+    const defaultName = 'Guest-' + visitorId.slice(-4).toUpperCase();
+    let displayName = readStorage('joshuaPortfolioDisplayName', defaultName);
+    let shareCursor = readStorage('joshuaPortfolioShareCursor', 'true') !== 'false';
+    let liked = readStorage('joshuaPortfolioLiked', 'false') === 'true';
+    let pointer = { x: 0.5, y: 0.5, active: false };
+    let lastOnline = [];
 
-    const updateHeart = () => {
-        if (!heart || !heartCount) return;
-        heart.classList.toggle('is-liked', !!stats.liked);
-        heart.setAttribute('aria-pressed', String(!!stats.liked));
-        const icon = heart.querySelector('i');
-        if (icon) icon.className = stats.liked ? 'fas fa-heart' : 'far fa-heart';
-        heartCount.textContent = String(stats.hearts || 0);
-    };
-    updateHeart();
+    const monthlyVisitors = document.getElementById('monthly-visitors');
+    const currentViewers = document.getElementById('current-viewers');
+    const communityStatus = document.getElementById('community-status');
+    const onlineList = document.getElementById('online-visitors');
+    const communityPanel = document.getElementById('community-panel');
+    const communityToggle = document.getElementById('community-toggle');
+    const visitorNameInput = document.getElementById('visitor-name');
+    const shareCursorInput = document.getElementById('share-cursor');
+    const heartButton = document.getElementById('portfolio-heart');
+    const heartCount = document.getElementById('heart-count');
+    const remoteRoot = document.getElementById('remote-cursors');
+    const localCursor = document.getElementById('local-cursor');
+    const trailRoot = document.getElementById('cursor-trail');
+    const remoteElements = new Map();
 
-    heart?.addEventListener('click', () => {
-        stats.liked = !stats.liked;
-        stats.hearts = Math.max(0, (stats.hearts || 0) + (stats.liked ? 1 : -1));
-        try { localStorage.setItem(storageKey, JSON.stringify(stats)); } catch (_) {}
-        updateHeart();
+    if (visitorNameInput) visitorNameInput.value = displayName;
+    if (shareCursorInput) shareCursorInput.checked = shareCursor;
+    if (localCursor) localCursor.style.setProperty('--cursor-color', visitorColor);
+
+    function updateHeartVisual(count) {
+        if (!heartButton) return;
+        heartButton.classList.toggle('is-liked', liked);
+        heartButton.setAttribute('aria-pressed', String(liked));
+        const icon = heartButton.querySelector('i');
+        if (icon) icon.className = liked ? 'fas fa-heart' : 'far fa-heart';
+        if (heartCount && Number.isFinite(count)) heartCount.textContent = count.toLocaleString();
+    }
+    updateHeartVisual(0);
+
+    communityToggle?.addEventListener('click', () => {
+        const willOpen = communityPanel.hidden;
+        communityPanel.hidden = !willOpen;
+        communityToggle.setAttribute('aria-expanded', String(willOpen));
     });
+
+    visitorNameInput?.addEventListener('change', () => {
+        const safeName = visitorNameInput.value.replace(/[<>]/g, '').trim().slice(0, 18);
+        displayName = safeName || defaultName;
+        visitorNameInput.value = displayName;
+        writeStorage('joshuaPortfolioDisplayName', displayName);
+        syncCommunity();
+    });
+
+    shareCursorInput?.addEventListener('change', () => {
+        shareCursor = shareCursorInput.checked;
+        writeStorage('joshuaPortfolioShareCursor', String(shareCursor));
+        syncCommunity();
+    });
+
+    heartButton?.addEventListener('click', () => {
+        liked = !liked;
+        writeStorage('joshuaPortfolioLiked', String(liked));
+        updateHeartVisual();
+        syncCommunity();
+    });
+
+    let lastSparkAt = 0;
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch') return;
+        pointer = {
+            x: Math.max(0, Math.min(1, event.clientX / Math.max(1, window.innerWidth))),
+            y: Math.max(0, Math.min(1, event.clientY / Math.max(1, window.innerHeight))),
+            active: true
+        };
+        if (localCursor) {
+            localCursor.style.display = 'block';
+            localCursor.style.left = event.clientX + 'px';
+            localCursor.style.top = event.clientY + 'px';
+        }
+        const now = performance.now();
+        if (trailRoot && now - lastSparkAt > 75) {
+            lastSparkAt = now;
+            const spark = document.createElement('span');
+            spark.className = 'cursor-spark';
+            spark.style.left = event.clientX + 'px';
+            spark.style.top = event.clientY + 'px';
+            spark.style.setProperty('--spark-color', visitorColor);
+            trailRoot.appendChild(spark);
+            window.setTimeout(() => spark.remove(), 700);
+        }
+    }, { passive: true });
+
+    function renderOnline(people) {
+        if (!onlineList) return;
+        onlineList.replaceChildren();
+        if (!people.length) {
+            const empty = document.createElement('li');
+            empty.className = 'online-empty';
+            empty.textContent = 'No active visitors detected yet.';
+            onlineList.appendChild(empty);
+            return;
+        }
+        people.forEach((person) => {
+            const item = document.createElement('li');
+            item.className = 'online-person';
+            const dot = document.createElement('span');
+            dot.className = 'online-color';
+            dot.style.backgroundColor = person.color;
+            dot.style.color = person.color;
+            const name = document.createElement('span');
+            name.className = 'online-person-name';
+            name.textContent = person.name;
+            const state = document.createElement('span');
+            state.className = 'online-person-state';
+            state.textContent = person.id === visitorId ? 'You' : (person.showCursor ? 'Moving around' : 'Viewing');
+            item.append(dot, name, state);
+            onlineList.appendChild(item);
+        });
+    }
+
+    function renderRemoteCursors(people) {
+        if (!remoteRoot) return;
+        const activeIds = new Set();
+        people.forEach((person) => {
+            if (person.id === visitorId || !person.showCursor ||
+                !Number.isFinite(person.x) || !Number.isFinite(person.y)) return;
+            activeIds.add(person.id);
+            let cursor = remoteElements.get(person.id);
+            if (!cursor) {
+                cursor = document.createElement('div');
+                cursor.className = 'remote-cursor';
+                const arrow = document.createElement('span');
+                arrow.className = 'remote-cursor-icon';
+                const label = document.createElement('span');
+                label.className = 'remote-cursor-label';
+                cursor.append(arrow, label);
+                remoteRoot.appendChild(cursor);
+                remoteElements.set(person.id, cursor);
+            }
+            const nextX = person.x * window.innerWidth;
+            const nextY = person.y * window.innerHeight;
+            const previousX = Number(cursor.dataset.x);
+            const previousY = Number(cursor.dataset.y);
+            const didMove = !Number.isFinite(previousX) || !Number.isFinite(previousY) ||
+                Math.abs(nextX - previousX) > 3 || Math.abs(nextY - previousY) > 3;
+            cursor.style.setProperty('--cursor-color', person.color);
+            cursor.style.left = nextX + 'px';
+            cursor.style.top = nextY + 'px';
+            cursor.dataset.x = String(nextX);
+            cursor.dataset.y = String(nextY);
+            cursor.querySelector('.remote-cursor-label').textContent = person.name;
+            if (didMove) {
+                const pulse = document.createElement('span');
+                pulse.className = 'remote-cursor-pulse';
+                cursor.insertBefore(pulse, cursor.firstChild);
+                window.setTimeout(() => pulse.remove(), 760);
+            }
+        });
+        for (const [id, element] of remoteElements.entries()) {
+            if (!activeIds.has(id)) {
+                element.remove();
+                remoteElements.delete(id);
+            }
+        }
+    }
+
+    function updateCommunity(data) {
+        if (monthlyVisitors) monthlyVisitors.textContent = Number(data.monthlyVisitors || 0).toLocaleString();
+        if (currentViewers) currentViewers.textContent = Number(data.currentViewers || 0).toLocaleString();
+        updateHeartVisual(Number(data.hearts || 0));
+        lastOnline = Array.isArray(data.online) ? data.online : [];
+        renderOnline(lastOnline);
+        renderRemoteCursors(lastOnline);
+        if (communityStatus) communityStatus.textContent = 'Live · ' + (data.month || 'this month');
+    }
+
+    let syncing = false;
+    async function syncCommunity() {
+        if (syncing || document.visibilityState === 'hidden') return;
+        syncing = true;
+        try {
+            const response = await fetch('/.netlify/functions/community', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                cache: 'no-store',
+                body: JSON.stringify({
+                    visitorId,
+                    displayName,
+                    color: visitorColor,
+                    x: pointer.active ? pointer.x : null,
+                    y: pointer.active ? pointer.y : null,
+                    showCursor: shareCursor && pointer.active,
+                    liked
+                })
+            });
+            if (!response.ok) throw new Error('Community endpoint returned ' + response.status);
+            updateCommunity(await response.json());
+        } catch (_) {
+            if (communityStatus) communityStatus.textContent = 'Community sync unavailable';
+        } finally {
+            syncing = false;
+        }
+    }
+
+    window.addEventListener('resize', () => renderRemoteCursors(lastOnline), { passive: true });
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncCommunity();
+    });
+    syncCommunity();
+    window.setInterval(syncCommunity, 2500);
 }
 
 document.addEventListener('DOMContentLoaded', setupWelcomeAndCommunity);
