@@ -576,3 +576,61 @@ html[data-theme="light"] .pixel-comment p,html[data-theme="light"] .pixel-empty-
  .welcome-content h1{font-size:clamp(3rem,14vw,5.5rem);letter-spacing:-.07em}
  .welcome-content h1 span{font-size:.8em;letter-spacing:-.05em}
 }
+
+/* Compact the right navigation rail so all section icons fit without a long column. */
+.side-rail{
+  width:44px!important;height:auto!important;
+  max-height:min(360px,calc(100dvh - 24px))!important;
+  padding:6px 4px!important;gap:2px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  scrollbar-width:none;border-radius:16px;
+}
+.side-rail::-webkit-scrollbar{display:none}
+.side-rail-actions,.side-rail-links,.side-rail-bottom{gap:2px!important}
+.rail-action,.rail-link{width:29px!important;height:29px!important;min-height:29px;border-radius:9px!important}
+.rail-action i,.rail-link i{font-size:.76rem!important}
+.rail-action.heart-button span{font-size:.43rem;padding:0 3px}
+@media(max-width:680px){
+  .side-rail{right:8px;top:50%;bottom:auto;transform:translateY(-50%);width:42px!important;max-height:calc(100dvh - 20px)!important;padding:5px 3px!important}
+  .rail-action,.rail-link{width:28px!important;height:28px!important;min-height:28px}
+}
+
+/* Put the monthly visitor dock directly beneath the compact right rail. */
+.community-widget{right:12px!important;top:calc(50% + 178px)!important;bottom:auto!important;width:188px!important;transform:translateY(0)!important}
+body.portfolio-entered .community-widget{transform:translateY(0)!important}
+.community-bar{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px;padding:9px 10px;border-radius:14px}
+.community-stat strong{font-size:.8rem}
+.community-stat span{font-size:.48rem}
+.community-open{grid-column:1/-1;width:100%;padding:7px 8px;font-size:.62rem}
+.community-panel{right:0;bottom:calc(100% + 8px);width:min(320px,calc(100vw - 18px))}
+@media(max-height:560px){.community-widget{top:auto!important;bottom:10px!important;right:60px!important}}
+@media(max-width:680px){
+  .community-widget{right:8px!important;top:calc(50% + 176px)!important;bottom:auto!important;width:178px!important}
+  .community-bar{padding:8px 9px;gap:6px}.community-open{padding:6px 7px}
+}
+@media(max-height:560px) and (max-width:680px){.community-widget{top:auto!important;bottom:10px!important;right:58px!important;width:178px!important}}
+
+/* One unified card for the pixel color palette and contributor list. */
+.pixel-control-column{display:block!important}
+.pixel-control-column>.pixel-control-card:first-child{display:flex;flex-direction:column;gap:0;padding:14px}
+.pixel-contributors-inline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pixel-contributors-heading{margin-bottom:8px}
+.pixel-contributors-inline .pixel-contributors{gap:5px}
+.pixel-contributors-inline .pixel-contributor-row{padding:6px 8px;border-radius:8px;background:var(--bg-soft)}
+.pixel-contributors-inline .pixel-empty-state{padding:7px 4px;text-align:left}
+.pixel-control-column>.pixel-contributors-card{display:none!important}
+
+/* Reliable pointer capture and a visible bow-and-arrow aiming graphic. */
+.pixel-board-frame{touch-action:none!important;user-select:none}
+.pixel-board{pointer-events:none}
+.pixel-cell{pointer-events:auto;touch-action:none}
+.pixel-launcher{width:48px!important;height:42px!important;bottom:2px!important;background:rgba(8,18,32,.96)!important;touch-action:none!important;cursor:grab;transition:box-shadow .15s ease,background .15s ease}
+.pixel-launcher.is-aiming{cursor:grabbing}
+.pixel-bow-icon{width:38px;height:38px;overflow:visible;fill:none;stroke:#7dd3fc;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(56,189,248,.8))}
+.pixel-bow-icon .bow-limb{stroke-width:5}
+.pixel-bow-icon .bow-grip{fill:#7dd3fc;stroke:none}
+.pixel-launcher.is-aiming .pixel-bow-icon{stroke:#fff;filter:drop-shadow(0 0 10px rgba(56,189,248,1))}
+.pixel-aim-line line{stroke:#7dd3fc;stroke-width:2.6;stroke-dasharray:5 5}
+.pixel-aim-line.is-visible{opacity:.95}
+.pixel-board-frame.is-aiming{cursor:crosshair}
+@media(max-width:680px){.pixel-launcher{width:46px!important;height:40px!important}.pixel-bow-icon{width:36px;height:36px}}
