@@ -74,10 +74,10 @@
         cell.dataset.x = String(x);
         cell.dataset.y = String(y);
         // Keyboard users can select a cell and activate the visible Shoot Arrow button.
-        cell.addEventListener("click", event => {
-          if (event.detail === 0) {
+        cell.addEventListener("click", () => {
+          if (!draggingAim && !sending) {
             selectTarget(x, y);
-            shootButton.focus();
+            shootButton.focus({ preventScroll: true });
           }
         });
         board.appendChild(cell);
@@ -92,116 +92,136 @@
       customColor.value = color;
       board.style.setProperty("--selected-pixel-color", color);
     }
+    function clearTarget() {
+      target = null;
+      $(".pixel-cell.is-aimed", board).forEach(cell => cell.classList.remove("is-aimed"));
+      if (aimLine) aimLine.classList.remove("is-visible");
+      if (launcher) launcher.style.transform = "";
+      selectedLabel.textContent = "Choose a target square";
+      shootButton.disabled = true;
+    }
+
     function drawAimPath(x, y) {
-      if (!frame || !aimPath || !aimLine) return;
-      const width = frame.clientWidth;
-      const height = frame.clientHeight;
-      const originX = width / 2;
-      const originY = height - 19;
-      const destinationX = (x + .5) * width / COLS;
-      const destinationY = (y + .5) * height / ROWS;
-      aimLine.setAttribute("viewBox", "0 0 " + width + " " + height);
+      if (!stage || !frame || !aimPath || !aimLine || !launcher) return;
+      const stageRect = stage.getBoundingClientRect();
+      const boardRect = frame.getBoundingClientRect();
+      const bowRect = launcher.getBoundingClientRect();
+      const originX = bowRect.left + bowRect.width / 2 - stageRect.left;
+      const originY = bowRect.top + bowRect.height / 2 - stageRect.top;
+      const destinationX = boardRect.left - stageRect.left + (x + .5) * (boardRect.width / COLS);
+      const destinationY = boardRect.top - stageRect.top + (y + .5) * (boardRect.height / ROWS);
+      aimLine.setAttribute("viewBox", "0 0 " + stageRect.width + " " + stageRect.height);
       aimPath.setAttribute("x1", String(originX));
       aimPath.setAttribute("y1", String(originY));
       aimPath.setAttribute("x2", String(destinationX));
       aimPath.setAttribute("y2", String(destinationY));
-      if (launcher) {
-        const angle = Math.atan2(destinationY - originY, destinationX - originX) * 180 / Math.PI + 90;
-        launcher.style.transform = "translateX(-50%) rotate(" + angle + "deg)";
-      }
+      const angle = Math.atan2(destinationY - originY, destinationX - originX) * 180 / Math.PI + 90;
+      launcher.style.transform = "rotate(" + angle + "deg)";
       aimLine.classList.add("is-visible");
     }
+
     function selectTarget(x, y) {
+      if (sending) return;
       target = { x, y };
       $(".pixel-cell.is-aimed", board).forEach(cell => cell.classList.remove("is-aimed"));
       const cell = cells.get(x + "," + y);
       cell?.classList.add("is-aimed");
       drawAimPath(x, y);
       selectedLabel.textContent = "AIM LOCKED · X " + (x + 1) + " / Y " + (y + 1);
-      aimText.textContent = "Arrow aimed at column " + (x + 1) + ", row " + (y + 1) + ".";
+      aimText.textContent = "Target locked: column " + (x + 1) + ", row " + (y + 1) + ".";
       shootButton.disabled = false;
-      status.textContent = "Aim set. Press SHOOT ARROW to release.";
+      status.textContent = "Release the bow over this square, or use Shoot Arrow.";
     }
+
     function aimFromPointer(event) {
-      if (!frame) return;
+      if (!frame) return false;
       const rect = frame.getBoundingClientRect();
-      const localX = Math.max(0, Math.min(rect.width - 1, event.clientX - rect.left));
-      const localY = Math.max(0, Math.min(rect.height - 1, event.clientY - rect.top));
+      const inside = event.clientX >= rect.left && event.clientX < rect.right &&
+        event.clientY >= rect.top && event.clientY < rect.bottom;
+      if (!inside) {
+        clearTarget();
+        selectedLabel.textContent = "AIMING · MOVE OVER THE CANVAS";
+        aimText.textContent = "Move the arrow into the canvas before releasing.";
+        return false;
+      }
+      const localX = event.clientX - rect.left;
+      const localY = event.clientY - rect.top;
       const x = Math.max(0, Math.min(COLS - 1, Math.floor(localX / rect.width * COLS)));
       const y = Math.max(0, Math.min(ROWS - 1, Math.floor(localY / rect.height * ROWS)));
       selectTarget(x, y);
+      return true;
     }
+
     function clearAimingState() {
+      const capturedPointer = activePointerId;
       draggingAim = false;
       activePointerId = null;
-      startedOnLauncher = false;
-      gestureStart = null;
-      gestureMoved = false;
       launcher?.classList.remove("is-aiming");
-      frame?.classList.remove("is-aiming");
+      stage?.classList.remove("is-aiming");
+      try {
+        if (capturedPointer !== null && launcher?.hasPointerCapture?.(capturedPointer)) {
+          launcher.releasePointerCapture(capturedPointer);
+        }
+      } catch (_) {}
     }
+
     function beginAiming(event) {
-      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
-      const fromLauncher = Boolean(event.target.closest("#pixel-launcher"));
-      const fromCell = Boolean(event.target.closest(".pixel-cell"));
-      if (!fromLauncher && !fromCell) return;
+      if (sending || draggingAim || (event.pointerType === "mouse" && event.button !== 0)) return;
       event.preventDefault();
       draggingAim = true;
       activePointerId = event.pointerId;
-      startedOnLauncher = fromLauncher;
-      gestureStart = { x: event.clientX, y: event.clientY };
-      gestureMoved = false;
-      try { frame.setPointerCapture(event.pointerId); } catch (_) {}
-      frame.classList.add("is-aiming");
-      if (fromLauncher) {
-        launcher?.classList.add("is-aiming");
-        target = null;
-        shootButton.disabled = true;
-        if (aimLine) aimLine.classList.remove("is-visible");
-        selectedLabel.textContent = "AIMING · DRAG TO YOUR TARGET";
-        aimText.textContent = "Keep holding and drag the arrow toward a square.";
-        if (status) status.textContent = "Release over a square to shoot.";
-      } else {
-        aimFromPointer(event);
-      }
+      clearTarget();
+      launcher?.classList.add("is-aiming");
+      stage?.classList.add("is-aiming");
+      selectedLabel.textContent = "AIMING · DRAG UP INTO THE BOARD";
+      aimText.textContent = "Keep holding the bow and drag into a canvas square.";
+      if (status) status.textContent = "Release while over a square to shoot.";
+      try { launcher.setPointerCapture(event.pointerId); } catch (_) {}
     }
+
     function moveAiming(event) {
       if (!draggingAim || event.pointerId !== activePointerId) return;
-      const dx = event.clientX - gestureStart.x;
-      const dy = event.clientY - gestureStart.y;
-      if (Math.hypot(dx, dy) > 5) gestureMoved = true;
-      if (startedOnLauncher && !gestureMoved) return;
       aimFromPointer(event);
     }
+
     function finishAiming(event) {
       if (!draggingAim || event.pointerId !== activePointerId) return;
-      if (!startedOnLauncher || gestureMoved) aimFromPointer(event);
-      const shouldShoot = Boolean(target) && (!startedOnLauncher || gestureMoved);
+      const hitCanvas = aimFromPointer(event);
+      const shotTarget = hitCanvas && target ? { ...target } : null;
       clearAimingState();
-      if (shouldShoot) {
-        // Release the pointer to launch immediately; no second click is needed.
+      if (shotTarget) {
+        target = shotTarget;
         shootArrow();
-      } else if (status) {
-        status.textContent = "Drag from the bow to a tile, then release to shoot.";
+      } else {
+        clearTarget();
+        selectedLabel.textContent = "No target selected";
+        if (status) status.textContent = "Aim from the bow below the board and release over a square.";
       }
     }
+
     function cancelAiming(event) {
       if (!draggingAim || event.pointerId !== activePointerId) return;
       clearAimingState();
-      if (status) status.textContent = "Aim cancelled. Try dragging the bow to a tile again.";
+      clearTarget();
+      if (status) status.textContent = "Shot cancelled. Drag from the bow again.";
     }
-    frame?.addEventListener("pointerdown", beginAiming);
-    frame?.addEventListener("pointermove", moveAiming);
-    frame?.addEventListener("pointerup", finishAiming);
-    frame?.addEventListener("pointercancel", cancelAiming);
-    frame?.addEventListener("lostpointercapture", event => {
-      if (draggingAim && event.pointerId === activePointerId) clearAimingState();
+
+    launcher?.addEventListener("pointerdown", beginAiming);
+    document.addEventListener("pointermove", moveAiming, true);
+    document.addEventListener("pointerup", finishAiming, true);
+    document.addEventListener("pointercancel", cancelAiming, true);
+    window.addEventListener("blur", () => {
+      if (draggingAim) {
+        clearAimingState();
+        clearTarget();
+      }
     });
+
     launcher?.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         if (target) shootArrow();
-        else if (status) status.textContent = "Select a canvas tile first, or drag the bow toward a tile.";
+        else if (status) status.textContent = "Drag the bow into a canvas square first.";
       }
     });
     $$(".pixel-color-chip", colorOptions).forEach(button => button.addEventListener("click", () => applyColor(button.dataset.color)));
@@ -333,17 +353,24 @@
     }
 
     async function shootArrow() {
-      if (!target || sending) return;
+      if (!target || sending || !stage || !frame || !launcher) return;
       sending = true;
       shootButton.disabled = true;
       const shotTarget = { ...target };
-      const rect = frame.getBoundingClientRect();
-      const tileWidth = rect.width / COLS;
-      const tileHeight = rect.height / ROWS;
-      const destinationX = (shotTarget.x + .5) * tileWidth;
-      const destinationY = (shotTarget.y + .5) * tileHeight;
-      const originX = rect.width / 2;
-      const originY = rect.height - 19;
+      const stageRect = stage.getBoundingClientRect();
+      const boardRect = frame.getBoundingClientRect();
+      const bowRect = launcher.getBoundingClientRect();
+      const originX = bowRect.left + bowRect.width / 2 - stageRect.left;
+      const originY = bowRect.top + bowRect.height / 2 - stageRect.top;
+      const tileWidth = boardRect.width / COLS;
+      const tileHeight = boardRect.height / ROWS;
+      const destinationBoardX = (shotTarget.x + .5) * tileWidth;
+      const destinationBoardY = (shotTarget.y + .5) * tileHeight;
+      const destinationX = boardRect.left - stageRect.left + destinationBoardX;
+      const destinationY = boardRect.top - stageRect.top + destinationBoardY;
+
+      arrow.style.left = (originX - 13) + "px";
+      arrow.style.top = (originY - 13) + "px";
       arrow.style.setProperty("--arrow-dx", (destinationX - originX) + "px");
       arrow.style.setProperty("--arrow-dy", (destinationY - originY) + "px");
       arrow.style.setProperty("--arrow-angle", (Math.atan2(destinationY - originY, destinationX - originX) * 180 / Math.PI + 90) + "deg");
@@ -351,17 +378,18 @@
       void arrow.offsetWidth;
       arrow.classList.add("is-flying");
       if (aimLine) aimLine.classList.remove("is-visible");
-      if (launcher) launcher.classList.remove("is-aiming");
-      if (frame) frame.classList.remove("is-aiming");
-      if (status) status.textContent = "Arrow launched toward your selected tile…";
+      launcher.classList.remove("is-aiming");
+      stage.classList.remove("is-aiming");
+      if (status) status.textContent = "Arrow released — flying to your target…";
+
       window.setTimeout(async () => {
         try {
           const data = await requestBoard("shoot", { x: shotTarget.x, y: shotTarget.y, color: selectedColor });
           renderPixels(data.pixels);
           renderContributors(data.contributors);
           if (flash) {
-            flash.style.left = destinationX + "px";
-            flash.style.top = destinationY + "px";
+            flash.style.left = destinationBoardX + "px";
+            flash.style.top = destinationBoardY + "px";
             flash.classList.remove("is-visible");
             void flash.offsetWidth;
             flash.classList.add("is-visible");
@@ -369,15 +397,16 @@
           if (status) status.textContent = "Direct hit! Your pixel is on the Community Canvas.";
           if (target && target.x === shotTarget.x && target.y === shotTarget.y) {
             target = null;
-            selectedLabel.textContent = "Pixel placed · choose another tile";
-            aimText.textContent = "Drag the bow toward another square to shoot again.";
+            selectedLabel.textContent = "Pixel placed · choose another square";
+            aimText.textContent = "Drag the bow below the board to shoot again.";
             $(".pixel-cell.is-aimed", board).forEach(cell => cell.classList.remove("is-aimed"));
-            if (launcher) launcher.style.transform = "translateX(-50%)";
+            launcher.style.transform = "";
           }
         } catch (error) {
           if (status) status.textContent = error.message;
           if (target) drawAimPath(target.x, target.y);
         } finally {
+          arrow.classList.remove("is-flying");
           sending = false;
           shootButton.disabled = !target;
         }
