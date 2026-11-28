@@ -208,11 +208,12 @@
       if (!target || sending) return;
       sending = true;
       shootButton.disabled = true;
+      const shotTarget = { ...target };
       const rect = board.getBoundingClientRect();
       const tileWidth = rect.width / COLS;
       const tileHeight = rect.height / ROWS;
-      const destinationX = (target.x + .5) * tileWidth;
-      const destinationY = (target.y + .5) * tileHeight;
+      const destinationX = (shotTarget.x + .5) * tileWidth;
+      const destinationY = (shotTarget.y + .5) * tileHeight;
       const originX = 18;
       const originY = rect.height - 20;
       arrow.style.setProperty("--arrow-dx", (destinationX - originX) + "px");
@@ -224,7 +225,7 @@
       if (status) status.textContent = "Arrow launched…";
       window.setTimeout(async () => {
         try {
-          const data = await requestBoard("shoot", { x: target.x, y: target.y, color: selectedColor });
+          const data = await requestBoard("shoot", { x: shotTarget.x, y: shotTarget.y, color: selectedColor });
           renderPixels(data.pixels);
           renderContributors(data.contributors);
           if (flash) {
@@ -235,10 +236,12 @@
             flash.classList.add("is-visible");
           }
           if (status) status.textContent = "Pixel placed! Nice shot, " + (displayName || "Guest") + ".";
-          target = null;
-          selectedLabel.textContent = "Pixel placed · choose another tile";
-          aimText.textContent = "Choose another square to continue.";
-          $$(".pixel-cell.is-aimed", board).forEach(cell => cell.classList.remove("is-aimed"));
+          if (target && target.x === shotTarget.x && target.y === shotTarget.y) {
+            target = null;
+            selectedLabel.textContent = "Pixel placed · choose another tile";
+            aimText.textContent = "Choose another square to continue.";
+            $(".pixel-cell.is-aimed", board).forEach(cell => cell.classList.remove("is-aimed"));
+          }
         } catch (error) {
           if (status) status.textContent = error.message;
         } finally {
