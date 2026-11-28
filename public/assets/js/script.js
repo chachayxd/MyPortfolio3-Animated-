@@ -148,7 +148,7 @@
     button.addEventListener("click", () => {
       active = (active + 1) % photos.length; image.classList.add("is-changing");
       const preloader = new Image();
-      preloader.onload = () => { image.src = photos[active].src; image.alt = photos[active].alt; if (caption) caption.textContent = photos[active].label; button.setAttribute("aria-label",photos[active].next); window.setTimeout(() => image.classList.remove("is-changing"),80); };
+      preloader.onload = () => { image.src = photos[active].src; image.alt = photos[active].alt; image.classList.toggle("is-graduation", active === 1); if (caption) caption.textContent = photos[active].label; button.setAttribute("aria-label",photos[active].next); window.setTimeout(() => image.classList.remove("is-changing"),80); };
       preloader.onerror = () => image.classList.remove("is-changing");
       preloader.src = photos[active].src;
     });
