@@ -3,6 +3,7 @@ import { getStore } from "@netlify/blobs";
 const PRESENCE_TTL_MS = 15000;
 const MAX_NAME_LENGTH = 18;
 const DEFAULT_COLOR = "#38bdf8";
+const CURSOR_STYLES = new Set(["ring", "comet", "sparkle", "orbit"]);
 
 function jsonResponse(data, status = 200, origin = "*") {
   return new Response(status === 204 ? null : JSON.stringify(data), {
@@ -39,14 +40,14 @@ export default async request => {
   try {
     const body=await request.json(), visitorId=typeof body.visitorId==="string"?body.visitorId:"";
     if (!/^[a-f0-9]{32}$/i.test(visitorId)) return jsonResponse({error:"Invalid anonymous visitor ID."},400,endpointOrigin);
-    const fallbackName="Guest_"+visitorId.slice(-4).toUpperCase(), displayName=cleanDisplayName(body.displayName,fallbackName), color=validColor(body.color);
+    const fallbackName="Guest_"+visitorId.slice(-4).toUpperCase(), displayName=cleanDisplayName(body.displayName,fallbackName), color=validColor(body.color), cursorStyle=CURSOR_STYLES.has(body.cursorStyle)?body.cursorStyle:"ring";
     const showCursor=body.showCursor===true && Number.isFinite(body.x) && Number.isFinite(body.y);
     const x=showCursor?Math.max(0,Math.min(1,body.x)):null, y=showCursor?Math.max(0,Math.min(1,body.y)):null;
     const now=Date.now(), month=currentManilaMonth(new Date(now));
     const store=getStore({name:"portfolio-community",consistency:"strong"});
 
     await store.set("visits/"+month+"/"+visitorId,JSON.stringify({firstSeen:now}),{onlyIfNew:true});
-    await store.set("presence/"+visitorId,JSON.stringify({name:displayName,color,x,y,showCursor,lastSeen:now}));
+    await store.set("presence/"+visitorId,JSON.stringify({name:displayName,color,cursorStyle,x,y,showCursor,lastSeen:now}));
     const likeKey="likes/"+visitorId;
     if(body.liked===true) await store.set(likeKey,JSON.stringify({likedAt:now}),{onlyIfNew:true});
     else await store.delete(likeKey);
@@ -59,7 +60,7 @@ export default async request => {
       const person=await store.get(blob.key,{type:"json",consistency:"strong"});
       if(!person || now-Number(person.lastSeen||0)>PRESENCE_TTL_MS){await store.delete(blob.key);continue;}
       online.push({
-        id:blob.key.slice("presence/".length),name:cleanDisplayName(person.name,"Guest"),color:validColor(person.color),
+        id:blob.key.slice("presence/".length),name:cleanDisplayName(person.name,"Guest"),color:validColor(person.color),cursorStyle:CURSOR_STYLES.has(person.cursorStyle)?person.cursorStyle:"ring",
         x:Number.isFinite(person.x)?person.x:null,y:Number.isFinite(person.y)?person.y:null,
         showCursor:person.showCursor===true,lastSeen:person.lastSeen
       });

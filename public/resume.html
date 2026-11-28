@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume | Joshua Babelonia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172033;--muted:#526176;--line:#d6dfeb;--accent:#087eb5;--soft:#eff7fb}
+*{box-sizing:border-box}body{margin:0;background:#e9eef5;color:var(--ink);font:10pt/1.55 "Manrope",Arial,sans-serif}
+.actions{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:13px;background:rgba(9,17,31,.93);backdrop-filter:blur(12px)}
+.actions a,.actions button{border:1px solid #42617c;border-radius:9px;background:#11243a;color:#f6fbff;padding:9px 14px;font:700 9pt "Manrope",sans-serif;cursor:pointer;text-decoration:none}
+.actions button{background:linear-gradient(110deg,#4dd5ef,#4f8ff5);color:#071827;border:0}
+.sheet{width:min(900px,calc(100% - 32px));margin:24px auto;padding:42px 52px;background:#fff;box-shadow:0 20px 70px rgba(12,28,52,.15)}
+h1{font:800 26pt/1.05 Georgia,serif;letter-spacing:-.04em;margin:0 0 8px;text-transform:uppercase}
+.contact{display:flex;flex-wrap:wrap;gap:5px 15px;color:var(--muted);font-size:8.6pt}
+.contact a{color:var(--accent);text-decoration:none}
+.summary{margin:19px 0 13px;padding:12px 15px;background:var(--soft);border-left:3px solid var(--accent)}
+.summary p{margin:0 0 5px}
+h2{margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--ink);font:800 11pt "Manrope",sans-serif;letter-spacing:.09em;text-transform:uppercase}
+h3{margin:0;font-size:10pt}
+p{margin:4px 0}
+ul{margin:5px 0 10px;padding-left:18px}
+li{margin:2px 0}
+.entry{margin:8px 0 11px;break-inside:avoid}
+.entry-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.entry-date{color:var(--muted);white-space:nowrap;font:500 8pt "DM Mono",monospace}
+.org{color:var(--accent);font-weight:700;font-size:8.8pt}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edu{padding:9px 11px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:3px 22px}
+.cert-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}
+.cert{padding-bottom:5px;border-bottom:1px solid #e8edf3;break-inside:avoid}
+.cert strong{display:block;font-size:8.5pt}
+.cert small{display:block;color:var(--muted);font-size:7.6pt}
+@media(max-width:650px){.sheet{width:100%;margin:0;padding:25px 20px}.edu-grid,.skills,.cert-list{grid-template-columns:1fr}.entry-head{display:block}.entry-date{display:block;margin-top:2px}}
+@media print{
+  @page{size:A4;margin:13mm 14mm}
+  body{background:white;font-size:8.7pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .actions{display:none!important}.sheet{width:auto;margin:0;padding:0;box-shadow:none}
+  h1{font-size:22pt}h2{margin-top:13px;font-size:9.5pt}
+  .entry{margin:6px 0 8px}.entry ul{margin-bottom:6px}
+  .summary{margin-top:13px;padding:8px 10px}
+  .edu{padding:7px 9px}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="actions"><a href="index.html"><i>←</i> Back to Portfolio</a><button onclick="window.print()" type="button">Print / Save as PDF</button></div>
+<main class="sheet">
+<header>
+  <h1>Babelonia, Joshua Palisoc</h1>
+  <div class="contact">
+    <span>Mabalacat City, Pampanga</span><span>0919 463 8187</span>
+    <a href="mailto:joshuababelonia20@gmail.com">joshuababelonia20@gmail.com</a>
+    <a href="https://babeloniaportfolio.netlify.app">babeloniaportfolio.netlify.app</a>
+  </div>
+</header>
+<section class="summary">
+  <h2>Career Objectives</h2>
+  <p>To leverage my technical skills and academic knowledge in a dynamic IT environment, contributing to organizational success while gaining practical experience.</p>
+  <p>To enhance my expertise in IT solutions, cybersecurity, or software development, fostering both personal and professional growth.</p>
+  <p>To join a company that values continuous learning and innovation, allowing me to develop my abilities while upholding integrity and excellence.</p>
+</section>
+<section>
+  <h2>Education Background</h2>
+  <div class="edu-grid">
+    <div class="edu"><h3>Systems Plus College Foundation (SPCF)</h3><p><strong>Master in Information Technology (MIT)</strong> — In Progress</p><p>Sta. Isabel Bldg., Balibago, Angeles City</p></div>
+    <div class="edu"><h3>Universidad de Manila College</h3><p><strong>Bachelor of Science in Information Technology</strong></p><p>659 Cecilia Muñoz St., Ermita, Manila</p></div>
+  </div>
+</section>
+<section>
+  <h2>Work Experience</h2>
+  <article class="entry">
+    <div class="entry-head"><h3>Part-Time Faculty — College of Computing and Information Sciences (CCIS)</h3><span class="entry-date">July 2026 – Present</span></div>
+    <p class="org">Systems Plus College Foundation (SPCF), Angeles City</p>
+    <ul><li>Conduct lectures and facilitate classroom and laboratory sessions in information technology-related subjects, helping students understand and apply technical concepts.</li><li>Develop lesson materials, presentations, learning activities, and assessments to support effective instruction and achieve course learning objectives.</li><li>Assess and monitor student performance through quizzes, examinations, projects, and practical activities while utilizing digital tools to enhance teaching and learning.</li></ul>
+  </article>
+  <article class="entry">
+    <div class="entry-head"><h3>Full-Time Instructor — Information and Computing Studies / Library and Information Science (ICSLIS) Faculty</h3><span class="entry-date">October 2025 – November 2026</span></div>
+    <p class="org">City College of Angeles (CCA), Angeles City</p>
+    <ul><li>Delivered lectures and facilitated laboratory sessions in information technology-related subjects, ensuring alignment with institutional learning outcomes.</li><li>Developed course materials, lesson plans, assessments, and instructional resources to support student learning and engagement.</li><li>Evaluated student performance through quizzes, examinations, projects, and practical activities, providing timely and constructive feedback.</li><li>Utilized digital tools and learning management systems to enhance teaching effectiveness and classroom management.</li><li>Participated in faculty meetings, academic planning, and institutional activities in support of college initiatives.</li></ul>
+  </article>
+  <article class="entry">
+    <div class="entry-head"><h3>GIP — Government Internship Program</h3><span class="entry-date">March – October 2025</span></div>
+    <p class="org">Department of Labor and Employment (DOLE), near Intramuros, Manila</p>
+    <ul><li>Created social media graphics using Adobe Photoshop/Canva and edited video content, including the “DOLE Explain” series and promotional clips; collaborated with IPD to design infographics and posters for public-awareness campaigns and transcribed interviews/events for archival use.</li><li>Provided administrative support in the Office of the Director by tracking and managing departmental documents, receiving and forwarding files, handling front-desk duties, answering calls, assisting with inquiries, and supporting daily office operations.</li><li>Assisted with live-stream setups for DOLE AFP Radio and press events, including equipment configuration and on-screen text; occasionally joined field coverage to take videos of high-ranking DOLE officials during events and public engagements.</li></ul>
+  </article>
+  <article class="entry">
+    <div class="entry-head"><h3>Advisor I, Customer Service</h3><span class="entry-date">October 2024 – January 2025</span></div>
+    <p class="org">Concentrix Glorietta 5, near Ayala</p>
+    <ul><li>Handled AT&amp;T prepaid inbound calls for customers, assisting with account inquiries, payments, SIM activations, promo enrollments, and device troubleshooting, while promoting offers, add-ons, and auto-pay programs.</li><li>Provided technical support for network, device, and data issues, and maintained accurate documentation in AT&amp;T CRM systems to ensure data privacy and timely resolution of concerns and escalations.</li></ul>
+  </article>
+  <article class="entry">
+    <div class="entry-head"><h3>Customer Service Representative</h3><span class="entry-date">October – December 2022</span></div>
+    <p class="org">Alorica Mezza, near SM Sta. Mesa</p>
+    <ul><li>Handled Amazon Account customer inquiries with effective communication, resolving issues promptly and providing personalized solutions based on service policies to ensure customer satisfaction and loyalty.</li><li>Collaborated with team members and supervisors to escalate complex cases, contributing to better resolution strategies and enhancing the overall customer experience.</li></ul>
+  </article>
+</section>
+<section>
+  <h2>Special Skills</h2>
+  <div class="skills">
+    <span>• Basic Programming</span><span>• Online and Product Research</span>
+    <span>• Customer Service Excellence</span><span>• Effective Communication Skills</span>
+    <span>• System Design</span><span>• Adaptability and Quick Learning</span>
+    <span>• Technical Proficiency in IT Systems and Tools</span><span>• Problem-Solving</span>
+  </div>
+</section>
+<section>
+  <h2>Projects</h2>
+  <article class="entry"><h3>#DOLEXplain: DOLE Digital Media &amp; Public Information Program</h3><p class="org">Media &amp; Design Project</p><ul><li>Produced and edited video content and digital materials for the official DOLE Facebook page.</li><li>Designed professional graphics, infographics, and promotional materials for public information campaigns.</li></ul></article>
+  <article class="entry"><h3>GMC Shop: An Android Mobile-Based Application for a Car Wash Management System</h3><p class="org">Capstone Project — Completed and Presented</p><ul><li>Designed the application interface using Figma, focusing on usability and user experience.</li><li>Contributed to Firebase database integration, system documentation, and key features such as appointment scheduling and payment processing.</li></ul></article>
+  <article class="entry"><h3>Jump Master: 2D Adventure Arcade Game</h3><p class="org">Software Engineering Project</p><ul><li>Developed visual assets, including the game logo, brochure, and user interface designs.</li><li>Contributed to game mechanics, interface design, and overall user experience to ensure intuitive navigation and engaging gameplay.</li></ul></article>
+</section>
+<section>
+  <h2>Recent Certifications &amp; Training</h2>
+  <div class="cert-list">
+    <div class="cert"><strong>Empowering Educators as Mental Health Gatekeepers: The R.A.C.E. Against Suicide Training Program</strong><small>October 2026 · SPCF-ACAPSU · Mental health and suicide prevention seminar-training.</small></div>
+    <div class="cert"><strong>Basic Computer Skills Training Program — Computer Course Program (ACLIC–Tec4ED Center)</strong><small>June 2026 · Angeles City Library in partnership with DICT · Certificate of Appreciation for serving as a Facilitator.</small></div>
+    <div class="cert"><strong>FUXION: REXET — Unfiltered Insights: What Teachers Can Learn from Vloggers About Student Engagement</strong><small>April 2026 · City College of Angeles · Certificate of attendance.</small></div>
+    <div class="cert"><strong>FUXION: REXET — Using AI to Enhance Student Learning Experiences: Practical Applications for Teachers</strong><small>April 2026 · City College of Angeles · Certificate of attendance.</small></div>
+    <div class="cert"><strong>FUXION: REXET — Empowering Educators: Strengthening Instructional Support Systems for Effective Teaching</strong><small>April 2026 · City College of Angeles · Certificate of attendance.</small></div>
+    <div class="cert"><strong>FUXION: REXET — Sustainable Teaching: Thriving as an Educator in a Fast-Changing World</strong><small>April 2026 · City College of Angeles · Certificate of attendance.</small></div>
+    <div class="cert"><strong>Learning ChatGPT for Government Employees</strong><small>October 2025 · DICT · 4-hour information session.</small></div>
+    <div class="cert"><strong>Introduction to Cybersecurity</strong><small>October 2025 · DICT · 4-hour information session.</small></div>
+    <div class="cert"><strong>ICT Project Management</strong><small>October 2025 · DICT · 4-hour information session.</small></div>
+    <div class="cert"><strong>CISCO — Networking Basics</strong><small>September 2025 · Cisco Networking Academy under DICT-ITU DTC Initiative · Course completion.</small></div>
+    <div class="cert"><strong>CISCO — Introduction to Modern AI</strong><small>September 2025 · Cisco Networking Academy under DICT-ITU DTC Initiative · Course completion.</small></div>
+    <div class="cert"><strong>TESDA Certificate of Completion — Microsoft Artificial Intelligence Course (Azure AI Fundamentals)</strong><small>July 2025 · TESDA Online Program.</small></div>
+    <div class="cert"><strong>TESDA Certificate of Completion — Introduction to CSS</strong><small>July 2025 · TESDA Online Program.</small></div>
+    <div class="cert"><strong>TESDA Certificate of Completion — Installing and Configuring Computer Systems</strong><small>July 2025 · TESDA Online Program.</small></div>
+    <div class="cert"><strong>Learning Session on Effective Government Communication Materials</strong><small>June 2025 · Department of Labor and Employment — Central Building · Certificate of participation.</small></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -13,8 +13,8 @@
     { date:"October – December 2022", role:"Customer Service Representative", organization:"Alorica Mezza, near SM Sta. Mesa", summary:"Handled Amazon account customer inquiries and provided personalized solutions.", bullets:["Resolved customer concerns promptly and communicated clearly in line with service policies.","Worked with team members and supervisors to escalate complex cases and improve customer experience."], icon:"fa-headset" }
   ];
   const education = [
-    { school:"Systems Plus College Foundation (SPCF)", course:"Master in Information Technology (MIT)", location:"Sta. Isabel Bldg., Balibago, Angeles City", status:"IN PROGRESS", icon:"fa-graduation-cap" },
-    { school:"Universidad de Manila College", course:"Bachelor of Science in Information Technology", location:"659 Cecilia Muñoz St., Ermita, Manila", status:"COMPLETED", icon:"fa-university" }
+    { school:"Systems Plus College Foundation (SPCF)", course:"Master in Information Technology (MIT)", location:"Sta. Isabel Bldg., Balibago, Angeles City", status:"IN PROGRESS", logo:"https://spcf.edu.ph/images/spcf-logo.png" },
+    { school:"Universidad de Manila College", course:"Bachelor of Science in Information Technology", location:"659 Cecilia Muñoz St., Ermita, Manila", status:"COMPLETED", logo:"https://reg.udm.edu.ph/udmadmission/res/udm-logo-3-e3.png" }
   ];
   const skills = [
     ["Basic Programming","fa-code","Programming fundamentals and logical problem-solving."],
@@ -57,7 +57,7 @@
   function renderEducation() {
     const grid = $("#education-grid");
     if (!grid) return;
-    grid.innerHTML = education.map(item => `<article class="education-card reveal"><span class="education-mark"><i class="fa-solid ${item.icon}"></i></span><div><h3>${item.school}</h3><p class="education-course">${item.course}</p><p class="education-location">${item.location}</p><span class="education-status">${item.status}</span></div></article>`).join("");
+    grid.innerHTML = education.map(item => `<article class="education-card reveal"><span class="education-logo-wrap"><img class="education-logo" src="${item.logo}" alt="${item.school} logo" loading="lazy" referrerpolicy="no-referrer"></span><div><h3>${item.school}</h3><p class="education-course">${item.course}</p><p class="education-location">${item.location}</p><span class="education-status">${item.status}</span></div></article>`).join("");
   }
   function renderSkills() {
     const grid = $("#skills-grid");
@@ -137,6 +137,18 @@
     document.addEventListener("click",e => { if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) close(); });
     document.addEventListener("keydown",e => { if (e.key === "Escape") close(); });
   }
+  function setupSideNavigation() {
+    const links=$$(".side-rail .rail-link");
+    const sections=links.map(link=>$(link.getAttribute("href"))).filter(Boolean);
+    if(!links.length||!("IntersectionObserver" in window))return;
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting)links.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));
+      });
+    },{rootMargin:"-30% 0px -55% 0px",threshold:0});
+    sections.forEach(section=>observer.observe(section));
+  }
+
   function setupPhotoSwitch() {
     const image = $("#profile-photo"), button = $("#profile-photo-switch"), caption = $("#portrait-caption-text");
     if (!image || !button) return;
@@ -185,6 +197,7 @@
 
   function setupCommunityAndCursor() {
     const palette=["#38bdf8","#a78bfa","#34d399","#fb7185","#fbbf24","#f472b6"];
+    const styles=["ring","comet","sparkle","orbit"];
     const safeGet=(key,fallback="")=>{try{return localStorage.getItem(key)??fallback;}catch(_){return fallback;}};
     const safeSet=(key,value)=>{try{localStorage.setItem(key,value);}catch(_){}};
     const makeId=()=>{const bytes=new Uint8Array(16);if(window.crypto?.getRandomValues)window.crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return [...bytes].map(v=>v.toString(16).padStart(2,"0")).join("");};
@@ -194,64 +207,130 @@
     let displayName=safeGet("joshuaPortfolioDisplayName",defaultName);
     let cursorColor=safeGet("joshuaPortfolioCursorColor",palette[parseInt(visitorId.slice(0,8),16)%palette.length]);
     if(!/^#[0-9a-f]{6}$/i.test(cursorColor))cursorColor=palette[0];
-    let shareCursor=safeGet("joshuaPortfolioShareCursor","true")!=="false";
+    let cursorStyle=safeGet("joshuaPortfolioCursorStyle","ring");
+    if(!styles.includes(cursorStyle))cursorStyle="ring";
     let liked=safeGet("joshuaPortfolioLiked","false")==="true";
     let pointer={x:.5,y:.5,active:false},lastOnline=[],syncing=false;
-    const monthly=$("#monthly-visitors"),current=$("#current-viewers"),status=$("#community-status"),list=$("#online-visitors"),panel=$("#community-panel"),toggle=$("#community-toggle"),nameInput=$("#visitor-name"),colorPicker=$("#cursor-color-picker"),swatches=$$("#cursor-swatches button"),shareInput=$("#share-cursor"),heart=$("#heart-reaction"),heartCount=$("#header-heart-count"),localCursor=$("#local-cursor"),follower=$("#cursor-follower"),trail=$("#cursor-trail"),remoteRoot=$("#remote-cursors"),remoteElements=new Map();
-    if(nameInput)nameInput.value=displayName;if(colorPicker)colorPicker.value=cursorColor;if(shareInput)shareInput.checked=shareCursor;
-    function applyCursorColor(){[localCursor,follower].forEach(el=>el?.style.setProperty("--cursor-color",cursorColor));if(colorPicker)colorPicker.value=cursorColor;swatches.forEach(b=>b.classList.toggle("active",b.dataset.color.toLowerCase()===cursorColor.toLowerCase()));}
-    applyCursorColor();
-    function setHeartUI(count){if(!heart)return;heart.classList.toggle("is-liked",liked);heart.setAttribute("aria-pressed",String(liked));const icon=heart.querySelector("i");if(icon)icon.className=liked?"fa-solid fa-heart":"fa-regular fa-heart";if(Number.isFinite(count)&&heartCount)heartCount.textContent=count.toLocaleString();}
+    const monthly=$("#monthly-visitors"),current=$("#current-viewers"),status=$("#community-status"),list=$("#online-visitors"),panel=$("#community-panel"),toggle=$("#community-toggle"),nameInput=$("#visitor-name"),colorPicker=$("#cursor-color-picker"),swatches=$$("#cursor-swatches button"),styleButtons=$$("#cursor-style-options button"),heart=$("#heart-reaction"),heartCount=$("#header-heart-count"),localCursor=$("#local-cursor"),follower=$("#cursor-follower"),trail=$("#cursor-trail"),remoteRoot=$("#remote-cursors"),burst=$("#heart-burst-overlay"),remoteElements=new Map();
+    if(nameInput)nameInput.value=displayName;
+    function applyCursorPrefs(){
+      [localCursor,follower].forEach(el=>{if(!el)return;el.style.setProperty("--cursor-color",cursorColor);el.dataset.style=cursorStyle;});
+      if(colorPicker)colorPicker.value=cursorColor;
+      swatches.forEach(el=>el.classList.toggle("active",el.dataset.color.toLowerCase()===cursorColor.toLowerCase()));
+      styleButtons.forEach(el=>el.classList.toggle("active",el.dataset.style===cursorStyle));
+    }
+    applyCursorPrefs();
+    function setHeartUI(count){
+      if(!heart)return;
+      heart.classList.toggle("is-liked",liked);heart.setAttribute("aria-pressed",String(liked));
+      const icon=heart.querySelector("i");if(icon)icon.className=liked?"fa-solid fa-heart":"fa-regular fa-heart";
+      if(Number.isFinite(count)&&heartCount)heartCount.textContent=count.toLocaleString();
+    }
+    function animateBigHeart(){
+      if(!burst)return;
+      burst.classList.remove("is-active");void burst.offsetWidth;burst.classList.add("is-active");
+      window.setTimeout(()=>burst.classList.remove("is-active"),1150);
+    }
     setHeartUI(0);
-    toggle?.addEventListener("click",()=>{const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));});
-    nameInput?.addEventListener("change",()=>{displayName=(nameInput.value||"").replace(/[<>]/g,"").trim().slice(0,18)||defaultName;nameInput.value=displayName;safeSet("joshuaPortfolioDisplayName",displayName);syncCommunity();});
-    colorPicker?.addEventListener("input",()=>{cursorColor=colorPicker.value.toLowerCase();safeSet("joshuaPortfolioCursorColor",cursorColor);applyCursorColor();syncCommunity();});
-    swatches.forEach(button=>button.addEventListener("click",()=>{cursorColor=button.dataset.color.toLowerCase();safeSet("joshuaPortfolioCursorColor",cursorColor);applyCursorColor();syncCommunity();}));
-    shareInput?.addEventListener("change",()=>{shareCursor=shareInput.checked;safeSet("joshuaPortfolioShareCursor",String(shareCursor));syncCommunity();});
-    heart?.addEventListener("click",()=>{liked=!liked;safeSet("joshuaPortfolioLiked",String(liked));setHeartUI();heart.classList.remove("burst");void heart.offsetWidth;heart.classList.add("burst");syncCommunity();});
+    toggle?.addEventListener("click",()=>{
+      const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));
+    });
+    nameInput?.addEventListener("change",()=>{
+      displayName=(nameInput.value||"").replace(/[<>]/g,"").trim().slice(0,18)||defaultName;
+      nameInput.value=displayName;safeSet("joshuaPortfolioDisplayName",displayName);syncCommunity();
+    });
+    colorPicker?.addEventListener("input",()=>{
+      cursorColor=colorPicker.value.toLowerCase();safeSet("joshuaPortfolioCursorColor",cursorColor);applyCursorPrefs();syncCommunity();
+    });
+    swatches.forEach(button=>button.addEventListener("click",()=>{
+      cursorColor=button.dataset.color.toLowerCase();safeSet("joshuaPortfolioCursorColor",cursorColor);applyCursorPrefs();syncCommunity();
+    }));
+    styleButtons.forEach(button=>button.addEventListener("click",()=>{
+      cursorStyle=button.dataset.style;if(!styles.includes(cursorStyle))cursorStyle="ring";
+      safeSet("joshuaPortfolioCursorStyle",cursorStyle);applyCursorPrefs();syncCommunity();
+    }));
+    heart?.addEventListener("click",()=>{
+      liked=!liked;safeSet("joshuaPortfolioLiked",String(liked));setHeartUI();
+      heart.classList.remove("burst");void heart.offsetWidth;heart.classList.add("burst");
+      if(liked)animateBigHeart();
+      syncCommunity();
+    });
+
     let targetX=-80,targetY=-80,followerX=-80,followerY=-80,lastParticle=0;
     const finePointer=window.matchMedia("(pointer:fine)").matches;
+    document.addEventListener("pointermove",event=>{
+      pointer={x:clamp(event.clientX/Math.max(window.innerWidth,1),0,1),y:clamp(event.clientY/Math.max(window.innerHeight,1),0,1),active:true};
+      if(!finePointer||!localCursor||!follower)return;
+      targetX=event.clientX;targetY=event.clientY;
+      localCursor.style.left=targetX+"px";localCursor.style.top=targetY+"px";
+      const now=performance.now();
+      if(trail&&now-lastParticle>45){
+        lastParticle=now;const particle=document.createElement("span");
+        particle.className="cursor-particle cursor-particle-"+cursorStyle;
+        particle.style.left=targetX+"px";particle.style.top=targetY+"px";
+        particle.style.setProperty("--particle-color",cursorColor);trail.appendChild(particle);
+        window.setTimeout(()=>particle.remove(),900);
+      }
+    },{passive:true});
     if(finePointer&&localCursor&&follower){
       localCursor.style.display="block";follower.style.display="block";
-      document.addEventListener("pointermove",event=>{
-        targetX=event.clientX;targetY=event.clientY;
-        pointer={x:clamp(event.clientX/Math.max(window.innerWidth,1),0,1),y:clamp(event.clientY/Math.max(window.innerHeight,1),0,1),active:true};
-        localCursor.style.left=targetX+"px";localCursor.style.top=targetY+"px";
-        const now=performance.now();
-        if(trail&&now-lastParticle>45){lastParticle=now;const particle=document.createElement("span");particle.className="cursor-particle";particle.style.left=targetX+"px";particle.style.top=targetY+"px";particle.style.setProperty("--particle-color",cursorColor);trail.appendChild(particle);window.setTimeout(()=>particle.remove(),850);}
-      },{passive:true});
-      const follow=()=>{followerX+=(targetX-followerX)*.13;followerY+=(targetY-followerY)*.13;follower.style.left=followerX+"px";follower.style.top=followerY+"px";requestAnimationFrame(follow);};
+      const follow=()=>{
+        followerX+=(targetX-followerX)*.13;followerY+=(targetY-followerY)*.13;
+        follower.style.left=followerX+"px";follower.style.top=followerY+"px";
+        requestAnimationFrame(follow);
+      };
       requestAnimationFrame(follow);
-    } else {
-      document.addEventListener("pointermove",event=>{pointer={x:clamp(event.clientX/Math.max(window.innerWidth,1),0,1),y:clamp(event.clientY/Math.max(window.innerHeight,1),0,1),active:true};},{passive:true});
     }
     function renderOnline(people){
       if(!list)return;list.replaceChildren();
       if(!people.length){const empty=document.createElement("li");empty.className="online-empty";empty.textContent="You're the first one here — invite someone to visit!";list.appendChild(empty);return;}
-      people.forEach(person=>{const item=document.createElement("li");item.className="online-person";const dot=document.createElement("span");dot.className="online-color";dot.style.setProperty("--visitor-color",person.color);const name=document.createElement("span");name.className="online-person-name";name.textContent=person.name;const state=document.createElement("span");state.className="online-person-state";state.textContent=person.id===visitorId?"YOU":(person.showCursor?"MOVING":"VIEWING");item.append(dot,name,state);list.appendChild(item);});
+      people.forEach(person=>{
+        const item=document.createElement("li");item.className="online-person";
+        const dot=document.createElement("span");dot.className="online-color";dot.style.setProperty("--visitor-color",person.color);
+        const name=document.createElement("span");name.className="online-person-name";name.textContent=person.name;
+        const state=document.createElement("span");state.className="online-person-state";state.textContent=person.id===visitorId?"YOU":(person.showCursor?"MOVING":"VIEWING");
+        item.append(dot,name,state);list.appendChild(item);
+      });
     }
     function renderRemoteCursors(people){
-      if(!remoteRoot)return;const active=new Set();
+      if(!remoteRoot||!finePointer)return;const active=new Set();
       people.forEach(person=>{
         if(person.id===visitorId||!person.showCursor||!Number.isFinite(person.x)||!Number.isFinite(person.y))return;
         active.add(person.id);let element=remoteElements.get(person.id);
-        if(!element){element=document.createElement("div");element.className="remote-cursor";const arrow=document.createElement("span");arrow.className="remote-cursor-arrow";const tag=document.createElement("span");tag.className="remote-cursor-tag";element.append(arrow,tag);remoteRoot.appendChild(element);remoteElements.set(person.id,element);}
+        if(!element){
+          element=document.createElement("div");element.className="remote-cursor";
+          const arrow=document.createElement("span");arrow.className="remote-cursor-arrow";
+          const tag=document.createElement("span");tag.className="remote-cursor-tag";
+          element.append(arrow,tag);remoteRoot.appendChild(element);remoteElements.set(person.id,element);
+        }
         const x=person.x*window.innerWidth,y=person.y*window.innerHeight,oldX=Number(element.dataset.x),oldY=Number(element.dataset.y);
-        if(Number.isFinite(oldX)&&Number.isFinite(oldY)&&(Math.abs(x-oldX)+Math.abs(y-oldY)>10)){const particle=document.createElement("span");particle.className="remote-cursor-particle";particle.style.left=oldX+"px";particle.style.top=oldY+"px";particle.style.setProperty("--cursor-color",person.color);remoteRoot.appendChild(particle);window.setTimeout(()=>particle.remove(),800);}
-        element.style.setProperty("--cursor-color",person.color);element.style.left=x+"px";element.style.top=y+"px";element.dataset.x=String(x);element.dataset.y=String(y);element.querySelector(".remote-cursor-tag").textContent=person.name;
+        if(Number.isFinite(oldX)&&Number.isFinite(oldY)&&(Math.abs(x-oldX)+Math.abs(y-oldY)>10)){
+          const particle=document.createElement("span");particle.className="remote-cursor-particle remote-cursor-particle-"+(person.cursorStyle||"ring");
+          particle.style.left=oldX+"px";particle.style.top=oldY+"px";particle.style.setProperty("--cursor-color",person.color);
+          remoteRoot.appendChild(particle);window.setTimeout(()=>particle.remove(),850);
+        }
+        element.style.setProperty("--cursor-color",person.color);element.style.left=x+"px";element.style.top=y+"px";
+        element.dataset.x=String(x);element.dataset.y=String(y);element.dataset.style=styles.includes(person.cursorStyle)?person.cursorStyle:"ring";
+        element.querySelector(".remote-cursor-tag").textContent=person.name;
       });
       for(const [id,element] of remoteElements.entries()){if(!active.has(id)){element.remove();remoteElements.delete(id);}}
     }
     function updateCommunity(data){
-      if(monthly)monthly.textContent=Number(data.monthlyVisitors||0).toLocaleString();if(current)current.textContent=Number(data.currentViewers||0).toLocaleString();
-      setHeartUI(Number(data.hearts||0));lastOnline=Array.isArray(data.online)?data.online:[];renderOnline(lastOnline);renderRemoteCursors(lastOnline);
+      if(monthly)monthly.textContent=Number(data.monthlyVisitors||0).toLocaleString();
+      if(current)current.textContent=Number(data.currentViewers||0).toLocaleString();
+      setHeartUI(Number(data.hearts||0));lastOnline=Array.isArray(data.online)?data.online:[];
+      renderOnline(lastOnline);renderRemoteCursors(lastOnline);
       if(status)status.textContent="LIVE · "+(data.month||"this month");
     }
     async function syncCommunity(){
       if(syncing||document.visibilityState==="hidden")return;syncing=true;
       try{
-        const response=await fetch("/.netlify/functions/community",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({visitorId,displayName,color:cursorColor,x:pointer.active?pointer.x:null,y:pointer.active?pointer.y:null,showCursor:shareCursor&&pointer.active,liked})});
-        if(!response.ok)throw new Error("Community API "+response.status);updateCommunity(await response.json());
+        const response=await fetch("/.netlify/functions/community",{
+          method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",
+          body:JSON.stringify({visitorId,displayName,color:cursorColor,cursorStyle,x:pointer.active?pointer.x:null,y:pointer.active?pointer.y:null,showCursor:pointer.active,liked})
+        });
+        if(!response.ok)throw new Error("Community API "+response.status);
+        updateCommunity(await response.json());
       }catch(_){if(status)status.textContent="SYNC UNAVAILABLE";}
       finally{syncing=false;}
     }
@@ -270,7 +349,7 @@
 
   document.addEventListener("DOMContentLoaded",()=>{
     renderExperience();renderEducation();renderSkills();renderCertificates();renderProjects();
-    setupIntro();setupTheme();setupDropdown();setupPhotoSwitch();setupExperienceRail();setupCertificateFilters();setupCommunityAndCursor();setupCanvas();observeReveals();
+    setupIntro();setupTheme();setupSideNavigation();setupPhotoSwitch();setupExperienceRail();setupCertificateFilters();setupCommunityAndCursor();setupCanvas();observeReveals();
     const year=$("#current-year");if(year)year.textContent=new Date().getFullYear();
   });
   window.addEventListener("error",event=>console.error("Portfolio error:",event.error));

@@ -36,31 +36,6 @@
   </section>
 
   <div id="portfolio-main" class="portfolio-main">
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#home" aria-label="Joshua Babelonia home">
-          <span class="brand-mark">JB<span>.</span></span>
-          <span class="brand-copy"><strong>Joshua Babelonia</strong><small>PERSONAL PORTFOLIO</small></span>
-        </a>
-        <div class="header-actions">
-          <button id="heart-reaction" class="icon-button heart-button" type="button" aria-pressed="false" aria-label="Like my portfolio">
-            <i class="fa-regular fa-heart"></i><span id="header-heart-count">0</span>
-          </button>
-          <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to light mode" title="Toggle light and dark mode"><i class="fa-solid fa-moon"></i></button>
-          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-dropdown"><span>MENU</span><i class="fa-solid fa-bars"></i></button>
-        </div>
-        <nav id="nav-dropdown" class="nav-dropdown" aria-label="Main navigation" hidden>
-          <a href="#home"><span>01</span> Home</a>
-          <a href="#about"><span>02</span> About</a>
-          <a href="#skills"><span>03</span> Skills</a>
-          <a href="#experience"><span>04</span> Work Experience</a>
-          <a href="#education"><span>05</span> Education</a>
-          <a href="#certifications"><span>06</span> Certifications & Training</a>
-          <a href="#projects"><span>07</span> Projects</a>
-          <a href="#contact"><span>08</span> Contact</a>
-        </nav>
-      </div>
-    </header>
 
     <main>
       <section id="home" class="hero-section section-shell">
@@ -72,7 +47,7 @@
           <p class="hero-description">I leverage my technical skills and academic knowledge in dynamic IT environments, contributing to organizational success while gaining practical experience. I value continuous learning, innovation, integrity, and excellence.</p>
           <div class="hero-buttons">
             <a class="button button-primary" href="#projects">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>
-            <a class="button button-ghost" href="assets/downloads/Resume-Babelonia-12-2026.pdf" target="_blank" rel="noopener">View Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="button button-ghost" href="resume.html" target="_blank" rel="noopener">View Updated Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           </div>
           <div class="social-row" aria-label="Social links">
             <a href="https://github.com/chachayxd" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -90,7 +65,7 @@
             <span class="orbit-node node-four"><i class="fa-solid fa-database"></i></span>
             <button id="profile-photo-switch" class="portrait-button" type="button" aria-label="Switch to graduation portrait">
               <img id="profile-photo" src="assets/images/profile/Profile-Picture.png" alt="Joshua Babelonia professional portrait">
-              <span class="portrait-photo-hint"><i class="fa-solid fa-repeat"></i> CLICK TO CHANGE PHOTO</span>
+              
             </button>
           </div>
           <div class="portrait-caption"><span class="status-dot"></span><span id="portrait-caption-text">Programmer · IT Instructor · Graphic Designer</span></div>
@@ -169,16 +144,32 @@
     </main>
 
     <footer class="site-footer section-shell">
-      <a class="brand footer-brand" href="#home"><span class="brand-mark">JB<span>.</span></span><span class="brand-copy"><strong>Joshua Babelonia</strong><small>PERSONAL PORTFOLIO</small></span></a>
       <p>© <span id="current-year">2026</span> Joshua Babelonia. All rights reserved.</p>
-      <a href="#home" class="back-top">BACK TO TOP <i class="fa-solid fa-arrow-up"></i></a>
-    </footer>
-  </div>
+    </footer>  </div>
 
+  <aside class="side-rail" aria-label="Portfolio navigation">
+    <div class="side-rail-actions">
+      <button id="heart-reaction" class="rail-action heart-button" type="button" aria-pressed="false" aria-label="Like this portfolio" title="Like this portfolio"><i class="fa-regular fa-heart"></i><span id="header-heart-count">0</span></button>
+      <button id="theme-toggle" class="rail-action" type="button" aria-label="Switch to light mode" title="Toggle light and dark mode"><i class="fa-solid fa-moon"></i></button>
+    </div>
+    <div class="side-rail-divider"></div>
+    <nav class="side-rail-links">
+      <a class="rail-link active" href="#home" aria-label="Home" title="Home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+      <a class="rail-link" href="#about" aria-label="About" title="About"><i class="fa-regular fa-user"></i><span>About</span></a>
+      <a class="rail-link" href="#skills" aria-label="Skills" title="Skills"><i class="fa-solid fa-code"></i><span>Skills</span></a>
+      <a class="rail-link" href="#experience" aria-label="Work experience" title="Work experience"><i class="fa-solid fa-briefcase"></i><span>Experience</span></a>
+      <a class="rail-link" href="#education" aria-label="Education" title="Education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a>
+      <a class="rail-link" href="#certifications" aria-label="Certificates and training" title="Certificates"><i class="fa-solid fa-award"></i><span>Certificates</span></a>
+      <a class="rail-link" href="#projects" aria-label="Projects" title="Projects"><i class="fa-regular fa-folder-open"></i><span>Projects</span></a>
+      <a class="rail-link" href="#contact" aria-label="Contact" title="Contact"><i class="fa-regular fa-envelope"></i><span>Contact</span></a>
+    </nav>
+  </aside>
+  <div id="heart-burst-overlay" class="heart-burst-overlay" aria-hidden="true">
+    <i class="fa-solid fa-heart"></i><span class="heart-burst-spark spark-one">✦</span><span class="heart-burst-spark spark-two">✦</span><span class="heart-burst-spark spark-three">✧</span><span class="heart-burst-spark spark-four">✧</span>
+  </div>
   <aside class="community-widget" aria-label="Portfolio visitors and reactions">
     <div class="community-bar">
       <div class="community-stat"><strong id="monthly-visitors">—</strong><span>THIS MONTH</span></div>
-      <div class="community-divider"></div>
       <div class="community-stat"><strong id="current-viewers">—</strong><span>ONLINE NOW</span></div>
       <button id="community-toggle" class="community-open" type="button" aria-expanded="false" aria-controls="community-panel"><i class="fa-solid fa-users"></i><span>Who's here</span></button>
     </div>
@@ -190,12 +181,19 @@
       <div id="cursor-swatches" class="cursor-swatches" aria-label="Preset cursor colors">
         <button type="button" data-color="#38bdf8" aria-label="Cyan cursor"></button><button type="button" data-color="#a78bfa" aria-label="Violet cursor"></button><button type="button" data-color="#34d399" aria-label="Green cursor"></button><button type="button" data-color="#fb7185" aria-label="Pink cursor"></button><button type="button" data-color="#fbbf24" aria-label="Gold cursor"></button><button type="button" data-color="#f472b6" aria-label="Magenta cursor"></button>
       </div>
-      <label class="share-cursor"><input id="share-cursor" type="checkbox" checked><span>Let other visitors see my cursor</span></label>
+      <div class="cursor-style-control">
+        <strong>CURSOR STYLE</strong>
+        <div id="cursor-style-options" class="cursor-style-options" aria-label="Choose cursor style">
+          <button type="button" class="cursor-style-button active" data-style="ring" aria-label="Neon ring" title="Neon ring"><i class="fa-regular fa-circle-dot"></i></button>
+          <button type="button" class="cursor-style-button" data-style="comet" aria-label="Comet trail" title="Comet trail"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+          <button type="button" class="cursor-style-button" data-style="sparkle" aria-label="Sparkle" title="Sparkle"><i class="fa-solid fa-star"></i></button>
+          <button type="button" class="cursor-style-button" data-style="orbit" aria-label="Orbit dots" title="Orbit dots"><i class="fa-solid fa-atom"></i></button>
+        </div>
+      </div>
       <ul id="online-visitors" class="online-visitors" aria-live="polite"><li class="online-empty">Connecting to the community…</li></ul>
-      <p class="privacy-note">Visitors appear by optional nickname or an anonymous guest label. Cursor sharing can be switched off anytime; no browser fingerprint or real identity is collected.</p>
+      <p class="privacy-note">Your colored cursor is automatically visible to other active visitors. Display names are optional; no IP address, browser fingerprint, or real-world identity is collected.</p>
     </div>
   </aside>
-
   <div id="remote-cursors" class="remote-cursors" aria-hidden="true"></div>
   <div id="cursor-trail" class="cursor-trail" aria-hidden="true"></div>
   <div id="cursor-follower" class="cursor-follower" aria-hidden="true"></div>
