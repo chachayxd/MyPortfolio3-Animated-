@@ -120,6 +120,7 @@
       launcher.addEventListener("pointerdown", event => {
         event.preventDefault();
         draggingAim = true;
+        launcher.classList.add("is-aiming");
         launcher.setPointerCapture(event.pointerId);
         if (status) status.textContent = "Aim your arrow by dragging toward a canvas tile…";
       });
