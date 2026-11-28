@@ -206,7 +206,7 @@
 
   function setupCommunityAndCursor() {
     const palette=["#38bdf8","#a78bfa","#34d399","#fb7185","#fbbf24","#f472b6"];
-    const styles=["ring","comet","sparkle","orbit"];
+    const styles=["ring","comet","sparkle","orbit","firing","rainbow"];
     const safeGet=(key,fallback="")=>{try{return localStorage.getItem(key)??fallback;}catch(_){return fallback;}};
     const safeSet=(key,value)=>{try{localStorage.setItem(key,value);}catch(_){}};
     const makeId=()=>{const bytes=new Uint8Array(16);if(window.crypto?.getRandomValues)window.crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return [...bytes].map(v=>v.toString(16).padStart(2,"0")).join("");};
