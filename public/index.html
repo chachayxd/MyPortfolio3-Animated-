@@ -64,7 +64,7 @@
             <span class="orbit-node node-three"><i class="fa-brands fa-node-js"></i></span>
             <span class="orbit-node node-four"><i class="fa-solid fa-database"></i></span>
             <button id="profile-photo-switch" class="portrait-button" type="button" aria-label="Switch to graduation portrait">
-              <img id="profile-photo" src="assets/images/profile/Profile-Picture.png" alt="Joshua Babelonia professional portrait">
+              <img id="profile-photo" src="assets/images/profile/Profile-Portrait.webp" alt="Joshua Babelonia professional portrait">
               
             </button>
           </div>
@@ -141,6 +141,62 @@
       </section>
     </main>
 
+    <section id="community-canvas" class="content-section pixel-arena-section section-shell">
+      <div class="section-heading reveal">
+        <span class="section-kicker">07 / COMMUNITY CANVAS</span>
+        <h2>Community <span>Canvas.</span></h2>
+        <p>Choose a color, aim your arrow toward a tile, and release it to place your pixel on the shared canvas. Add a comment and see what the community is creating together. The canvas resets every day at midnight (Manila time).</p>
+      </div>
+      <div class="pixel-arena-layout">
+        <article class="pixel-board-card glass-card reveal">
+          <div class="pixel-board-topline">
+            <div><span class="pixel-live-dot"></span><span class="pixel-board-label">COMMUNITY CANVAS · LIVE</span></div>
+            <span class="pixel-reset-note">RESETS DAILY · MANILA TIME</span><span id="pixel-board-count" class="pixel-board-count">0 PIXELS</span>
+          </div>
+          <div class="pixel-board-frame" id="pixel-board-frame">
+            <div id="pixel-board" class="pixel-board" role="grid" aria-label="Shared pixel board. Select a tile to aim."></div>
+            <svg id="pixel-aim-line" class="pixel-aim-line" aria-hidden="true" preserveAspectRatio="none"><line id="pixel-aim-path" x1="0" y1="0" x2="0" y2="0"></line></svg><button id="pixel-launcher" class="pixel-launcher" type="button" aria-label="Hold and drag to aim your arrow"><i class="fa-solid fa-location-arrow"></i></button><div id="pixel-arrow" class="pixel-arrow" aria-hidden="true"><i class="fa-solid fa-location-arrow"></i></div>
+            <div id="pixel-shot-flash" class="pixel-shot-flash" aria-hidden="true"></div>
+          </div>
+          <div class="pixel-board-footer">
+            <div class="pixel-selected-info"><span class="pixel-selected-dot"></span><span id="pixel-selected-label">Choose a tile to aim</span></div>
+            <span class="pixel-refresh-label"><i class="fa-solid fa-arrows-rotate"></i> Updates live</span>
+          </div>
+        </article>
+        <aside class="pixel-control-column">
+          <section class="pixel-control-card glass-card reveal">
+            <span class="pixel-control-eyebrow">01 / PICK YOUR COLOR</span>
+            <div id="pixel-color-options" class="pixel-color-options" aria-label="Pixel color palette">
+              <button type="button" class="pixel-color-chip active" data-color="#172033" aria-label="Ink black" title="Ink black"></button>
+              <button type="button" class="pixel-color-chip" data-color="#f7f5ef" aria-label="White" title="White"></button>
+              <button type="button" class="pixel-color-chip" data-color="#e8795b" aria-label="Coral" title="Coral"></button>
+              <button type="button" class="pixel-color-chip" data-color="#8fa68a" aria-label="Sage" title="Sage"></button>
+              <button type="button" class="pixel-color-chip" data-color="#6d8ca8" aria-label="Steel blue" title="Steel blue"></button>
+              <button type="button" class="pixel-color-chip" data-color="#38bdf8" aria-label="Cyan" title="Cyan"></button>
+              <button type="button" class="pixel-color-chip" data-color="#a78bfa" aria-label="Violet" title="Violet"></button>
+              <label class="pixel-custom-color" title="Choose custom color"><i class="fa-solid fa-eye-dropper"></i><input id="pixel-custom-color" type="color" value="#38bdf8" aria-label="Choose custom pixel color"></label>
+            </div>
+            <div class="pixel-aim-guide"><i class="fa-solid fa-crosshairs"></i><span id="pixel-aim-text">Tap a square on the canvas to aim</span></div>
+            <button id="pixel-shoot-button" class="button button-primary pixel-shoot-button" type="button" disabled><i class="fa-solid fa-bullseye"></i> SHOOT ARROW</button>
+            <p id="pixel-board-status" class="pixel-board-status" role="status" aria-live="polite">Pick a tile and fire your first pixel.</p>
+          </section><section id="contact" class="content-section contact-section section-shell">
+  <div class="contact-panel reveal">
+    <div class="contact-layout">
+      <div class="contact-copy">
+        <span class="section-kicker">08 / GET IN TOUCH</span>
+        <h2>Let's build something <span>meaningful.</span></h2>
+        <p>I'm open to professional opportunities, collaborations, and conversations about technology, teaching, and design.</p>
+        <blockquote class="closing-quote">“Do the best you can until you know better. Then when you know better, do better.”</blockquote>
+      </div>
+      <div class="contact-actions">
+        <a class="button button-primary" href="mailto:joshuababelonia20@gmail.com">Send me an email <i class="fa-solid fa-paper-plane"></i></a>
+        <a class="contact-email" href="mailto:joshuababelonia20@gmail.com"><i class="fa-regular fa-envelope"></i> joshuababelonia20@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+    </main>
+
     <section id="pixel-arena" class="content-section pixel-arena-section section-shell">
       <div class="section-heading reveal">
         <span class="section-kicker">08 / COMMUNITY PLAYGROUND</span>
@@ -205,7 +261,7 @@
       <button id="heart-reaction" class="rail-action heart-button" type="button" aria-pressed="false" aria-label="Like this portfolio" title="Like this portfolio"><i class="fa-regular fa-heart"></i><span id="header-heart-count">0</span></button>
       <button id="theme-toggle" class="rail-action" type="button" aria-label="Switch to light mode" title="Toggle light and dark mode"><i class="fa-solid fa-moon"></i></button>
     </div>
-    <div class="side-rail-divider"></div>
+    
     <nav class="side-rail-links" aria-label="Portfolio sections">
       <a class="rail-link active" href="#home" aria-label="Home" title="Home"><i class="fa-solid fa-house"></i><span>Home</span></a>
       <a class="rail-link" href="#about" aria-label="About" title="About"><i class="fa-regular fa-user"></i><span>About</span></a>
@@ -215,10 +271,10 @@
       <a class="rail-link" href="#projects" aria-label="Projects" title="Projects"><i class="fa-regular fa-folder-open"></i><span>Projects</span></a>
       <a class="rail-link" href="#certifications" aria-label="Certificates and training" title="Certificates"><i class="fa-solid fa-award"></i><span>Certificates</span></a>
     </nav>
-    <div class="side-rail-divider"></div>
+    
     <div class="side-rail-bottom">
       <a class="rail-link rail-contact-link" href="#contact" aria-label="Email and contact" title="Email / Contact"><i class="fa-regular fa-envelope"></i><span>Email / Contact</span></a>
-      <a class="rail-link rail-game-link" href="#pixel-arena" aria-label="Community Pixel Arena" title="Community Pixel Arena"><i class="fa-solid fa-bullseye"></i><span>Pixel Arena</span></a>
+      <a class="rail-link rail-game-link" href="#community-canvas" aria-label="Community Canvas" title="Community Canvas"><i class="fa-solid fa-bullseye"></i><span>Community Canvas</span></a>
     </div>
   </aside>
   <div id="heart-burst-overlay" class="heart-burst-overlay" aria-hidden="true">
