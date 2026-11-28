@@ -11,6 +11,10 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const board = $("#pixel-board");
+    const frame = $("#pixel-board-frame");
+    const launcher = $("#pixel-launcher");
+    const aimPath = $("#pixel-aim-path");
+    const aimLine = $("#pixel-aim-line");
     const shootButton = $("#pixel-shoot-button");
     const status = $("#pixel-board-status");
     const selectedLabel = $("#pixel-selected-label");
@@ -48,6 +52,7 @@
     let commentsData = [];
     let sending = false;
     let lastBoardFingerprint = "";
+    let currentBoardDay = "";
 
     commentName.value = displayName === fallbackName ? "" : displayName;
     customColor.value = selectedColor;
@@ -62,7 +67,7 @@
         cell.setAttribute("aria-label", "Pixel " + (x + 1) + ", " + (y + 1) + ". Select to aim.");
         cell.dataset.x = String(x);
         cell.dataset.y = String(y);
-        cell.addEventListener("click", () => selectTarget(x, y));
+        cell.addEventListener("click", () => { if (!draggingAim) selectTarget(x, y); });
         board.appendChild(cell);
         cells.set(x + "," + y, cell);
       }
@@ -75,15 +80,61 @@
       customColor.value = color;
       board.style.setProperty("--selected-pixel-color", color);
     }
+    function drawAimPath(x, y) {
+      if (!frame || !aimPath || !aimLine) return;
+      const width = frame.clientWidth;
+      const height = frame.clientHeight;
+      const originX = width / 2;
+      const originY = height - 19;
+      const destinationX = (x + .5) * width / COLS;
+      const destinationY = (y + .5) * height / ROWS;
+      aimLine.setAttribute("viewBox", "0 0 " + width + " " + height);
+      aimPath.setAttribute("x1", String(originX));
+      aimPath.setAttribute("y1", String(originY));
+      aimPath.setAttribute("x2", String(destinationX));
+      aimPath.setAttribute("y2", String(destinationY));
+      aimLine.classList.add("is-visible");
+    }
     function selectTarget(x, y) {
       target = { x, y };
-      $$(".pixel-cell.is-aimed", board).forEach(cell => cell.classList.remove("is-aimed"));
+      $(".pixel-cell.is-aimed", board).forEach(cell => cell.classList.remove("is-aimed"));
       const cell = cells.get(x + "," + y);
       cell?.classList.add("is-aimed");
+      drawAimPath(x, y);
       selectedLabel.textContent = "AIM LOCKED · X " + (x + 1) + " / Y " + (y + 1);
-      aimText.textContent = "Target locked at column " + (x + 1) + ", row " + (y + 1);
+      aimText.textContent = "Arrow aimed at column " + (x + 1) + ", row " + (y + 1) + ".";
       shootButton.disabled = false;
-      status.textContent = "Ready. Shoot your arrow to place a pixel.";
+      status.textContent = "Aim set. Press SHOOT ARROW to release.";
+    }
+    function aimFromPointer(event) {
+      if (!frame) return;
+      const rect = frame.getBoundingClientRect();
+      const localX = Math.max(0, Math.min(rect.width - 1, event.clientX - rect.left));
+      const localY = Math.max(0, Math.min(rect.height - 1, event.clientY - rect.top));
+      const x = Math.max(0, Math.min(COLS - 1, Math.floor(localX / rect.width * COLS)));
+      const y = Math.max(0, Math.min(ROWS - 1, Math.floor(localY / rect.height * ROWS)));
+      selectTarget(x, y);
+    }
+    let draggingAim = false;
+    if (launcher) {
+      launcher.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        draggingAim = true;
+        launcher.setPointerCapture(event.pointerId);
+        if (status) status.textContent = "Aim your arrow by dragging toward a canvas tile…";
+      });
+      launcher.addEventListener("pointermove", event => {
+        if (draggingAim) aimFromPointer(event);
+      });
+      const finishAim = event => {
+        if (!draggingAim) return;
+        draggingAim = false;
+        if (target) aimFromPointer(event);
+        launcher.classList.remove("is-aiming");
+      };
+      launcher.addEventListener("pointerup", finishAim);
+      launcher.addEventListener("pointercancel", finishAim);
+      launcher.addEventListener("lostpointercapture", () => { draggingAim = false; });
     }
     $$(".pixel-color-chip", colorOptions).forEach(button => button.addEventListener("click", () => applyColor(button.dataset.color)));
     customColor.addEventListener("input", () => {
@@ -195,10 +246,19 @@
       if (document.visibilityState === "hidden" || sending) return;
       try {
         const data = await requestBoard("load");
+        if (currentBoardDay && data.day && currentBoardDay !== data.day) {
+          target = null;
+          shootButton.disabled = true;
+          if (aimLine) aimLine.classList.remove("is-visible");
+          selectedLabel.textContent = "New day · fresh canvas";
+          aimText.textContent = "The community canvas resets daily at Manila midnight.";
+          if (status) status.textContent = "A new day has started. The Community Canvas is clear!";
+        }
+        currentBoardDay = data.day || currentBoardDay;
         renderPixels(data.pixels);
         renderContributors(data.contributors);
         renderComments(data.comments);
-        if (status && !target) status.textContent = "Board synced · " + (data.pixels?.length || 0) + " shared pixels";
+        if (status && !target) status.textContent = "Today’s canvas · " + (data.pixels?.length || 0) + " shared pixels. Resets at Manila midnight.";
       } catch (error) {
         if (status) status.textContent = error.message;
       }
@@ -214,15 +274,17 @@
       const tileHeight = rect.height / ROWS;
       const destinationX = (shotTarget.x + .5) * tileWidth;
       const destinationY = (shotTarget.y + .5) * tileHeight;
-      const originX = 18;
+      const originX = rect.width / 2 - 13;
       const originY = rect.height - 20;
       arrow.style.setProperty("--arrow-dx", (destinationX - originX) + "px");
       arrow.style.setProperty("--arrow-dy", (destinationY - originY) + "px");
-      arrow.style.setProperty("--arrow-angle", (Math.atan2(destinationY - originY, destinationX - originX) * 180 / Math.PI) + "deg");
+      arrow.style.setProperty("--arrow-angle", (Math.atan2(destinationY - originY, destinationX - originX) * 180 / Math.PI + 90) + "deg");
       arrow.classList.remove("is-flying");
       void arrow.offsetWidth;
       arrow.classList.add("is-flying");
-      if (status) status.textContent = "Arrow launched…";
+      if (aimLine) aimLine.classList.remove("is-visible");
+      if (launcher) launcher.classList.remove("is-aiming");
+      if (status) status.textContent = "Arrow launched toward your selected tile…";
       window.setTimeout(async () => {
         try {
           const data = await requestBoard("shoot", { x: shotTarget.x, y: shotTarget.y, color: selectedColor });
@@ -235,7 +297,7 @@
             void flash.offsetWidth;
             flash.classList.add("is-visible");
           }
-          if (status) status.textContent = "Pixel placed! Nice shot, " + (displayName || "Guest") + ".";
+          if (status) status.textContent = "Direct hit! Your pixel is on the Community Canvas.";
           if (target && target.x === shotTarget.x && target.y === shotTarget.y) {
             target = null;
             selectedLabel.textContent = "Pixel placed · choose another tile";
