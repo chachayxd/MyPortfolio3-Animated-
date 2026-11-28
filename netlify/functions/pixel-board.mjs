@@ -6,7 +6,6 @@ const MAX_COMMENT_LENGTH = 120;
 const MAX_COMMENTS = 60;
 const PIXEL_COOLDOWN_MS = 1200;
 const COMMENT_COOLDOWN_MS = 10000;
-const COLORS = new Set(["#172033","#f7f5ef","#e8795b","#8fa68a","#6d8ca8","#38bdf8","#a78bfa"]);
 
 function response(data, status, origin) {
   return new Response(JSON.stringify(data), {
@@ -99,7 +98,7 @@ export default async request => {
       if (!Number.isInteger(x) || x < 0 || x >= COLS || !Number.isInteger(y) || y < 0 || y >= ROWS) {
         return response({ error: "Select a valid square on the canvas." }, 400, origin);
       }
-      if (!COLORS.has(color)) return response({ error: "Choose one of the available pixel colors." }, 400, origin);
+      if (!/^#[0-9a-f]{6}$/i.test(color)) return response({ error: "Choose a valid six-digit color." }, 400, origin);
       const retry = await enforceCooldown(store, "pixel", body.visitorId, PIXEL_COOLDOWN_MS);
       if (retry) return response({ error: "Slow down a little — try another shot in " + retry + " second(s)." }, 429, origin);
       const pixel = { x, y, color, visitorId: body.visitorId, name, placedAt: Date.now() };
