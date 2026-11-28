@@ -659,10 +659,24 @@ function setupWelcomeAndCommunity() {
                 remoteRoot.appendChild(cursor);
                 remoteElements.set(person.id, cursor);
             }
+            const nextX = person.x * window.innerWidth;
+            const nextY = person.y * window.innerHeight;
+            const previousX = Number(cursor.dataset.x);
+            const previousY = Number(cursor.dataset.y);
+            const didMove = !Number.isFinite(previousX) || !Number.isFinite(previousY) ||
+                Math.abs(nextX - previousX) > 3 || Math.abs(nextY - previousY) > 3;
             cursor.style.setProperty('--cursor-color', person.color);
-            cursor.style.left = (person.x * window.innerWidth) + 'px';
-            cursor.style.top = (person.y * window.innerHeight) + 'px';
+            cursor.style.left = nextX + 'px';
+            cursor.style.top = nextY + 'px';
+            cursor.dataset.x = String(nextX);
+            cursor.dataset.y = String(nextY);
             cursor.querySelector('.remote-cursor-label').textContent = person.name;
+            if (didMove) {
+                const pulse = document.createElement('span');
+                pulse.className = 'remote-cursor-pulse';
+                cursor.insertBefore(pulse, cursor.firstChild);
+                window.setTimeout(() => pulse.remove(), 760);
+            }
         });
         for (const [id, element] of remoteElements.entries()) {
             if (!activeIds.has(id)) {
