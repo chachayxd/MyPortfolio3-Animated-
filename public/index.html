@@ -47,7 +47,7 @@
           <p class="hero-description">I leverage my technical skills and academic knowledge in dynamic IT environments, contributing to organizational success while gaining practical experience. I value continuous learning, innovation, integrity, and excellence.</p>
           <div class="hero-buttons">
             <a class="button button-primary" href="#projects">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>
-            <a class="button button-ghost" href="resume.html" target="_blank" rel="noopener">View Updated Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="button button-ghost" href="https://drive.google.com/file/d/1aHo5o2rGUuWJfBb5gl9VMYUG5_BSays5/view?usp=sharing" target="_blank" rel="noopener">Download Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           </div>
           <div class="social-row" aria-label="Social links">
             <a href="https://github.com/chachayxd" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -113,8 +113,11 @@
         <div id="education-grid" class="education-grid"></div>
       </section>
 
-      <section id="certifications" class="content-section section-shell">
-        <div class="section-heading reveal"><span class="section-kicker">05 / PROFESSIONAL DEVELOPMENT</span><h2>Certificates & <span>training.</span></h2><p>Training, seminars, and course completions from my current resume.</p></div>
+      <section id="projects" class="content-section section-shell">
+        <div class="section-heading reveal"><span class="section-kicker">05 / SELECTED WORK</span><h2>Projects & <span>creative work.</span></h2><p>Academic and professional projects listed in my resume.</p></div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </section><section id="certifications" class="content-section section-shell">
+        <div class="section-heading reveal"><span class="section-kicker">06 / PROFESSIONAL DEVELOPMENT</span><h2>Certificates & <span>training.</span></h2><p>Training, seminars, and course completions from my current resume.</p></div>
         <div class="certificate-toolbar">
           <div id="certificate-filters" class="filter-row" aria-label="Filter certificates">
             <button class="filter-chip active" data-filter="all" type="button">All <span>15</span></button>
@@ -125,11 +128,6 @@
           <span id="certificate-count" class="certificate-count">15 ENTRIES</span>
         </div>
         <div id="certifications-grid" class="certifications-grid"></div>
-      </section>
-
-      <section id="projects" class="content-section section-shell">
-        <div class="section-heading reveal"><span class="section-kicker">06 / SELECTED WORK</span><h2>Projects & <span>creative work.</span></h2><p>Academic and professional projects listed in my resume.</p></div>
-        <div id="projects-grid" class="projects-grid"></div>
       </section>
 
       <section id="contact" class="content-section contact-section section-shell">
@@ -143,6 +141,61 @@
       </section>
     </main>
 
+    <section id="pixel-arena" class="content-section pixel-arena-section section-shell">
+      <div class="section-heading reveal">
+        <span class="section-kicker">08 / COMMUNITY PLAYGROUND</span>
+        <h2>Pixel <span>Arena.</span></h2>
+        <p>Choose a color, aim at a tile, then shoot an arrow to leave your pixel on the shared canvas. Add a comment and see what the community is creating together.</p>
+      </div>
+      <div class="pixel-arena-layout">
+        <article class="pixel-board-card glass-card reveal">
+          <div class="pixel-board-topline">
+            <div><span class="pixel-live-dot"></span><span class="pixel-board-label">LIVE COMMUNITY CANVAS</span></div>
+            <span id="pixel-board-count" class="pixel-board-count">0 PIXELS</span>
+          </div>
+          <div class="pixel-board-frame">
+            <div id="pixel-board" class="pixel-board" role="grid" aria-label="Shared pixel board. Select a tile to aim."></div>
+            <div id="pixel-arrow" class="pixel-arrow" aria-hidden="true"><i class="fa-solid fa-location-arrow"></i></div>
+            <div id="pixel-shot-flash" class="pixel-shot-flash" aria-hidden="true"></div>
+          </div>
+          <div class="pixel-board-footer">
+            <div class="pixel-selected-info"><span class="pixel-selected-dot"></span><span id="pixel-selected-label">Choose a tile to aim</span></div>
+            <span class="pixel-refresh-label"><i class="fa-solid fa-arrows-rotate"></i> Updates live</span>
+          </div>
+        </article>
+        <aside class="pixel-control-column">
+          <section class="pixel-control-card glass-card reveal">
+            <span class="pixel-control-eyebrow">01 / PICK YOUR COLOR</span>
+            <div id="pixel-color-options" class="pixel-color-options" aria-label="Pixel color palette">
+              <button type="button" class="pixel-color-chip active" data-color="#172033" aria-label="Ink black" title="Ink black"></button>
+              <button type="button" class="pixel-color-chip" data-color="#f7f5ef" aria-label="White" title="White"></button>
+              <button type="button" class="pixel-color-chip" data-color="#e8795b" aria-label="Coral" title="Coral"></button>
+              <button type="button" class="pixel-color-chip" data-color="#8fa68a" aria-label="Sage" title="Sage"></button>
+              <button type="button" class="pixel-color-chip" data-color="#6d8ca8" aria-label="Steel blue" title="Steel blue"></button>
+              <button type="button" class="pixel-color-chip" data-color="#38bdf8" aria-label="Cyan" title="Cyan"></button>
+              <button type="button" class="pixel-color-chip" data-color="#a78bfa" aria-label="Violet" title="Violet"></button>
+              <label class="pixel-custom-color" title="Choose custom color"><i class="fa-solid fa-eye-dropper"></i><input id="pixel-custom-color" type="color" value="#38bdf8" aria-label="Choose custom pixel color"></label>
+            </div>
+            <div class="pixel-aim-guide"><i class="fa-solid fa-crosshairs"></i><span id="pixel-aim-text">Tap a square on the canvas to aim</span></div>
+            <button id="pixel-shoot-button" class="button button-primary pixel-shoot-button" type="button" disabled><i class="fa-solid fa-bullseye"></i> SHOOT ARROW</button>
+            <p id="pixel-board-status" class="pixel-board-status" role="status" aria-live="polite">Pick a tile and fire your first pixel.</p>
+          </section>
+          <section class="pixel-control-card glass-card pixel-contributors-card reveal">
+            <div class="pixel-card-heading"><div><span class="pixel-control-eyebrow">02 / CONTRIBUTORS</span><h3>Pixel makers</h3></div><span class="pixel-contributor-count" id="pixel-contributor-count">0</span></div>
+            <div id="pixel-contributors" class="pixel-contributors"><p class="pixel-empty-state">Your name could be the first here.</p></div>
+          </section>
+          <section class="pixel-control-card glass-card pixel-chat-card reveal">
+            <div class="pixel-card-heading"><div><span class="pixel-control-eyebrow">03 / COMMUNITY CHAT</span><h3>Leave a comment</h3></div><i class="fa-regular fa-comments"></i></div>
+            <form id="pixel-comment-form" class="pixel-comment-form">
+              <input id="pixel-comment-name" type="text" maxlength="18" placeholder="Your display name (optional)" aria-label="Your display name">
+              <textarea id="pixel-comment-message" maxlength="120" rows="2" placeholder="Say something kind to the community…" required aria-label="Your comment"></textarea>
+              <div class="pixel-comment-footer"><span id="pixel-comment-length">0 / 120</span><button class="button button-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> SEND</button></div>
+            </form>
+            <div id="pixel-comments" class="pixel-comments" aria-live="polite"><p class="pixel-empty-state">Loading community messages…</p></div>
+          </section>
+        </aside>
+      </div>
+    </section>
     <footer class="site-footer section-shell">
       <p>© <span id="current-year">2026</span> Joshua Babelonia. All rights reserved.</p>
     </footer>  </div>
@@ -153,16 +206,20 @@
       <button id="theme-toggle" class="rail-action" type="button" aria-label="Switch to light mode" title="Toggle light and dark mode"><i class="fa-solid fa-moon"></i></button>
     </div>
     <div class="side-rail-divider"></div>
-    <nav class="side-rail-links">
+    <nav class="side-rail-links" aria-label="Portfolio sections">
       <a class="rail-link active" href="#home" aria-label="Home" title="Home"><i class="fa-solid fa-house"></i><span>Home</span></a>
       <a class="rail-link" href="#about" aria-label="About" title="About"><i class="fa-regular fa-user"></i><span>About</span></a>
       <a class="rail-link" href="#skills" aria-label="Skills" title="Skills"><i class="fa-solid fa-code"></i><span>Skills</span></a>
       <a class="rail-link" href="#experience" aria-label="Work experience" title="Work experience"><i class="fa-solid fa-briefcase"></i><span>Experience</span></a>
       <a class="rail-link" href="#education" aria-label="Education" title="Education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a>
-      <a class="rail-link" href="#certifications" aria-label="Certificates and training" title="Certificates"><i class="fa-solid fa-award"></i><span>Certificates</span></a>
       <a class="rail-link" href="#projects" aria-label="Projects" title="Projects"><i class="fa-regular fa-folder-open"></i><span>Projects</span></a>
-      <a class="rail-link" href="#contact" aria-label="Contact" title="Contact"><i class="fa-regular fa-envelope"></i><span>Contact</span></a>
+      <a class="rail-link" href="#certifications" aria-label="Certificates and training" title="Certificates"><i class="fa-solid fa-award"></i><span>Certificates</span></a>
     </nav>
+    <div class="side-rail-divider"></div>
+    <div class="side-rail-bottom">
+      <a class="rail-link rail-contact-link" href="#contact" aria-label="Email and contact" title="Email / Contact"><i class="fa-regular fa-envelope"></i><span>Email / Contact</span></a>
+      <a class="rail-link rail-game-link" href="#pixel-arena" aria-label="Community Pixel Arena" title="Community Pixel Arena"><i class="fa-solid fa-bullseye"></i><span>Pixel Arena</span></a>
+    </div>
   </aside>
   <div id="heart-burst-overlay" class="heart-burst-overlay" aria-hidden="true">
     <i class="fa-solid fa-heart"></i><span class="heart-burst-spark spark-one">✦</span><span class="heart-burst-spark spark-two">✦</span><span class="heart-burst-spark spark-three">✧</span><span class="heart-burst-spark spark-four">✧</span>
@@ -199,5 +256,6 @@
   <div id="cursor-follower" class="cursor-follower" aria-hidden="true"></div>
   <div id="local-cursor" class="local-cursor" aria-hidden="true"></div>
   <script src="assets/js/script.js"></script>
+  <script src="assets/js/pixel-board.js"></script>
 </body>
 </html>
