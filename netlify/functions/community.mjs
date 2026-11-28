@@ -8,7 +8,7 @@ const PRESENCE_TTL_MS = 15000;
 const MAX_NAME_LENGTH = 18;
 
 function jsonResponse(data, status = 200, origin = "*") {
-  return new Response(JSON.stringify(data), {
+  return new Response(status === 204 ? null : JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
@@ -33,7 +33,7 @@ function currentManilaMonth(date = new Date()) {
 
 function cleanDisplayName(value, fallback) {
   if (typeof value !== "string") return fallback;
-  const cleaned = value.replace(/[<>\\u0000-\\u001f\\u007f]/g, "").trim().slice(0, MAX_NAME_LENGTH);
+  const cleaned = value.replace(/[<>]/g, "").trim().slice(0, MAX_NAME_LENGTH);
   return cleaned || fallback;
 }
 
