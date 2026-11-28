@@ -153,18 +153,27 @@
     const image = $("#profile-photo"), button = $("#profile-photo-switch"), caption = $("#portrait-caption-text");
     if (!image || !button) return;
     const photos = [
-      {src:"assets/images/profile/Profile-Picture.png",alt:"Joshua Babelonia professional portrait",label:"Programmer · IT Instructor · Graphic Designer",next:"Switch to graduation portrait"},
-      {src:"assets/images/profile/Graduation-Portrait.jpg",alt:"Joshua Babelonia in graduation toga",label:"Graduation portrait · BS Information Technology",next:"Switch to professional portrait"}
+      {src:"assets/images/profile/Profile-Portrait.webp",alt:"Joshua Babelonia professional portrait",label:"Programmer · IT Instructor · Graphic Designer",next:"Switch to graduation portrait"},
+      {src:"assets/images/profile/Graduation-Portrait.webp",alt:"Joshua Babelonia in graduation toga",label:"Graduation portrait · BS Information Technology",next:"Switch to professional portrait"}
     ];
     let active = 0;
     button.addEventListener("click", () => {
-      active = (active + 1) % photos.length; image.classList.add("is-changing");
+      active = (active + 1) % photos.length;
+      image.classList.add("is-changing");
       const preloader = new Image();
-      preloader.onload = () => { image.src = photos[active].src; image.alt = photos[active].alt; image.classList.toggle("is-graduation", active === 1); if (caption) caption.textContent = photos[active].label; button.setAttribute("aria-label",photos[active].next); window.setTimeout(() => image.classList.remove("is-changing"),80); };
+      preloader.onload = () => {
+        image.src = photos[active].src;
+        image.alt = photos[active].alt;
+        image.classList.toggle("is-graduation", active === 1);
+        if (caption) caption.textContent = photos[active].label;
+        button.setAttribute("aria-label", photos[active].next);
+        window.setTimeout(() => image.classList.remove("is-changing"), 80);
+      };
       preloader.onerror = () => image.classList.remove("is-changing");
       preloader.src = photos[active].src;
     });
   }
+
   function setupExperienceRail() {
     const stage=$("#experience-stage"),pin=$(".experience-pin"),viewport=$(".experience-viewport"),track=$("#experience-track"),progress=$("#experience-progress-bar");
     if (!stage || !pin || !viewport || !track) return;
