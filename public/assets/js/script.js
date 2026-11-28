@@ -566,7 +566,7 @@ function setupWelcomeAndCommunity() {
     });
 
     visitorNameInput?.addEventListener('change', () => {
-        const safeName = visitorNameInput.value.replace(/[<>\\u0000-\\u001f\\u007f]/g, '').trim().slice(0, 18);
+        const safeName = visitorNameInput.value.replace(/[<>]/g, '').trim().slice(0, 18);
         displayName = safeName || defaultName;
         visitorNameInput.value = displayName;
         writeStorage('joshuaPortfolioDisplayName', displayName);
