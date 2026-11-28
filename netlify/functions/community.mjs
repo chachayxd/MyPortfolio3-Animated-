@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 const PRESENCE_TTL_MS = 15000;
 const MAX_NAME_LENGTH = 18;
 const DEFAULT_COLOR = "#38bdf8";
-const CURSOR_STYLES = new Set(["ring", "comet", "sparkle", "orbit"]);
+const CURSOR_STYLES = new Set(["ring", "comet", "sparkle", "orbit", "firing", "rainbow"]);
 
 function jsonResponse(data, status = 200, origin = "*") {
   return new Response(status === 204 ? null : JSON.stringify(data), {
