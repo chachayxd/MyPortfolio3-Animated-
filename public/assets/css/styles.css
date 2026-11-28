@@ -276,3 +276,12 @@ html[data-theme="light"] .glass-card,html[data-theme="light"] .skill-card,html[d
 }
 /* Toga portrait fills the circular frame; the transparent studio portrait stays contained. */
 .portrait-button img.is-graduation { object-fit: cover; object-position: center 13%; }
+
+/* Project visuals and links to the certificate PDFs present in the repository. */
+.project-art { position: relative; overflow: hidden; }
+.project-art img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: .82; transition: transform .5s ease, opacity .3s ease; }
+.project-card:hover .project-art img { transform: scale(1.045); opacity: 1; }
+.project-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,20,.03), rgba(5,10,20,.5)); pointer-events: none; }
+.project-art i { position: absolute; z-index: 1; right: 16px; bottom: 14px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(125,211,252,.45); border-radius: 13px; background: rgba(5,10,20,.7); color: #7dd3fc; font-size: 1.15rem; }
+.certificate-view { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin-top: 12px; color: var(--accent); font: 500 .59rem "DM Mono", monospace; letter-spacing: .08em; }
+.certificate-view:hover { text-decoration: underline; }
