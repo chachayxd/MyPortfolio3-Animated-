@@ -401,3 +401,9 @@ html[data-theme="light"] .cursor-style-button,html[data-theme="light"] .visitor-
   .community-stat strong{font-size:.75rem}
   .community-stat span{font-size:.46rem}
 }
+
+/* Keep the vertical rail out of the welcome-screen layer and reserve its gutter. */
+.side-rail{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s ease}
+body.portfolio-entered .side-rail{opacity:1;visibility:visible;pointer-events:auto}
+@media(min-width:681px){.section-shell{width:min(var(--content-width),calc(100% - 110px))}}
+@media(max-width:680px){.section-shell{width:calc(100% - 80px);margin-left:18px;margin-right:62px}}
