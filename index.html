@@ -8,6 +8,36 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+
+    <!-- Welcome / entry screen -->
+    <div id="welcome-screen" class="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="welcome-noise"></div>
+        <div class="welcome-content">
+            <p class="welcome-kicker">WELCOME TO MY DIGITAL SPACE</p>
+            <h1 id="welcome-title">JOSHUA<br><span>BABELONIA</span></h1>
+            <div class="welcome-rule"></div>
+            <p class="welcome-role">PROGRAMMER <span>·</span> IT PROFESSIONAL <span>·</span> WEB DESIGNER</p>
+            <button id="enter-portfolio" class="enter-portfolio">EXPLORE PORTFOLIO <i class="fas fa-arrow-right"></i></button>
+            <p class="welcome-hint">SCROLL TO EXPLORE</p>
+        </div>
+        <button id="skip-intro" class="skip-intro" type="button">Skip intro</button>
+    </div>
+
+    <!-- Portfolio appreciation and visitor panel -->
+    <aside class="visitor-dock" aria-label="Portfolio community">
+        <div class="visitor-stats">
+            <span class="live-dot"></span>
+            <span id="visitor-total">Visitors loading…</span>
+            <span class="visitor-separator">·</span>
+            <span id="visitor-live">You're here</span>
+        </div>
+        <button id="portfolio-heart" class="portfolio-heart" type="button" aria-pressed="false" aria-label="Like this portfolio">
+            <i class="far fa-heart"></i>
+            <span id="heart-count">0</span>
+        </button>
+        <p class="visitor-note">Show some appreciation with a heart</p>
+    </aside>
+
     <!-- Animated Background -->
     <div class="background">
         <canvas id="dotsCanvas"></canvas>
