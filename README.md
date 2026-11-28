@@ -26,3 +26,7 @@ The Netlify build publishes the `public` directory and deploys the Function from
 
 ## Resume content
 Work experience, education, projects, skills, and the 15 certificate/training entries are transcribed from the December 2026 resume supplied for this update. The download link still points to the older resume PDF currently in the repository and should be replaced with the December 2026 PDF after uploading that file.
+
+
+## Updated resume
+The portfolio's "View Updated Resume" button opens `public/resume.html`, transcribed from the December 2026 resume upload. Use the page's Print / Save as PDF button to export a current PDF from the browser. The old October 2025 PDF is no longer linked from the hero button.
