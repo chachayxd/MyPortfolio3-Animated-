@@ -40,3 +40,11 @@ The portfolio's "View Updated Resume" button opens `public/resume.html`, transcr
 - Pixel placements have a short server-side cooldown and comments have a longer cooldown to reduce spam.
 - The side navigation keeps the email/contact link visible and adds Pixel Arena below it.
 - Projects now appears before Certificates. The Download Resume button links directly to the supplied Google Drive share URL.
+
+
+## Community Canvas update
+- The public section is named Community Canvas and is displayed before the final Get In Touch section.
+- A visitor can click a target tile or drag the launcher to aim the arrow before shooting.
+- Board pixels, contributors, and comments are scoped to the current Manila calendar day and appear fresh after midnight in Asia/Manila.
+- The canvas is intentionally compact to avoid dominating the portfolio layout.
+- Updated profile and graduation portraits are served as optimized WebP images.
