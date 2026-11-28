@@ -504,3 +504,75 @@ html[data-theme="light"] .pixel-comment p,html[data-theme="light"] .pixel-empty-
 .pixel-board-frame{touch-action:manipulation}
 .pixel-cell:focus-visible{outline:2px solid #38bdf8;outline-offset:-2px;z-index:3}
 .pixel-shoot-button:focus-visible,.pixel-color-chip:focus-visible,.pixel-custom-color:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Updated, sharper portrait crops from the newly uploaded photos. */
+.portrait-button img{object-fit:cover;object-position:center 15%;background:#fff}
+.portrait-button img.is-graduation{object-fit:cover;object-position:center 13%}
+.portrait-button img.is-changing{filter:blur(2px)}
+
+/* Strong, filled welcome typography — remove the thin outline treatment. */
+.welcome-content h1{font-family:"Manrope",Arial,sans-serif;font-weight:900;letter-spacing:-.075em;line-height:.91;text-shadow:0 8px 32px rgba(0,0,0,.18)}
+.welcome-content h1 span{display:inline-block;color:#7dd3fc!important;-webkit-text-fill-color:#7dd3fc!important;-webkit-text-stroke:0!important;font-weight:900;letter-spacing:-.055em;font-size:.84em;line-height:1.12;text-shadow:0 8px 32px rgba(56,189,248,.18)}
+.hero-copy h2,.hero-copy h2 span{font-weight:900}
+.hero-copy h2{letter-spacing:-.078em;text-shadow:0 8px 32px rgba(0,0,0,.18)}
+
+/* Hide every divider rule inside the vertical navigation rail. */
+.side-rail-divider{display:none!important}
+
+/* Community Canvas is deliberately compact and centered. */
+.pixel-arena-section{padding-top:58px;padding-bottom:66px}
+.pixel-arena-layout{grid-template-columns:minmax(0,430px) minmax(260px,1fr);max-width:1010px;margin:0 auto;gap:15px}
+.pixel-board-card{padding:13px}
+.pixel-board-frame{max-width:420px;border-radius:10px}
+.pixel-control-column{gap:9px}
+.pixel-control-card{padding:13px}
+.pixel-color-options{gap:7px;margin-top:10px}
+.pixel-color-chip,.pixel-custom-color{width:28px;height:28px}
+.pixel-aim-guide{margin-top:11px}
+.pixel-shoot-button{margin-top:10px;min-height:39px}
+.pixel-board-status{margin-top:7px;font-size:.61rem}
+.pixel-contributors-card,.pixel-chat-card{padding:12px}
+.pixel-board-topline{margin-bottom:9px}
+.pixel-reset-note{color:var(--muted);font:500 .52rem "DM Mono",monospace;letter-spacing:.06em;white-space:nowrap}
+
+/* Literal arrow aiming: hold the launcher, drag its direction, then shoot. */
+.pixel-aim-line{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .12s ease}
+.pixel-aim-line.is-visible{opacity:1}
+.pixel-aim-line line{stroke:#7dd3fc;stroke-width:2.4;stroke-dasharray:7 6;filter:drop-shadow(0 0 5px rgba(56,189,248,.9))}
+.pixel-launcher{position:absolute;z-index:6;left:50%;bottom:5px;width:34px;height:34px;display:grid;place-items:center;transform:translateX(-50%);border:1px solid rgba(125,211,252,.65);border-radius:50%;background:rgba(8,18,32,.95);color:#7dd3fc;box-shadow:0 0 18px rgba(56,189,248,.28);cursor:grab;touch-action:none}
+.pixel-launcher i{font-size:1rem;transform:rotate(-45deg)}
+.pixel-launcher.is-aiming,.pixel-launcher:active{color:#fff;background:#087eb5;box-shadow:0 0 23px rgba(56,189,248,.75);cursor:grabbing}
+.pixel-arrow{position:absolute;z-index:7;left:calc(50% - 13px);top:calc(100% - 25px);width:26px;height:26px;display:grid;place-items:center;color:#e0f7ff;opacity:0;pointer-events:none;filter:drop-shadow(0 0 12px rgba(56,189,248,.95))}
+.pixel-arrow i{font-size:1.3rem;transform:rotate(-45deg)}
+.pixel-arrow.is-flying{opacity:1;animation:pixelArrowFlight .56s cubic-bezier(.18,.72,.23,1) forwards}
+@keyframes pixelArrowFlight{0%{transform:translate(0,0) rotate(0) scale(.82);opacity:0}12%{opacity:1}100%{transform:translate(var(--arrow-dx),var(--arrow-dy)) rotate(var(--arrow-angle)) scale(1.08);opacity:0}}
+.pixel-shot-flash{z-index:8}
+.pixel-cell.is-aimed{outline:2px solid #7dd3fc;outline-offset:-2px}
+
+/* Final Get In Touch section: message and quote on the left, email action on the right. */
+.contact-section{padding-top:55px;padding-bottom:65px}
+.contact-panel{padding:clamp(25px,4vw,44px)}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:32px}
+.contact-copy h2{max-width:680px}
+.contact-copy>p{max-width:610px}
+.closing-quote{max-width:640px;margin:22px 0 0;padding:0 0 0 16px;border-left:2px solid var(--accent);color:var(--muted-strong);font-size:.9rem;font-style:italic;font-weight:700;line-height:1.65}
+.contact-actions{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:14px}
+.contact-actions .button{min-width:205px}
+.contact-actions .contact-email{margin:0;color:var(--muted-strong);font:500 .72rem "DM Mono",monospace;text-align:right;overflow-wrap:anywhere}
+.contact-actions .contact-email i{color:var(--accent);margin-right:7px}
+@media(max-width:760px){
+ .pixel-arena-layout{grid-template-columns:minmax(0,1fr);max-width:560px}
+ .pixel-board-frame{max-width:420px}
+ .contact-layout{grid-template-columns:1fr;gap:22px}
+ .contact-actions{align-items:flex-start}
+ .contact-actions .contact-email{text-align:left}
+}
+@media(max-width:680px){
+ .pixel-arena-section{padding-top:45px;padding-bottom:48px}
+ .pixel-board-card{padding:10px}
+ .pixel-control-column{grid-template-columns:1fr}
+ .pixel-board-frame{max-width:100%}
+ .pixel-reset-note{font-size:.46rem}
+ .welcome-content h1{font-size:clamp(3rem,14vw,5.5rem);letter-spacing:-.07em}
+ .welcome-content h1 span{font-size:.8em;letter-spacing:-.05em}
+}
