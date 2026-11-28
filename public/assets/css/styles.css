@@ -473,3 +473,34 @@ html[data-theme="light"] .pixel-comment-form input,html[data-theme="light"] .pix
 html[data-theme="light"] .pixel-comment p,html[data-theme="light"] .pixel-empty-state,html[data-theme="light"] .pixel-board-status,html[data-theme="light"] .pixel-aim-guide{color:#526176}
 @media(max-width:900px){.pixel-arena-layout{grid-template-columns:1fr}.pixel-board-frame{max-width:560px}.pixel-control-column{grid-template-columns:1fr 1fr}.pixel-chat-card{grid-column:1/-1}}
 @media(max-width:680px){.pixel-arena-section{padding-top:62px}.pixel-arena-layout{gap:12px}.pixel-board-card{padding:11px}.pixel-board-frame{border-radius:8px}.pixel-control-column{grid-template-columns:1fr}.pixel-chat-card{grid-column:auto}.pixel-control-card{padding:14px}.pixel-board-footer{font-size:.52rem}}
+
+
+/* Keep the email and Pixel Arena icons inside the rail on short screens. */
+.side-rail{
+  top:50%;transform:translateY(-50%);
+  height:min(520px,calc(100dvh - 20px));
+  max-height:calc(100dvh - 20px);
+  overflow-y:auto;overflow-x:hidden;
+  padding:8px 5px;gap:4px;
+  scrollbar-width:none;
+}
+.side-rail::-webkit-scrollbar{display:none}
+.side-rail-actions,.side-rail-links,.side-rail-bottom{gap:3px}
+.side-rail-bottom{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto}
+.rail-action,.rail-link{width:34px;height:34px;border-radius:10px}
+.rail-action i,.rail-link i{font-size:.82rem}
+.side-rail-divider{flex:0 0 1px;margin:2px 0}
+.rail-link span{right:calc(100% + 8px)}
+@media(max-height:650px) and (min-width:681px){
+  .side-rail{top:10px;bottom:10px;transform:none;height:auto;max-height:none}
+}
+@media(max-width:680px){
+  .side-rail{top:10px;bottom:10px;transform:none;height:auto;max-height:none;width:48px;padding:7px 4px;gap:4px}
+  .side-rail-actions,.side-rail-links,.side-rail-bottom{gap:3px}
+  .rail-action,.rail-link{width:34px;height:34px}
+}
+
+/* Keep the Pixel Arena controls and arrow animation usable at smaller widths. */
+.pixel-board-frame{touch-action:manipulation}
+.pixel-cell:focus-visible{outline:2px solid #38bdf8;outline-offset:-2px;z-index:3}
+.pixel-shoot-button:focus-visible,.pixel-color-chip:focus-visible,.pixel-custom-color:focus-within{outline:2px solid var(--accent);outline-offset:3px}
