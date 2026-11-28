@@ -658,3 +658,65 @@ body.portfolio-entered .community-widget{transform:translateY(0)!important}
 .pixel-contributors-inline{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
 .pixel-contributors-inline .pixel-card-heading{margin-bottom:8px}
 .pixel-contributors-inline .pixel-contributor-row{box-shadow:none}
+
+/* COMMUNITY CANVAS: launcher is outside and below the pixel grid. */
+.pixel-board-stage{position:relative;width:100%;max-width:420px;margin:0 auto;overflow:visible}
+.pixel-board-stage .pixel-board-frame{width:100%;max-width:none;margin:0;aspect-ratio:1;position:relative;z-index:1}
+.pixel-board-stage .pixel-board{pointer-events:none}
+.pixel-board-stage .pixel-cell{pointer-events:auto}
+.pixel-board-stage .pixel-launch-zone{
+  position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-height:72px;padding:9px 8px 4px;border-radius:0 0 14px 14px;
+  background:linear-gradient(180deg,rgba(56,189,248,.055),transparent)
+}
+.pixel-board-stage .pixel-launcher{
+  position:relative!important;inset:auto!important;width:54px!important;height:46px!important;
+  display:grid!important;place-items:center!important;padding:3px!important;margin:0!important;
+  transform:none!important;border:1px solid rgba(125,211,252,.65)!important;border-radius:50%!important;
+  background:rgba(9,19,35,.98)!important;box-shadow:0 0 17px rgba(56,189,248,.24),inset 0 0 12px rgba(56,189,248,.08)!important;
+  cursor:grab!important;touch-action:none!important;user-select:none
+}
+.pixel-board-stage .pixel-launcher.is-aiming{cursor:grabbing!important;background:#075985!important;border-color:#7dd3fc!important;box-shadow:0 0 26px rgba(56,189,248,.8)!important}
+.pixel-bow-icon{width:42px;height:42px;display:block;overflow:visible;fill:none;stroke:#7dd3fc;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(56,189,248,.8));pointer-events:none}
+.pixel-bow-icon .bow-limb{stroke-width:5}
+.pixel-bow-icon .bow-grip{fill:#7dd3fc;stroke:none}
+.pixel-launcher.is-aiming .pixel-bow-icon{stroke:#fff;filter:drop-shadow(0 0 11px rgba(56,189,248,1))}
+.pixel-launch-hint{color:var(--muted);font:500 .53rem "DM Mono",monospace;letter-spacing:.07em;text-align:center}
+.pixel-board-stage .pixel-aim-line{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .12s ease}
+.pixel-board-stage .pixel-aim-line.is-visible{opacity:1}
+.pixel-board-stage .pixel-aim-line line{stroke:#7dd3fc;stroke-width:2.5;stroke-dasharray:6 5;filter:drop-shadow(0 0 6px rgba(56,189,248,.95))}
+.pixel-board-stage .pixel-arrow{position:absolute;z-index:6;left:50%;top:100%;width:26px;height:26px;display:grid;place-items:center;color:#e0f7ff;opacity:0;pointer-events:none;filter:drop-shadow(0 0 12px rgba(56,189,248,.95))}
+.pixel-board-stage .pixel-arrow.is-flying{opacity:1;animation:pixelArrowFlight .56s cubic-bezier(.18,.72,.23,1) forwards}
+.pixel-board-stage .pixel-shot-flash{z-index:8}
+.pixel-board-stage.is-aiming .pixel-launch-hint{color:#7dd3fc}
+@media(max-width:680px){.pixel-board-stage{max-width:min(100%,380px)}.pixel-board-stage .pixel-launch-zone{min-height:68px}.pixel-board-stage .pixel-launcher{width:50px!important;height:44px!important}.pixel-bow-icon{width:38px;height:38px}}
+
+/* Bring back a comfortable navigation size; keep it scrollable on shorter screens. */
+.side-rail{width:54px!important;height:auto!important;max-height:min(440px,calc(100dvh - 24px))!important;padding:8px 6px!important;gap:5px!important;border-radius:18px!important}
+.side-rail-actions,.side-rail-links,.side-rail-bottom{gap:4px!important}
+.rail-action,.rail-link{width:36px!important;height:36px!important;min-height:36px;border-radius:11px!important}
+.rail-action i,.rail-link i{font-size:.91rem!important}
+@media(max-width:680px){.side-rail{width:50px!important;padding:6px 5px!important;max-height:calc(100dvh - 20px)!important}.rail-action,.rail-link{width:34px!important;height:34px!important;min-height:34px}}
+
+/* Keep Who's here directly beneath the slightly taller navigation rail. */
+.community-widget{top:calc(50% + 228px)!important;right:12px!important;bottom:auto!important}
+@media(max-width:680px){.community-widget{top:calc(50% + 224px)!important;right:8px!important;bottom:auto!important}}
+@media(max-height:620px){.community-widget{top:auto!important;bottom:10px!important;right:74px!important}.side-rail{top:8px!important;bottom:8px!important;transform:none!important;height:auto!important;max-height:none!important}}
+
+/* Extra visitor cursor effects: firing embers and a continuously rotating rainbow. */
+.cursor-style-options{flex-wrap:wrap;gap:7px}
+.cursor-style-button{width:36px;height:35px;flex:0 0 36px}
+.cursor-follower[data-style="firing"]::before{width:25px;height:30px;border:2px solid #fb923c;border-radius:50% 50% 42% 42%;background:radial-gradient(ellipse at 50% 75%,#fff7ed 0 7%,#fbbf24 20%,#f97316 48%,rgba(239,68,68,.1) 75%,transparent 78%);box-shadow:0 0 10px #f97316,0 0 26px rgba(239,68,68,.72);animation:firingCursorFlicker .24s ease-in-out infinite alternate}
+.local-cursor[data-style="firing"]::before{width:9px;height:12px;border-radius:50% 50% 45% 45%;background:#ffb347;box-shadow:0 0 9px #ffb347,0 0 20px #f97316}
+.cursor-follower[data-style="rainbow"]::before{width:38px;height:38px;border:3px solid transparent;border-radius:50%;background:conic-gradient(#ff365d,#ff9f1c,#ffe44d,#39d98a,#28c7fa,#4776ff,#a855f7,#ff365d) border-box;box-shadow:0 0 16px rgba(168,85,247,.65),0 0 34px rgba(56,189,248,.45);animation:rainbowCursorSpin 1.7s linear infinite}
+.local-cursor[data-style="rainbow"]::before{width:10px;height:10px;border-radius:50%;background:conic-gradient(#ff365d,#ff9f1c,#ffe44d,#39d98a,#28c7fa,#4776ff,#a855f7,#ff365d);box-shadow:0 0 10px #a855f7,0 0 18px #28c7fa}
+.remote-cursor[data-style="firing"] .remote-cursor-arrow{border-bottom-color:#ff8a24;filter:drop-shadow(0 0 4px #fb923c) drop-shadow(0 0 8px #ef4444)}
+.remote-cursor[data-style="rainbow"] .remote-cursor-arrow{width:16px;height:19px;border:0;background:conic-gradient(#ff365d,#ff9f1c,#ffe44d,#39d98a,#28c7fa,#4776ff,#a855f7,#ff365d);clip-path:polygon(0 0,100% 66%,56% 68%,38% 100%,25% 87%,43% 57%);transform:none;filter:drop-shadow(0 0 6px #a855f7)}
+.remote-cursor[data-style="rainbow"] .remote-cursor-tag{background:linear-gradient(100deg,#ff365d,#ff9f1c,#ffe44d,#39d98a,#28c7fa,#4776ff,#a855f7);color:#07111d}
+.cursor-particle-firing,.remote-cursor-particle-firing{width:6px;height:10px;border-radius:60% 40% 55% 45%;background:linear-gradient(180deg,#fff7ed,#fbbf24 40%,#f97316 75%,#ef4444);box-shadow:0 0 9px #f97316;animation:firingTrail .72s ease-out forwards}
+.cursor-particle-rainbow,.remote-cursor-particle-rainbow{width:9px;height:9px;border-radius:50%;background:conic-gradient(#ff365d,#ff9f1c,#ffe44d,#39d98a,#28c7fa,#4776ff,#a855f7,#ff365d);box-shadow:0 0 12px #a855f7;animation:rainbowParticleFade .9s ease-out forwards}
+.remote-cursor[data-style="firing"] .remote-cursor-tag{background:#fb923c;color:#1c1917}
+@keyframes rainbowCursorSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes firingCursorFlicker{from{filter:brightness(.9) blur(.15px);transform:translate(-50%,-50%) scale(.92)}to{filter:brightness(1.25) blur(0);transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes firingTrail{to{opacity:0;transform:translate(-50%,-50%) translateY(-14px) scale(.35)}}
+@keyframes rainbowParticleFade{to{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(160deg)}}
