@@ -78,29 +78,13 @@
     if (!grid) return;
     grid.innerHTML = projects.map(item => `<article class="project-card reveal"><div class="project-art"><img src="${item.image}" alt="${item.title}" loading="lazy"><i class="fa-solid ${item.icon}"></i></div><div class="project-content"><span class="project-type">${item.type}</span><h3>${item.title}</h3><p>${item.description}</p><ul class="project-points">${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul></div></article>`).join("");
   }
-  let revealObserver;
   function observeReveals() {
-    const targets = $(".reveal:not([data-reveal-bound])");
-    if (!("IntersectionObserver" in window)) {
-      targets.forEach(target => target.classList.add("visible","observed"));
-      return;
-    }
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible","observed");
-          } else if (entry.target.classList.contains("visible")) {
-            entry.target.classList.remove("visible");
-          }
-        });
-      }, { threshold: .08, rootMargin: "0px 0px -7% 0px" });
-    }
-    targets.forEach((target,index) => {
-      target.dataset.revealBound = "true";
-      target.style.setProperty("--reveal-delay", ((index % 5) * 55) + "ms");
-      revealObserver.observe(target);
-    });
+    const targets = $$(".reveal:not(.observed)");
+    if (!("IntersectionObserver" in window)) { targets.forEach(t => t.classList.add("visible")); return; }
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible","observed"); observer.unobserve(entry.target); }
+    }), { threshold: .1 });
+    targets.forEach(t => observer.observe(t));
   }
 
   function setupIntro() {
@@ -109,7 +93,6 @@
     if (!intro || !main) return;
 
     let dismissed = false;
-    // Always begin a fresh page load at the welcome screen.
     document.body.classList.remove("portfolio-entered");
     main.classList.remove("is-visible");
     intro.classList.remove("is-leaving");
@@ -126,8 +109,6 @@
 
     $("#enter-portfolio")?.addEventListener("click", finish);
     $("#skip-intro")?.addEventListener("click", finish);
-
-    // Scroll, touch, and keyboard input are all valid ways to enter.
     window.addEventListener("wheel", event => {
       if (event.deltaY > 2) finish();
     }, { passive: true, once: true });
@@ -396,7 +377,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    // Wire the entry screen before any data-driven section rendering can run.
+    // Start the welcome screen before rendering other portfolio sections.
     setupIntro();
     setupTheme();
     setupSideNavigation();
