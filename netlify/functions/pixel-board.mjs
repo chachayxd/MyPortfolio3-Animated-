@@ -106,14 +106,14 @@ export default async request => {
     const name = makeGuestName(body.visitorId, body.displayName);
     const action = body.action;
 
-    if (action === "place" || action === "shoot") {
+    if (action === "shoot") {
       const x = Number(body.x), y = Number(body.y), color = typeof body.color === "string" ? body.color.toLowerCase() : "";
       if (!Number.isInteger(x) || x < 0 || x >= COLS || !Number.isInteger(y) || y < 0 || y >= ROWS) {
-        return response({ error: "Click a valid square on the canvas." }, 400, origin);
+        return response({ error: "Select a valid square on the canvas." }, 400, origin);
       }
       if (!/^#[0-9a-f]{6}$/i.test(color)) return response({ error: "Choose a valid six-digit color." }, 400, origin);
       const retry = await enforceCooldown(store, "pixel", body.visitorId, PIXEL_COOLDOWN_MS, day);
-      if (retry) return response({ error: "Please wait " + retry + " second(s) before placing another pixel." }, 429, origin);
+      if (retry) return response({ error: "Slow down a little — try another shot in " + retry + " second(s)." }, 429, origin);
       const pixel = { x, y, color, visitorId: body.visitorId, name, placedAt: Date.now(), day };
       await store.set("daily/" + day + "/pixels/" + x + "-" + y, JSON.stringify(pixel));
       return response(await loadBoard(store, day), 200, origin);
