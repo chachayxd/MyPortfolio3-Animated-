@@ -255,10 +255,17 @@
       const icon=heart.querySelector("i");if(icon)icon.className=liked?"fa-solid fa-heart":"fa-regular fa-heart";
       if(Number.isFinite(count)&&heartCount)heartCount.textContent=count.toLocaleString();
     }
+    let bigHeartTimer = null;
     function animateBigHeart(){
       if(!burst)return;
-      burst.classList.remove("is-active");void burst.offsetWidth;burst.classList.add("is-active");
-      window.setTimeout(()=>burst.classList.remove("is-active"),1150);
+      burst.classList.remove("is-active");
+      void burst.offsetWidth;
+      burst.classList.add("is-active");
+      if(bigHeartTimer) window.clearTimeout(bigHeartTimer);
+      bigHeartTimer = window.setTimeout(()=>{
+        burst.classList.remove("is-active");
+        bigHeartTimer = null;
+      },1150);
     }
     setHeartUI(0);
     toggle?.addEventListener("click",()=>{
@@ -279,9 +286,14 @@
       safeSet("joshuaPortfolioCursorStyle",cursorStyle);applyCursorPrefs();syncCommunity();
     }));
     heart?.addEventListener("click",()=>{
-      liked=!liked;safeSet("joshuaPortfolioLiked",String(liked));setHeartUI();
-      heart.classList.remove("burst");void heart.offsetWidth;heart.classList.add("burst");
-      if(liked)animateBigHeart();
+      liked=!liked;
+      safeSet("joshuaPortfolioLiked",String(liked));
+      setHeartUI();
+      heart.classList.remove("burst");
+      void heart.offsetWidth;
+      heart.classList.add("burst");
+      // Every press sends the full-screen heart reaction, even when toggling a like off.
+      animateBigHeart();
       syncCommunity();
     });
 
