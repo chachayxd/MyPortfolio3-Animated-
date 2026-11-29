@@ -813,3 +813,17 @@ p,li,blockquote,.section-heading p,.hero-description,.experience-org,.experience
   .pixel-reset-note{white-space:normal;line-height:1.45}
   .pixel-board-count{white-space:nowrap}
 }
+
+/* Do not shorten visitor or contributor names: let their full text wrap. */
+.online-person{align-items:flex-start}
+.online-person-name{
+  min-width:0;overflow:visible;white-space:normal;text-overflow:clip;
+  overflow-wrap:anywhere;word-break:normal;line-height:1.45;
+}
+.online-person-state{flex:0 0 auto;margin-left:auto}
+.pixel-contributor-row{align-items:flex-start}
+.pixel-contributor-row strong{
+  min-width:0;overflow:visible;white-space:normal;text-overflow:clip;
+  overflow-wrap:anywhere;word-break:normal;line-height:1.45;
+}
+.pixel-contributor-total{flex:0 0 auto}
