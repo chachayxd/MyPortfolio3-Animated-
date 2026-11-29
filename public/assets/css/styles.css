@@ -725,3 +725,62 @@ body.portfolio-entered .community-widget{transform:translateY(0)!important}
 .pixel-board-stage .pixel-arrow i{transform:none!important}
 /* Only the bow drag should suppress touch scrolling; the grid itself remains scroll-friendly. */
 .pixel-board-stage .pixel-board-frame{touch-action:auto!important}
+
+/* COMMUNITY CANVAS — direct tap/click placement, no arrow or launcher. */
+.pixel-board-stage{width:100%;max-width:420px;margin:0 auto;overflow:visible}
+.pixel-board-stage .pixel-board-frame{
+  position:relative;width:100%;max-width:none;margin:0;aspect-ratio:1;
+  overflow:hidden;touch-action:manipulation;user-select:none;
+}
+.pixel-board-stage .pixel-board{pointer-events:auto}
+.pixel-board-stage .pixel-cell{
+  pointer-events:auto;touch-action:manipulation;cursor:crosshair;
+  transform-origin:center;transition:filter .12s ease,box-shadow .12s ease;
+}
+.pixel-board-stage .pixel-cell:hover{
+  filter:brightness(1.28);
+  box-shadow:inset 0 0 0 2px rgba(125,211,252,.78);
+  z-index:2;
+}
+.pixel-board-stage .pixel-cell.is-placing{
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
+  filter:brightness(1.6);
+}
+.pixel-board-stage .pixel-cell.is-new-pixel{
+  animation:communityPixelPop .62s cubic-bezier(.16,.8,.25,1);
+}
+@keyframes communityPixelPop{
+  0%{transform:scale(.35);filter:brightness(2.1);box-shadow:0 0 0 4px rgba(255,255,255,.45),0 0 18px var(--selected-pixel-color,#38bdf8)}
+  58%{transform:scale(1.18);filter:brightness(1.35)}
+  100%{transform:scale(1);filter:brightness(1);box-shadow:none}
+}
+.pixel-board-stage .pixel-shot-flash{
+  position:absolute;z-index:4;pointer-events:none;
+  border-color:var(--selected-pixel-color,#38bdf8);
+  box-shadow:0 0 18px var(--selected-pixel-color,#38bdf8);
+}
+.pixel-aim-line,.pixel-launch-zone,.pixel-launcher,.pixel-arrow{display:none!important}
+.pixel-place-guide{
+  display:flex;align-items:flex-start;gap:8px;margin-top:11px;
+  color:var(--muted-strong);font-size:.66rem;line-height:1.55;
+}
+.pixel-place-guide i{flex:0 0 auto;color:var(--accent);margin-top:2px}
+.pixel-board-status{min-height:2.4em;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.pixel-board-footer{flex-wrap:wrap}
+.pixel-selected-info{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:680px){
+  .pixel-board-stage{max-width:100%}
+  .pixel-board-stage .pixel-board-frame{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .pixel-board-stage .pixel-cell.is-new-pixel{animation:none}
+}
+
+/* Re-trigger the Instagram-style reaction cleanly even when the visitor taps repeatedly. */
+.heart-burst-overlay{z-index:4800;pointer-events:none}
+.heart-burst-overlay.is-active>i{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){
+  .heart-burst-overlay.is-active{animation:none;opacity:1;visibility:visible}
+  .heart-burst-overlay.is-active>i{animation:none;opacity:0;transform:scale(1)}
+}
