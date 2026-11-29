@@ -104,29 +104,52 @@
   }
 
   function setupIntro() {
-    const intro = $("#welcome-screen"), main = $("#portfolio-main");
+    const intro = $("#welcome-screen");
+    const main = $("#portfolio-main");
     if (!intro || !main) return;
+
     let dismissed = false;
+    // Always begin a fresh page load at the welcome screen.
+    document.body.classList.remove("portfolio-entered");
+    main.classList.remove("is-visible");
+    intro.classList.remove("is-leaving");
+    intro.hidden = false;
+
     const finish = () => {
       if (dismissed) return;
       dismissed = true;
       document.body.classList.add("portfolio-entered");
       main.classList.add("is-visible");
       intro.classList.add("is-leaving");
-      try { sessionStorage.setItem("joshuaPortfolioIntroSeenV3","1"); } catch (_) {}
       window.setTimeout(() => intro.remove(), 850);
     };
-    let alreadySeen = false;
-    try { alreadySeen = sessionStorage.getItem("joshuaPortfolioIntroSeenV3") === "1"; } catch (_) {}
-    if (alreadySeen) { intro.remove(); main.classList.add("is-visible"); document.body.classList.add("portfolio-entered"); return; }
+
     $("#enter-portfolio")?.addEventListener("click", finish);
     $("#skip-intro")?.addEventListener("click", finish);
-    window.addEventListener("wheel", e => { if (e.deltaY > 2) finish(); }, { passive:true });
-    window.addEventListener("scroll", () => { if (window.scrollY > 5) finish(); }, { passive:true });
+
+    // Scroll, touch, and keyboard input are all valid ways to enter.
+    window.addEventListener("wheel", event => {
+      if (event.deltaY > 2) finish();
+    }, { passive: true, once: true });
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 5) finish();
+    }, { passive: true, once: true });
+
     let touchStart = 0;
-    window.addEventListener("touchstart", e => touchStart = e.touches[0]?.clientY || 0, { passive:true });
-    window.addEventListener("touchmove", e => { if (touchStart - (e.touches[0]?.clientY || touchStart) > 8) finish(); }, { passive:true });
-    document.addEventListener("keydown", e => { if (["ArrowDown","PageDown"," "].includes(e.key)) finish(); });
+    window.addEventListener("touchstart", event => {
+      touchStart = event.touches[0]?.clientY || 0;
+    }, { passive: true });
+    window.addEventListener("touchmove", event => {
+      const currentY = event.touches[0]?.clientY || touchStart;
+      if (touchStart - currentY > 8) finish();
+    }, { passive: true });
+
+    document.addEventListener("keydown", event => {
+      if (["ArrowDown", "PageDown", " "].includes(event.key)) {
+        event.preventDefault();
+        finish();
+      }
+    });
   }
   function setupTheme() {
     const root = document.documentElement, button = $("#theme-toggle");
@@ -372,10 +395,27 @@
     resize();draw();window.addEventListener("resize",()=>{cancelAnimationFrame(frame);resize();draw();},{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(frame);else if(!reduced)draw();});
   }
 
-  document.addEventListener("DOMContentLoaded",()=>{
-    renderExperience();renderEducation();renderSkills();renderCertificates();renderProjects();
-    setupIntro();setupTheme();setupSideNavigation();setupPhotoSwitch();setupExperienceRail();setupCertificateFilters();setupCommunityAndCursor();setupCanvas();observeReveals();
-    const year=$("#current-year");if(year)year.textContent=new Date().getFullYear();
+  document.addEventListener("DOMContentLoaded", () => {
+    // Wire the entry screen before any data-driven section rendering can run.
+    setupIntro();
+    setupTheme();
+    setupSideNavigation();
+    setupPhotoSwitch();
+
+    renderExperience();
+    renderEducation();
+    renderSkills();
+    renderCertificates();
+    renderProjects();
+
+    setupExperienceRail();
+    setupCertificateFilters();
+    setupCommunityAndCursor();
+    setupCanvas();
+    observeReveals();
+
+    const year = $("#current-year");
+    if (year) year.textContent = new Date().getFullYear();
   });
   window.addEventListener("error",event=>console.error("Portfolio error:",event.error));
 })();
